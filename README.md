@@ -2,7 +2,7 @@
 
 **Give Claude the superpower of a Disney animator.**
 
-A comprehensive collection of 144 Claude Code skills that teach Disney's 12 Principles of Animation across every context, tool, and scenario imaginable.
+A comprehensive collection of 144 Claude Code skills that teach Disney's 12 Principles of Animation and ways to apply them across every context, tool, and scenario imaginable. 
 
 [![Skills](https://img.shields.io/badge/skills-144-blue)](./docs/index.md)
 [![Categories](https://img.shields.io/badge/categories-12-green)](./docs/index.md)
@@ -12,7 +12,9 @@ A comprehensive collection of 144 Claude Code skills that teach Disney's 12 Prin
 
 ## What is This?
 
-This is a **skill marketplace** for Claude Code that transforms Claude into an animation expert. Whether you're building UI micro-interactions, game animations, loading states, or complex motion sequences, these skills provide contextual guidance rooted in the timeless principles that made Disney animation legendary.
+This is a **skill marketplace** for Claude Code that transforms Claude into a Disney animation expert. Whether you're building UI micro-interactions, game animations, loading states, or complex motion sequences, these skills provide contextual guidance rooted in the timeless principles that made Disney animation legendary. 
+
+There are 12 sets of 12 skills each. Use this to give Claude animation powers in any scenario or to learn more yourself. 
 
 ### The 12 Principles
 
