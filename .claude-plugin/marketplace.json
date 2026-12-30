@@ -1,0 +1,15 @@
+{
+  "name": "animation-principles",
+  "description": "Disney's 12 Principles of Animation for AI coding and motion agents — calibrated physics, modern web/mobile/video APIs, anti-slop guardrails, and visual verification.",
+  "owner": {
+    "name": "Dylan Tarre",
+    "url": "https://github.com/dylantarre"
+  },
+  "plugins": [
+    {
+      "name": "animation-principles",
+      "source": "./",
+      "description": "12 progressive-disclosure skills applying Disney's 12 Animation Principles across bodied/character motion, video & Remotion, SwiftUI/Compose/Reanimated, modern CSS, Motion, GSAP, scroll, games, 3D, accessibility, and automated motion auditing."
+    }
+  ]
+}
