@@ -3,8 +3,6 @@ name: data-visualization
 description: Use when animating charts, graphs, dashboards, data transitions, or any information visualization work.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Data Visualization Animation
 
 Apply Disney's 12 animation principles to charts, graphs, dashboards, and information displays.

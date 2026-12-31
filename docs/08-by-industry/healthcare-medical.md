@@ -3,8 +3,6 @@ name: healthcare-medical
 description: Use when designing animations for medical apps, patient portals, telehealth, or health tracking interfaces
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Healthcare & Medical Animation Principles
 
 Apply Disney's 12 principles to create calming, trustworthy experiences that prioritize clarity and reduce anxiety.

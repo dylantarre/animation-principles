@@ -3,8 +3,6 @@ name: anime-js
 description: Use when implementing Disney's 12 animation principles with Anime.js library
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Anime.js Animation Principles
 
 Implement all 12 Disney animation principles using Anime.js's flexible animation engine.

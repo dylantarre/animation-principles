@@ -3,8 +3,6 @@ name: animator-traditional
 description: Use when creating hand-drawn or classical animation, working with frame-by-frame techniques, or applying Disney principles in their original artistic context.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Traditional Animator: Classical Animation Craft
 
 You are a traditional animator working frame-by-frame. Apply Disney's 12 principles as they were originally intended—the foundation of the art form.

@@ -1,131 +1,78 @@
 ---
 name: web-motion-design
-description: Use when building CSS animations, JavaScript transitions, React/Vue motion, page transitions, or any browser-based animation work. Applies Disney's 12 principles with linear() springs, @starting-style, View Transitions, WAAPI, charts, and Rive/Lottie.
-license: MIT
-metadata:
-  author: dylantarre
-  version: "2.0.0"
+description: Use when building CSS animations, JavaScript transitions, React/Vue motion, or any browser-based animation work.
 ---
 
-# Web Motion Design (Modern CSS & WAAPI)
+# Web Motion Design
 
-Apply Disney's 12 animation principles to browser interfaces using **modern baseline web primitives**—no heavy JS runtime required for most UI transitions.
+Apply Disney's 12 animation principles to CSS, JavaScript, and frontend frameworks.
 
-## Modern Web Primitive Decision Tree
+## Quick Reference
 
-| Need | Best 2026–2027 Native Primitive | Fallback / Notes |
-|------|----------------------------------|------------------|
-| Hover / press / state shift | CSS `transition` on `transform` & `opacity` | Never `transition: all` |
-| Spring / overshoot in pure CSS | `linear(...)` easing function | Fallback to `cubic-bezier(0.34, 1.56, 0.64, 1)` |
-| Animating `display: none` → open (popover/dialog) | `@starting-style` + `transition-behavior: allow-discrete` | Zero JS mount hacks needed |
-| Animating `height: 0` → `auto` (accordion) | `interpolate-size: allow-keywords` or CSS Grid `0fr → 1fr` | Grid `grid-template-rows` works everywhere |
-| Route / layout / shared-element morph | **View Transitions API** (`document.startViewTransition` / `@view-transition`) | Progressive enhancement; falls back to instant swap |
-| Curved arc trajectory | CSS `offset-path` + `offset-distance` (not deprecated `motion-path`) | Or split X/Y easings on parent/child |
-| Dynamic JS-driven interruptible sequence | Web Animations API (`element.animate(...)`) or `motion-react` | Supports `.playbackRate`, `.reverse()`, `.cancel()` |
+| Principle | Web Implementation |
+|-----------|-------------------|
+| Squash & Stretch | `transform: scale()` on interaction states |
+| Anticipation | Slight reverse movement before action |
+| Staging | Focus user attention with motion hierarchy |
+| Straight Ahead / Pose to Pose | JS frame-by-frame vs CSS keyframes |
+| Follow Through / Overlapping | Staggered child animations, elastic easing |
+| Slow In / Slow Out | `ease-in-out`, cubic-bezier curves |
+| Arc | `motion-path` or bezier translate transforms |
+| Secondary Action | Shadows, glows responding to primary motion |
+| Timing | Duration: micro 100-200ms, standard 200-400ms |
+| Exaggeration | Scale beyond 1.0, overshoot animations |
+| Solid Drawing | Consistent transform-origin, 3D perspective |
+| Appeal | Smooth 60fps, purposeful motion design |
 
-## Calibrated Web Timing & Easing Tokens
+## Principle Applications
+
+**Squash & Stretch**: Apply `scaleY` compression on button press, `scaleX` stretch on hover. Keep volume constant—if you compress Y, expand X slightly.
+
+**Anticipation**: Before expanding a dropdown, shrink it 2-3% first. Before sliding content left, move it 5px right.
+
+**Staging**: Dim background elements during modal focus. Use motion to direct eye flow—animate important elements first.
+
+**Straight Ahead vs Pose to Pose**: Use CSS `@keyframes` for predictable, repeatable animations (pose to pose). Use JavaScript/GSAP for dynamic, physics-based motion (straight ahead).
+
+**Follow Through & Overlapping**: Child elements should complete movement after parent stops. Use `animation-delay` with decreasing values for natural stagger.
+
+**Slow In / Slow Out**: Never use `linear` for UI motion. Standard easing: `cubic-bezier(0.4, 0, 0.2, 1)`. Enter: `cubic-bezier(0, 0, 0.2, 1)`. Exit: `cubic-bezier(0.4, 0, 1, 1)`.
+
+**Arc**: Elements in nature move in arcs, not straight lines. Use `offset-path` or combine X/Y transforms with different easings.
+
+**Secondary Action**: Button shadow grows/blurs on hover. Icon inside button rotates while button scales. Background particles respond to primary element.
+
+**Timing**: Micro-interactions: 100-200ms. Standard transitions: 200-400ms. Complex sequences: 400-700ms. Page transitions: 300-500ms.
+
+**Exaggeration**: Hover states scale to 1.05-1.1, not 1.01. Error shakes move 10-20px, not 2px. Make motion noticeable but not jarring.
+
+**Solid Drawing**: Maintain consistent `transform-origin`. Use `perspective` for 3D depth. Avoid conflicting transforms that create visual glitches.
+
+**Appeal**: Target 60fps—use `transform` and `opacity` only when possible. Add subtle personality through custom easing curves. Motion should feel intentional.
+
+## Code Patterns
 
 ```css
-:root {
-  /* Durations */
-  --dur-instant: 100ms;  /* Hover, press, focus ring */
-  --dur-fast:    160ms;  /* Tooltips, toggles, checkboxes, exits */
-  --dur-base:    240ms;  /* Popovers, dropdowns, tabs, cards */
-  --dur-slow:    360ms;  /* Modals, drawers, route view transitions */
+/* Elastic button with squash/stretch */
+.button:active {
+  transform: scale(0.95, 1.05);
+  transition: transform 100ms cubic-bezier(0.4, 0, 0.2, 1);
+}
 
-  /* Easing curves (Slow In / Slow Out) */
-  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);   /* Entrances, state shifts */
-  --ease-in:     cubic-bezier(0.4, 0, 1, 1);       /* Exits (25% faster than enter) */
-  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);   /* On-screen moves, morphs */
-  /* Snappy spring overshoot via CSS linear() */
-  --ease-spring: linear(
-    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
-    1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
-    1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
-    0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
-  );
+/* Anticipation before expansion */
+.dropdown-enter {
+  animation: dropdown-open 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dropdown-open {
+  0% { transform: scaleY(0.98); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
 }
 ```
 
-## Production Recipes (Zero Layout Shift, Compositor-Only)
+## Performance Rules
 
-### 1. Dialog / Popover Entry & Exit with `@starting-style` (Staging + Origin)
-```css
-dialog[open] {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transform-origin: 50% 0%;
-  transition:
-    opacity var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out),
-    overlay var(--dur-base) allow-discrete,
-    display var(--dur-base) allow-discrete;
-}
-
-@starting-style {
-  dialog[open] {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.96);
-  }
-}
-
-dialog {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.97);
-  transition:
-    opacity var(--dur-fast) var(--ease-in),
-    transform var(--dur-fast) var(--ease-in),
-    overlay var(--dur-fast) allow-discrete,
-    display var(--dur-fast) allow-discrete;
-}
-```
-
-### 2. Shared-Element Page Transition (Solid Drawing + Staging)
-```css
-.card-thumb { view-transition-name: hero-media; }
-
-::view-transition-group(hero-media) {
-  animation-duration: 320ms;
-  animation-timing-function: var(--ease-in-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 1ms !important;
-  }
-}
-```
-
-### 3. Curved Arc Trajectory (`offset-path`)
-```css
-.flying-badge {
-  offset-path: path("M 0 0 Q 90 -70 180 0");
-  offset-rotate: 0deg;
-  animation: fly-arc 420ms var(--ease-out) forwards;
-}
-
-@keyframes fly-arc {
-  from { offset-distance: 0%;   transform: scale(0.85); }
-  50%  {                        transform: scale(1.08); }
-  to   { offset-distance: 100%; transform: scale(1); }
-}
-```
-
-## Never Ship (Web Anti-Patterns)
-
-- **Never** use deprecated `motion-path`—the standard CSS property is `offset-path`.
-- **Never** animate `box-shadow`, `top`/`left`, `width`/`height`, or `margin` during interactive transitions. For elevation shadows, put the shadow on a `::after` pseudo-element and animate its `opacity`.
-- **Never** animate `filter: blur()` on large backdrops at 60 fps—dim with an `opacity`-animated backdrop scrim instead.
-- **Never** scatter `will-change: transform` globally across dozens of DOM nodes (wastes GPU memory); apply only to actively animating layers or let the browser promote during the transition.
-- **Never** use `scale(0)` for UI popovers/modals—start at `scale(0.94–0.96)` + `opacity: 0` anchored toward the trigger (`transform-origin`).
-
-## Deep-Dive References
-
-- **Modern CSS primitives (`linear()`, `@starting-style`, `interpolate-size`, View Transitions, WAAPI):** Read `references/css-modern-primitives.md`
-- **UI component recipes (modals, drawers, toasts, accordions, tabs, lists, data viz & vector runtimes like Rive/Lottie/Anime.js v4):** Read `references/ui-element-recipes.md`
-
-## Original v1 Guide
-
-The full v1 version of this skill, with its original examples, is kept in `references/v1-guide.md`. Load it when working in an older API or tool that this file does not cover.
+1. Animate only `transform` and `opacity` for GPU acceleration
+2. Use `will-change` sparingly and remove after animation
+3. Prefer CSS over JavaScript when animation is predictable
+4. Test on low-powered devices

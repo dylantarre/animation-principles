@@ -3,8 +3,6 @@ name: excitement-energy
 description: Use when creating animations that generate enthusiasm, build anticipation, or create high-energy experiences.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Excitement & Energy Animation
 
 Create animations that energize, excite, and create dynamic, high-impact experiences.

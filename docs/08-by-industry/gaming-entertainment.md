@@ -3,8 +3,6 @@ name: gaming-entertainment
 description: Use when designing animations for gaming apps, streaming platforms, entertainment portals, or interactive media
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../v2/skills/game-development/SKILL.md).
-
 # Gaming & Entertainment Animation Principles
 
 Apply Disney's 12 principles to create immersive, exciting experiences that maximize engagement and emotional impact.

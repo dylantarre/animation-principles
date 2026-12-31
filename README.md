@@ -1,135 +1,193 @@
-# Animation Principles
+# Animation Principles Skill Marketplace
 
-**Disney's 12 principles of animation, as skills for AI coding agents.** Your agent knows the names of the principles, but it still ships stiff, linear motion. These skills give it the timing, physics, and restraint to do better.
+**Give Claude the superpower of a Disney animator.**
 
-[![GitHub stars](https://img.shields.io/github/stars/dylantarre/animation-principles?style=flat&logo=github&label=stars&color=e3b341)](https://github.com/dylantarre/animation-principles/stargazers)
-[![Skill installs on skills.sh](https://skills.sh/b/dylantarre/animation-principles)](https://skills.sh/dylantarre/animation-principles)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+A comprehensive collection of 144 Claude Code skills that teach Disney's 12 Principles of Animation and ways to apply them across every context, tool, and scenario imaginable. 
 
-[English](./README.md) | [简体中文](./README.zh-CN.md)
-
-<a href="https://dylantarre.github.io/animation-principles/examples/pips-leap.html"><img src="./assets/demos/mascot-landing.gif" width="680" alt="Pip the puffin jumps in both panes. On the left he slides up and down stiffly. On the right he crouches, stretches, leaps, and squashes on landing."></a>
-
-*Same character, same jump. On the right: a crouch, a stretched leap, a squash that keeps its volume, and a scarf that trails behind.*
-
-```bash
-npx skills add dylantarre/animation-principles/v2
-```
-
-**[Try the live demo →](https://dylantarre.github.io/animation-principles/examples/pips-leap.html)** Click through all 12 principles, one frame at a time.
-
-Works with Claude Code, OpenAI Codex, Google Antigravity, Cursor, OpenCode, Cline, and anything else that reads the open [Agent Skills](https://agentskills.io) format.
+[![Skills](https://img.shields.io/badge/skills-144-blue)](./docs/index.md)
+[![Categories](https://img.shields.io/badge/categories-12-green)](./docs/index.md)
+[![License](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
 
 ---
 
-## More Before and After
+## What is This?
 
-### UI controls and popovers (`micro-interactions` + `web-motion-design`)
-*70ms press squash → trigger-anchored spring popover (`transform-origin: 50% 0%`) → capped `+35ms` row stagger → crisp 130ms ease-in exit.*
+This is a **skill marketplace** for Claude Code that transforms Claude into a Disney animation expert. Whether you're building UI micro-interactions, game animations, loading states, or complex motion sequences, these skills provide contextual guidance rooted in the timeless principles that made Disney animation legendary. 
 
-![Button and popover before and after](./assets/demos/button-popover.gif)
+There are 12 sets of 12 skills each. Use this to give Claude animation powers in any scenario or to learn more yourself. 
 
-### Staging and choreography (`animation-principles` + `motion-react`)
-*Hero leads first → supporting rows cascade with capped overlap → secondary badge pop after container settles.*
+### The 12 Principles
 
-![Staggered reveal before and after](./assets/demos/staggered-reveal.gif)
+| # | Principle | What It Does |
+|---|-----------|--------------|
+| 1 | **Squash & Stretch** | Shows weight and flexibility through deformation |
+| 2 | **Anticipation** | Prepares the viewer for what's coming |
+| 3 | **Staging** | Directs attention to what matters |
+| 4 | **Straight Ahead / Pose to Pose** | Two approaches to creating movement |
+| 5 | **Follow Through / Overlapping** | Parts move at different rates |
+| 6 | **Slow In / Slow Out** | Natural acceleration and deceleration |
+| 7 | **Arc** | Organic curved motion paths |
+| 8 | **Secondary Action** | Supporting movements that reinforce |
+| 9 | **Timing** | Speed conveys weight and emotion |
+| 10 | **Exaggeration** | Push beyond reality for clarity |
+| 11 | **Solid Drawing** | Maintain volume and consistency |
+| 12 | **Appeal** | Charisma that draws viewers in |
 
 ---
 
 ## Installation
 
-```bash
-# All 12 skills
-npx skills add dylantarre/animation-principles/v2
+### Claude Code Plugin
 
-# Just one
-npx skills add dylantarre/animation-principles/v2 --skill video-motion-graphics
+Add to your Claude Code settings:
 
-# For a specific agent
-npx skills add dylantarre/animation-principles/v2 --agent codex
+```json
+{
+  "plugins": [
+    "animation-principles@github:dylantarre/animation-principles"
+  ]
+}
 ```
 
-**Claude Code plugin**
-
-```
-/plugin marketplace add dylantarre/animation-principles
-/plugin install animation-principles@animation-principles
-```
-
-**Any other agent:** point it at [AGENTS.md](./AGENTS.md), which routes each task to the right skill.
-
----
-
-## Already Using v1?
-
-**Nothing changes for you.** All 144 original skills are still here, at the same paths, and the commands you already use still work:
+### Manual Installation
 
 ```bash
-npx skills add dylantarre/animation-principles                          # the full collection
-npx skills add dylantarre/animation-principles --skill framer-motion    # one original skill
+# Clone to your Claude plugins directory
+git clone https://github.com/dylantarre/animation-principles.git \
+  ~/.claude/plugins/animation-principles
 ```
 
-v2 is a separate, smaller set in [`v2/`](./v2/skills), because 144 descriptions are more than most agents can load at startup. Nine skills carry on under the same name, so `npx skills update` brings them up to v2, with the original guide kept inside. The rest stay exactly as they were.
+### Direct Use
 
-In Claude Code, the original set is also available as a plugin: `/plugin install animation-principles-classic@animation-principles`
+You can also reference skills directly in conversations:
 
-Browse the originals in the [v1 index](./docs/index.md), or see the [full map](./CHANGELOG.md#v1--v2-skill-map).
-
-| If you used | The newer version is |
-|---|---|
-| `motion-designer`, `character-appeal`, `timing-mastery` | [`animation-principles`](./v2/skills/animation-principles/SKILL.md) |
-| `framer-motion`, `motion-one`, `popmotion`, `react-spring` | [`motion-react`](./v2/skills/motion-react/SKILL.md) |
-| `after-effects`, `filmmaker` | [`video-motion-graphics`](./v2/skills/video-motion-graphics/SKILL.md) |
-| `game-designer` | [`game-development`](./v2/skills/game-development/SKILL.md) |
-| `css-native`, `page-transitions`, `lottie-bodymovin` | [`web-motion-design`](./v2/skills/web-motion-design/SKILL.md) |
-
----
-
-## The 12 Skills
-
-Each one is a short file that loads only when it's needed, backed by deeper reference guides.
-
-| Skill | Focus | Modern 2026–2027 Coverage |
-|-------|-------|---------------------------|
-| [`animation-principles`](./v2/skills/animation-principles/SKILL.md) | Core physical craft & router | Volume-preserving squash/stretch, arcs, anticipation, industry & user-context restraint matrices, anti-slop guardrails |
-| [`video-motion-graphics`](./v2/skills/video-motion-graphics/SKILL.md) | Frame-based video & film | **Remotion** (`spring`, `interpolate`), Canvas/FFmpeg, **AI video prompting** (Veo/Sora/Kling/Seedance), After Effects expressions |
-| [`mobile-touch`](./v2/skills/mobile-touch/SKILL.md) | Native mobile gestures | **SwiftUI** (`KeyframeAnimator`, `.spring`, `.sensoryFeedback`), **Jetpack Compose**, **React Native Reanimated** worklets, velocity projection |
-| [`web-motion-design`](./v2/skills/web-motion-design/SKILL.md) | Native web & UI surfaces | CSS `linear()` springs, `@starting-style`, `interpolate-size`, **View Transitions API**, WAAPI, D3/Chart.js, Rive, dotLottie, Anime.js v4 |
-| [`micro-interactions`](./v2/skills/micro-interactions/SKILL.md) | Everyday controls (`<=300ms`) | Tactile buttons (compositor-only shadows), toggles, overlapping checkboxes, tooltips, decaying error shakes |
-| [`motion-react`](./v2/skills/motion-react/SKILL.md) | React & vanilla JS Motion | Modern `motion/react` + vanilla `motion` (replaces legacy `framer-motion`, `motion-one`, `popmotion`), `layoutId`, `<MotionConfig>` |
-| [`gsap-greensock`](./v2/skills/gsap-greensock/SKILL.md) | Complex timelines & SVG | All free GSAP plugins (`Flip`, `SplitText`, `MorphSVG`, `DrawSVG`, `MotionPathPlugin`), `useGSAP()`, `gsap.matchMedia()` |
-| [`scroll-animations`](./v2/skills/scroll-animations/SKILL.md) | Scroll-linked motion | Native CSS **Scroll-Driven Animations** (`scroll()`, `view()`), Motion `useScroll`, GSAP ScrollTrigger (zero scroll-hijacking) |
-| [`game-development`](./v2/skills/game-development/SKILL.md) | Game feel & juice | 60fps startup/active/recovery frame data, hit-stop, enemy tells vs. instant player input, Godot 4, Unity, Unreal, Canvas |
-| [`3d-spatial`](./v2/skills/3d-spatial/SKILL.md) | 3D & spatial computing | Three.js / React Three Fiber / WebGPU (`sx = sz = 1/sqrt(sy)`, zero-alloc `useFrame`), Blender `bpy`, VisionOS/XR 90–120fps comfort |
-| [`accessible-motion`](./v2/skills/accessible-motion/SKILL.md) | Vestibular & WCAG 2.2 safety | Production 4-strategy decision tree (Keep / Substitute / Dampen / Remove), live `matchMedia` listener, framework gating |
-| [`audit-motion`](./v2/skills/audit-motion/SKILL.md) | Debugging & visual verification | Automated static linting (`audit-motion.mjs`) + headless keyframe filmstrip & reduced-motion capture (`capture-frames.mjs`) |
-
----
-
-## Automated Verification Tools (Zero npm Dependencies)
-
-Bundled inside `v2/skills/animation-principles/scripts/` (requires only Node ≥ 18 for static audit; Node ≥ 22 + local Chrome/Chromium for visual filmstrips):
-
-```bash
-# 1. Static audit for transition: all, layout/paint thrashing, linear eases,
-#    deprecated framer-motion / motion-path, and missing prefers-reduced-motion
-node v2/skills/animation-principles/scripts/audit-motion.mjs src/
-
-# 2. Capture a 2-row keyframe contact sheet (default + prefers-reduced-motion: reduce)
-node v2/skills/animation-principles/scripts/capture-frames.mjs ./assets/demos/demos.html \
-  --out /tmp/motion-filmstrip.png --duration 600 --frames 6
+```
+Use the animation-principles:joy-delight skill for this celebration animation
 ```
 
 ---
 
-## What's New in v2.0
+## Skill Categories
 
-- **About 80% less to load at startup.** 12 broad skills instead of 144 narrow ones. The originals are still here.
-- **Current APIs.** `motion/react`, SwiftUI, Jetpack Compose, Reanimated, Remotion, AI video prompts, React Three Fiber, and modern CSS (`linear()`, `@starting-style`, View Transitions, scroll-driven animations).
-- **Checks its own work.** A static audit and a filmstrip capture let the agent look at real frames.
-- **Works across agents.** Packaged for Claude Code and tested with Codex, plus an `AGENTS.md` for everything else.
+### By Application Domain
+| Skill | Best For |
+|-------|----------|
+| [web-motion-design](docs/01-by-domain/web-motion-design.md) | CSS/JS web animations |
+| [mobile-touch](docs/01-by-domain/mobile-touch.md) | Touch gestures, mobile patterns |
+| [game-development](docs/01-by-domain/game-development.md) | Game UI and characters |
+| [data-visualization](docs/01-by-domain/data-visualization.md) | Charts and data storytelling |
+| [micro-interactions](docs/01-by-domain/micro-interactions.md) | Small, delightful moments |
 
-See the [changelog](./CHANGELOG.md) for the details.
+### By Role
+| Skill | Best For |
+|-------|----------|
+| [frontend-developer](docs/03-by-role-persona/frontend-developer.md) | Code-first implementation |
+| [motion-designer](docs/03-by-role-persona/motion-designer.md) | Professional motion design |
+| [game-designer](docs/03-by-role-persona/game-designer.md) | Interactive game motion |
+| [creative-director](docs/03-by-role-persona/creative-director.md) | High-level direction |
+
+### By Tool/Framework
+| Skill | Technology |
+|-------|------------|
+| [css-native](docs/09-by-tool-framework/css-native.md) | Pure CSS animations |
+| [framer-motion](docs/09-by-tool-framework/framer-motion.md) | Framer Motion (React) |
+| [gsap-greensock](docs/09-by-tool-framework/gsap-greensock.md) | GSAP/GreenSock |
+| [react-spring](docs/09-by-tool-framework/react-spring.md) | React Spring |
+| [lottie-bodymovin](docs/09-by-tool-framework/lottie-bodymovin.md) | Lottie animations |
+
+### By Emotional Outcome
+| Skill | Creates |
+|-------|---------|
+| [joy-delight](docs/06-by-emotional-outcome/joy-delight.md) | Happiness and surprise |
+| [trust-reliability](docs/06-by-emotional-outcome/trust-reliability.md) | User confidence |
+| [urgency-action](docs/06-by-emotional-outcome/urgency-action.md) | Immediate action |
+| [elegance-sophistication](docs/06-by-emotional-outcome/elegance-sophistication.md) | Premium feel |
+
+### By Skill Level
+| Skill | Level |
+|-------|-------|
+| [absolute-beginner](docs/04-by-skill-level/absolute-beginner.md) | First introduction |
+| [intermediate](docs/04-by-skill-level/intermediate.md) | Working knowledge |
+| [expert](docs/04-by-skill-level/expert.md) | Professional mastery |
+| [teaching-others](docs/04-by-skill-level/teaching-others.md) | How to teach |
+
+[**View all 144 skills →**](docs/index.md)
+
+---
+
+## Quick Start
+
+### New to Animation?
+```
+Use animation-principles:absolute-beginner
+```
+
+### Frontend Developer?
+```
+Use animation-principles:frontend-developer
+```
+
+### Need a Specific Framework?
+```
+Use animation-principles:framer-motion
+```
+
+### Debugging Animation Issues?
+```
+Use animation-principles:implementation-debugging
+```
+
+---
+
+## How Skills Work
+
+Each skill teaches Claude how to apply the 12 principles in a specific context. For example:
+
+**`joy-delight`** teaches:
+- Exaggerated bounces for celebrations
+- Confetti and particle timing
+- Overshoot easing curves
+- When to use playful spring physics
+
+**`fintech-banking`** teaches:
+- Subtle, trustworthy motion
+- Professional timing (no bounces)
+- Security-conveying transitions
+- Accessibility requirements for finance
+
+**`squash-stretch-mastery`** teaches:
+- Deep theory behind the principle
+- Volume preservation techniques
+- When to break the rules
+- Cross-domain applications
+
+---
+
+## Directory Structure
+
+```
+animation-principles/
+├── README.md
+├── CLAUDE.md              # Claude Code integration instructions
+├── LICENSE
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── skills/                # Source skill files
+│   ├── 01-by-domain/
+│   ├── 02-by-thinking-style/
+│   ├── 03-by-role-persona/
+│   ├── 04-by-skill-level/
+│   ├── 05-by-animation-type/
+│   ├── 06-by-emotional-outcome/
+│   ├── 07-by-ui-element/
+│   ├── 08-by-industry/
+│   ├── 09-by-tool-framework/
+│   ├── 10-by-time-scale/
+│   ├── 11-by-principle-focus/
+│   └── 12-by-problem-type/
+└── docs/                  # Rendered documentation
+    └── index.md           # Full skill directory
+```
 
 ---
 
@@ -144,12 +202,28 @@ See the [changelog](./CHANGELOG.md) for the details.
 
 ---
 
-## Contributing & Credits
+## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Validate any PR locally with:
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-```bash
-node evals/validate.mjs
-```
+**Ideas for contributions:**
+- New industry-specific skills
+- Additional framework implementations
+- Translations
+- Bug fixes and improvements
 
-Based on the 12 Principles of Animation codified by Ollie Johnston and Frank Thomas in *The Illusion of Life: Disney Animation* (1981). Released under the [MIT License](./LICENSE).
+---
+
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+---
+
+## Credits
+
+Based on the 12 Principles of Animation developed by Disney animators Ollie Johnston and Frank Thomas, as documented in *The Illusion of Life: Disney Animation* (1981).
+
+---
+
+**Made with care for the animation community.**

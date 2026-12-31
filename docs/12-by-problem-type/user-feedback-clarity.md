@@ -3,8 +3,6 @@ name: user-feedback-clarity
 description: Use when users don't notice feedback, miss state changes, or can't tell if their action worked
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # User Feedback Clarity
 
 Make feedback animations unmissable using Disney's principles.

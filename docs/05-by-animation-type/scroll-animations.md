@@ -3,8 +3,6 @@ name: scroll-animations
 description: Use when triggering animations on scroll - reveal effects, parallax, sticky headers, progress indicators, or any scroll-linked motion.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`scroll-animations`](../../v2/skills/scroll-animations/SKILL.md).
-
 # Scroll Animations
 
 Apply Disney's 12 principles to scroll-triggered motion.

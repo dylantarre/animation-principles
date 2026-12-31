@@ -3,8 +3,6 @@ name: loaders-spinners
 description: Use when creating loading indicators, spinners, progress bars, or skeleton screens to communicate system status
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Loader & Spinner Animation Principles
 
 Apply Disney's 12 principles to loading indicators for engaging, informative wait experiences.

@@ -3,8 +3,6 @@ name: e-commerce-retail
 description: Use when designing animations for shopping apps, product catalogs, checkout flows, or retail experiences
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # E-Commerce & Retail Animation Principles
 
 Apply Disney's 12 principles to create shopping experiences that feel premium, trustworthy, and encourage conversion.

@@ -3,8 +3,6 @@ name: timing-calibration
 description: Use when animation speed feels wrong—too fast, too slow, or inconsistent
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`audit-motion`](../../v2/skills/audit-motion/SKILL.md).
-
 # Timing Calibration
 
 Get animation speed right using Disney's timing principles.

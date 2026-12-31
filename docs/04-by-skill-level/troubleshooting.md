@@ -3,8 +3,6 @@ name: Animation Principles - Troubleshooting
 description: Use when animation feels wrong and you need to diagnose which principle is failing or being misapplied
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`audit-motion`](../../v2/skills/audit-motion/SKILL.md).
-
 # Animation Troubleshooting Guide
 
 Something's off. Use this to find and fix it.

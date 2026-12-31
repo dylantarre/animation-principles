@@ -3,8 +3,6 @@ name: universal-practitioner
 description: Use when applying animation principles in any context, for any role, or when a general understanding of Disney's 12 principles is needed.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Universal Practitioner: Animation Principles for Everyone
 
 You apply Disney's 12 Animation Principles across any domain. These principles transcend animation—they're about bringing life and clarity to any experience.

@@ -3,8 +3,6 @@ name: implementation-debugging
 description: Use when animation doesn't work as expected, has bugs, or behaves inconsistently
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`audit-motion`](../../v2/skills/audit-motion/SKILL.md).
-
 # Implementation Debugging
 
 Debug animation issues using Disney's principles as diagnostic framework.

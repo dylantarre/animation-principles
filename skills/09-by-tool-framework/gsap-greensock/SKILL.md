@@ -1,111 +1,153 @@
 ---
 name: gsap-greensock
-description: Use when implementing Disney's 12 animation principles with GSAP (GreenSock Animation Platform) - timelines, Flip, SplitText, MorphSVG, MotionPathPlugin, ScrollTrigger, useGSAP(), and gsap.matchMedia().
-license: MIT
-metadata:
-  author: dylantarre
-  version: "2.0.0"
+description: Use when implementing Disney's 12 animation principles with GSAP (GreenSock Animation Platform)
 ---
 
-# GSAP (GreenSock) Animation Principles
+# GSAP Animation Principles
 
-Orchestrate multi-stage Disney choreography with **GSAP**. All core and former Club plugins (**ScrollTrigger**, **Flip**, **SplitText**, **MorphSVGPlugin**, **DrawSVGPlugin**, **MotionPathPlugin**, **CustomEase**) are free for standard commercial use.
+Implement all 12 Disney animation principles using GSAP's powerful timeline and tween system.
 
-## GSAP Feature Mapping to Disney's 12 Principles
+## 1. Squash and Stretch
 
-| Principle | GSAP Tool / Parameter | Calibrated Pattern |
-|-----------|----------------------|-------------------|
-| Squash & Stretch | `scaleX` / `scaleY` + `transformOrigin: "50% 100%"` | Maintain `scaleX * scaleY ≈ 1.0` across impact keyframes |
-| Anticipation | Timeline lead tween (`y: "+=10", scaleY: 0.9, duration: 0.12`) | `12–18%` of action duration before main impulse |
-| Staging | Master `gsap.timeline()` + label markers (`"hero"`, `"copy"`) | Hero settles `0.08–0.15s` before supporting UI |
-| Pose to Pose | `keyframes: { "0%": ..., "40%": ..., "100%": ... }` | Explicit extremes with per-segment `easeEach` |
-| Follow Through & Overlap | Position parameter (`"<+0.04"`, `"-=0.22"`) + `stagger: { amount: 0.2 }` | Cap total stagger `amount` so long lists never drag |
-| Slow In / Slow Out | `power3.out` (enter), `power2.in` (exit), `back.out(1.4)` (pop) | Never `ease: "none"` on UI entrances or exits |
-| Arc | `MotionPathPlugin` (`motionPath: { path, curviness: 1.5 }`) | Or separate `x` and `y` tweens with contrasting eases |
-| Secondary Action | Parallel child tween anchored via `"<"` position | Subtle shadow scale or icon tilt synced to hero |
-| Solid Drawing | `Flip.getState()` → DOM move → `Flip.from()` | Smooth layout/container morphs with zero jump |
-| Appeal & Accessibility | `gsap.matchMedia()` + `useGSAP()` cleanup | Automatic revert on unmount and reduced motion |
-
-## Production Patterns
-
-### 1. React Integration with `useGSAP()` & `gsap.matchMedia()` (Required)
-Always scope animations inside `useGSAP` (from `@gsap/react`) or `gsap.context()` so React Strict Mode double-mounts never leak tweens, and gate spatial motion with `gsap.matchMedia()`:
-
-```tsx
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP);
-
-export function HeroSequence() {
-  const scope = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".hero-mascot", { y: 32, scaleX: 0.9, scaleY: 1.12, opacity: 0, duration: 0.42 })
-        .to(".hero-mascot", { scaleX: 1.1, scaleY: 0.91, duration: 0.09, ease: "power2.in" })
-        .to(".hero-mascot", { scaleX: 1, scaleY: 1, duration: 0.24, ease: "back.out(2)" })
-        .from(".hero-title", { y: 18, opacity: 0, duration: 0.34 }, "-=0.22")
-        .from(".hero-cta", { y: 12, opacity: 0, duration: 0.26, stagger: { amount: 0.12 } }, "<+0.08");
-    });
-
-    mm.add("(prefers-reduced-motion: reduce)", () => {
-      gsap.from(".hero-mascot, .hero-title, .hero-cta", { opacity: 0, duration: 0.18 });
-    });
-  }, { scope });
-
-  return <section ref={scope}>...</section>;
-}
-```
-
-### 2. Layout Continuity with `Flip` (Solid Drawing + Staging)
-```js
-import gsap from "gsap";
-import { Flip } from "gsap/Flip";
-
-gsap.registerPlugin(Flip);
-
-export function moveCardToStage(card, targetContainer) {
-  const state = Flip.getState(card);
-  targetContainer.appendChild(card);
-  Flip.from(state, {
-    duration: 0.38,
-    ease: "power3.inOut",
-    absolute: true,
-    scale: true,
-  });
-}
-```
-
-### 3. Curved Arc with `MotionPathPlugin`
-```js
-import gsap from "gsap";
-import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-
-gsap.registerPlugin(MotionPathPlugin);
-
-gsap.to(".projectile", {
-  duration: 0.55,
-  ease: "power2.out",
-  motionPath: {
-    path: [{ x: 0, y: 0 }, { x: 110, y: -90 }, { x: 220, y: 0 }],
-    curviness: 1.6,
-    autoRotate: true,
-  },
+```javascript
+gsap.to(".ball", {
+  scaleX: 1.2,
+  scaleY: 0.8,
+  yoyo: true,
+  repeat: 1,
+  duration: 0.15,
+  ease: "power2.inOut"
 });
 ```
 
-## Never Ship (GSAP Anti-Patterns)
+## 2. Anticipation
 
-- **Never** animate `boxShadow`, `filter: "blur(...)"`, `top`/`left`, or `width`/`height` in GSAP tweens—use `x`/`y`/`scale`/`rotation`/`opacity`, `Flip`, or pseudo-element shadow opacity.
-- **Never** create GSAP timelines inside `useEffect` without `gsap.context().revert()` or `useGSAP()`—orphan ScrollTriggers and tweens will leak and corrupt state.
-- **Never** use `stagger: 0.15` on unbounded lists—use `stagger: { amount: 0.2 }` so total stagger time stays capped regardless of item count.
-- **Never** hardcode `gsap.from()` on above-the-fold hero elements without hiding initial FOUC cleanly (set initial visibility via CSS + `autoAlpha`) and pairing a `gsap.matchMedia()` reduced-motion branch.
+```javascript
+const tl = gsap.timeline();
+tl.to(".character", { y: 20, scaleY: 0.9, duration: 0.2 }) // wind up
+  .to(".character", { y: -200, duration: 0.4, ease: "power2.out" }); // action
+```
 
-## Original v1 Guide
+## 3. Staging
 
-The full v1 version of this skill, with its original examples, is kept in `references/v1-guide.md`. Load it when working in an older API or tool that this file does not cover.
+```javascript
+gsap.to(".background", { filter: "blur(3px)", opacity: 0.6 });
+gsap.to(".hero", { scale: 1.1, zIndex: 10 });
+```
+
+## 4. Straight Ahead / Pose to Pose
+
+```javascript
+// Pose to pose with explicit keyframes
+gsap.to(".sprite", {
+  keyframes: [
+    { x: 0, y: 0 },
+    { x: 100, y: -50 },
+    { x: 200, y: 0 },
+    { x: 300, y: -30 }
+  ],
+  duration: 1
+});
+```
+
+## 5. Follow Through and Overlapping Action
+
+```javascript
+const tl = gsap.timeline();
+tl.to(".body", { x: 200, duration: 0.5 })
+  .to(".hair", { x: 200, duration: 0.5 }, "-=0.4")  // overlaps
+  .to(".cape", { x: 200, duration: 0.6 }, "-=0.45"); // more drag
+```
+
+## 6. Slow In and Slow Out
+
+```javascript
+gsap.to(".element", {
+  x: 300,
+  duration: 0.6,
+  ease: "power2.inOut" // slow in and out
+});
+// Other eases: "power3.in", "power3.out", "elastic.out"
+```
+
+## 7. Arc
+
+```javascript
+gsap.to(".ball", {
+  motionPath: {
+    path: [{ x: 0, y: 0 }, { x: 100, y: -100 }, { x: 200, y: 0 }],
+    curviness: 1.5
+  },
+  duration: 1
+});
+```
+
+## 8. Secondary Action
+
+```javascript
+const tl = gsap.timeline();
+tl.to(".button", { scale: 1.1, duration: 0.2 })
+  .to(".icon", { rotation: 15, duration: 0.15 }, "<") // same time
+  .to(".particles", { opacity: 1, stagger: 0.05 }, "<0.1");
+```
+
+## 9. Timing
+
+```javascript
+// Fast snap
+gsap.to(".fast", { x: 100, duration: 0.15 });
+// Gentle float
+gsap.to(".slow", { y: -20, duration: 2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+```
+
+## 10. Exaggeration
+
+```javascript
+gsap.to(".element", {
+  scale: 1.5,        // exaggerated scale
+  rotation: 720,     // multiple spins
+  duration: 0.8,
+  ease: "back.out(2)" // overshoot
+});
+```
+
+## 11. Solid Drawing
+
+```javascript
+gsap.to(".box", {
+  rotationX: 45,
+  rotationY: 30,
+  transformPerspective: 1000,
+  duration: 0.5
+});
+```
+
+## 12. Appeal
+
+```javascript
+gsap.to(".card", {
+  scale: 1.02,
+  boxShadow: "0 20px 40px rgba(0,0,0,0.2)",
+  duration: 0.3,
+  ease: "power1.out"
+});
+```
+
+## GSAP Timeline Pattern
+
+```javascript
+const masterTL = gsap.timeline({ defaults: { ease: "power2.out" }});
+masterTL
+  .add(anticipation())
+  .add(mainAction())
+  .add(followThrough());
+```
+
+## Key GSAP Features
+
+- `gsap.timeline()` - Sequence animations
+- `ease` - 30+ built-in easing functions
+- `stagger` - Offset multiple elements
+- `motionPath` - Arc and path animations
+- `yoyo` / `repeat` - Loop control
+- `"<"` / `"-=0.2"` - Position parameter for overlap

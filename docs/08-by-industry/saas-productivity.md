@@ -3,8 +3,6 @@ name: saas-productivity
 description: Use when designing animations for business tools, project management, collaboration software, or productivity apps
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # SaaS & Productivity Animation Principles
 
 Apply Disney's 12 principles to create efficient, professional experiences that enhance focus and reduce friction.

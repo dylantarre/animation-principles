@@ -3,8 +3,6 @@ name: Animation Principles - Novice
 description: Use when someone has basic awareness of animation principles and wants to start applying them in simple projects
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Building Your Animation Foundation
 
 You know the basics. Now let's understand how to actually use these 12 principles in your work.

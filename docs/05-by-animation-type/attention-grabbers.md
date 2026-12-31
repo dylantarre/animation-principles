@@ -3,8 +3,6 @@ name: attention-grabbers
 description: Use when drawing user focus - notification badges, new feature highlights, error callouts, promotional banners, or any animation meant to attract attention.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Attention-Grabbing Animations
 
 Apply Disney's 12 principles to focus-drawing motion.

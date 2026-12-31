@@ -3,8 +3,6 @@ name: modals-dialogs
 description: Use when animating modals, dialogs, popovers, or overlay content to create smooth entrances and exits
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Modal & Dialog Animation Principles
 
 Apply Disney's 12 principles to modals for seamless, non-jarring transitions.

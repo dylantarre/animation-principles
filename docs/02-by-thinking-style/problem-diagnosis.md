@@ -3,8 +3,6 @@ name: problem-diagnosis
 description: Use when animation "feels wrong" but you can't pinpoint why—debugging floaty movement, stiff characters, unclear action, or any motion that isn't working and needs systematic troubleshooting.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`audit-motion`](../../v2/skills/audit-motion/SKILL.md).
-
 # Problem Diagnosis
 
 Think like a doctor examining symptoms. Something feels wrong. Your job is to identify the specific principle being violated and prescribe the cure. Systematic diagnosis beats random fixes.

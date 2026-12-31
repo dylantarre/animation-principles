@@ -3,8 +3,6 @@ name: react-spring
 description: Use when implementing Disney's 12 animation principles with React Spring's physics-based animations
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`motion-react`](../../v2/skills/motion-react/SKILL.md).
-
 # React Spring Animation Principles
 
 Implement all 12 Disney animation principles using React Spring's spring physics system.

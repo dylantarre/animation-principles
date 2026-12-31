@@ -3,8 +3,6 @@ name: icons-badges
 description: Use when animating icons, badges, avatars, status indicators, or small visual elements to add personality and feedback
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Icon & Badge Animation Principles
 
 Apply Disney's 12 principles to small UI elements for personality and meaningful feedback.

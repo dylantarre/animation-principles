@@ -3,8 +3,6 @@ name: navigation-menus
 description: Use when animating navigation bars, menus, sidebars, or wayfinding elements to create smooth, intuitive transitions
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Navigation & Menu Animation Principles
 
 Apply Disney's 12 principles to navigation for fluid, intuitive wayfinding.

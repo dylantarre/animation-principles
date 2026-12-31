@@ -3,8 +3,6 @@ name: technical-constraints
 description: Use when animation is limited by browser support, platform capabilities, or technical requirements
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Technical Constraints
 
 Work within platform limitations while preserving animation intent.

@@ -3,8 +3,6 @@ name: accessible-motion
 description: Use when implementing reduced motion alternatives, vestibular-safe animations, WCAG compliance, or designing for users with motion sensitivity.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../v2/skills/accessible-motion/SKILL.md).
-
 # Accessible Motion Design
 
 Apply Disney's 12 animation principles while ensuring accessibility for users with vestibular disorders, motion sensitivity, and cognitive disabilities.

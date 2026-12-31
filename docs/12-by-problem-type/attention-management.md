@@ -3,8 +3,6 @@ name: attention-management
 description: Use when wrong elements get attention, important content is missed, or visual hierarchy is broken by animation
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Attention Management
 
 Direct user focus correctly using Disney's principles.

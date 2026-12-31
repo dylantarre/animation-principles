@@ -1,103 +1,146 @@
 ---
 name: accessible-motion
-description: Use when implementing reduced motion alternatives, prefers-reduced-motion, vestibular-safe animations, WCAG 2.2 compliance, or designing for users with motion sensitivity. Gives a Keep, Substitute, Dampen, or Remove decision tree with live matchMedia listeners.
-license: MIT
-metadata:
-  author: dylantarre
-  version: "2.0.0"
+description: Use when implementing reduced motion alternatives, vestibular-safe animations, WCAG compliance, or designing for users with motion sensitivity.
 ---
 
-# Accessible Motion (Production Decision Tree)
+# Accessible Motion Design
 
-**Reduced motion does NOT mean `animation: none` everywhere.** Blindly stripping every transition breaks state comprehension (loading spinners freeze, progress bars vanish, confirmation feedback disappears). Instead, classify every animation by its **role** and apply one of **4 deterministic strategies**.
+Apply Disney's 12 animation principles while ensuring accessibility for users with vestibular disorders, motion sensitivity, and cognitive disabilities.
 
-## The 4 Reduced-Motion Strategies
+## Quick Reference
 
-| Strategy | Motion Role & Examples | Behavior under `prefers-reduced-motion: reduce` | Target Duration |
-|----------|------------------------|-------------------------------------------------|-----------------|
-| **1. Keep** | Essential status indicators (progress bar fill, subtle loading pulse, live meter) | Keep calm non-spatial indicator so state remains unmistakable | `1.5–2 s` gentle pulse or direct value update |
-| **2. Substitute** | Spatial UI transitions (modals, drawers, toasts, tabs, error shakes) & **narrative character actions** | Swap spatial sliding/scaling for **`opacity` / color crossfades**—for story-driven characters, crossfade **2–3 held key drawings** (with optional ghost arc outlines) so the story still reads with zero travel | `100–160 ms` `ease-out` |
-| **3. Dampen** | Subtle micro-feedback (hover elevation, press acknowledgment, focus emphasis, tiny `<5%` scale) | Cut distance/amplitude to near-zero or tint/border feedback only; remove all bounce and overshoot | `80–120 ms` |
-| **4. Remove** | High-risk vestibular / decorative motion (scroll parallax, full-page slides, 3D camera fly-ins, zoom reveals, confetti, autoplay loops) | Eliminate completely; render the final readable static frame immediately (or require explicit Play control) | `0 ms` (or `0.01 ms` for `transitionend` safety) |
+| Principle | Accessible Implementation |
+|-----------|--------------------------|
+| Squash & Stretch | Opacity/color change instead |
+| Anticipation | State change indication without motion |
+| Staging | Focus management, not motion-based |
+| Straight Ahead / Pose to Pose | Instant state changes |
+| Follow Through / Overlapping | Eliminated or minimal fade |
+| Slow In / Slow Out | Instant or very gentle ease |
+| Arc | Straight or no movement |
+| Secondary Action | Reduced or eliminated |
+| Timing | Instant (0ms) or extended duration |
+| Exaggeration | Removed entirely |
+| Solid Drawing | Static visual clarity |
+| Appeal | Clarity over personality |
 
-> **Why `0.01ms` instead of `none` in CSS resets?** Many JS libraries listen for `transitionend` / `animationend` events to unmount portals or modals. Setting `animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;` eliminates visible motion while still firing lifecycle completion events reliably.
+## Core Principle
 
-## Production Implementation Patterns
+Animation should enhance understanding, never hinder it. When motion causes harm, provide alternatives that maintain functionality.
 
-### 1. Positive Opt-In CSS (Safest Pattern)
-Write the static/opacity-safe experience as the baseline, then layer spatial choreography inside `@media (prefers-reduced-motion: no-preference)`:
+## Respecting User Preferences
 
+### CSS Media Query
 ```css
-/* Baseline: accessible for everyone (opacity-only state clarity) */
-.popover {
-  opacity: 0;
-  transition: opacity 140ms ease-out;
-}
-.popover[data-open="true"] {
-  opacity: 1;
+/* Default: Full animation */
+.element {
+    transition: transform 300ms ease-out;
 }
 
-/* Spatial motion layered ONLY when user has not requested reduced motion */
-@media (prefers-reduced-motion: no-preference) {
-  .popover {
-    transform: translateY(-6px) scale(0.96);
-    transform-origin: 50% 0%;
-    transition:
-      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .popover[data-open="true"] {
-    transform: translateY(0) scale(1);
-  }
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .element {
+        transition: opacity 200ms ease-out;
+        /* Or no transition at all */
+        transition: none;
+    }
 }
 ```
 
-### 2. Live OS Preference Listener (React Hook — Responds Without Reload)
-Users frequently toggle "Reduce Motion" in OS settings mid-session. Subscribe to `MediaQueryList` changes instead of reading `.matches` once at startup:
+### JavaScript Detection
+```javascript
+const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
 
-```ts
-import { useEffect, useState } from "react";
-
-const QUERY = "(prefers-reduced-motion: reduce)";
-
-export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() =>
-    typeof window !== "undefined" ? window.matchMedia(QUERY).matches : false
-  );
-
-  useEffect(() => {
-    const mql = window.matchMedia(QUERY);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    setReduced(mql.matches);
-    mql.addEventListener("change", onChange);
-    return () => mql.removeEventListener("change", onChange);
-  }, []);
-
-  return reduced;
+if (prefersReducedMotion) {
+    // Use instant transitions or subtle fades
+} else {
+    // Use full animations
 }
 ```
 
-### 3. Framework-Level Gating Quick Reference
+## Principle Adaptations
 
-- **Motion (`motion/react`):** Wrap app in `<MotionConfig reducedMotion="user">` (automatically disables `transform`/`layout` motion while keeping `opacity`/`color`).
-- **GSAP:** Wrap spatial timelines in `gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", ...)` with a paired `(prefers-reduced-motion: reduce)` opacity branch.
-- **View Transitions API:** Set `::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.01ms !important; }` inside `@media (prefers-reduced-motion: reduce)`.
-- **SwiftUI:** Read `@Environment(\.accessibilityReduceMotion)` and swap slides/bounces for `.opacity` transitions or `.none`.
-- **Android / Compose:** Respect `Settings.Global.ANIMATOR_DURATION_SCALE` (Compose handles system scale automatically for standard transitions; explicitly disable parallax/ambient loops when scale is `0f`).
+**Squash & Stretch** → Replace with opacity or color changes. A button can darken on press instead of compressing. Loading indicators can pulse opacity instead of bouncing.
 
-## WCAG 2.2 Non-Negotiables
+**Anticipation** → Use static indicators. Show a loading state immediately rather than animated preparation. Hover states change color instantly rather than scaling.
 
-- **2.2.2 Pause, Stop, Hide (Level A):** Any auto-moving, scrolling, or blinking content lasting >5 seconds MUST provide a visible pause/stop/hide mechanism.
-- **2.3.1 Three Flashes or Below Threshold (Level A):** Never flash any area >3 times per second (seizure risk).
-- **2.3.3 Animation from Interactions (Level AAA):** Non-essential interaction-triggered motion must be disableable via `prefers-reduced-motion`.
-- **Vestibular red flags:** Never ship parallax scrolling, opposite-axis scrolling, large-area zooming (>25% of viewport), continuous spinning backgrounds, or unprompted auto-playing motion loops without a reduced-motion bypass.
+**Staging** → Use focus management and visual hierarchy. Scroll to content rather than animated reveals. Static highlighting over motion-based attention.
 
-## Verification Protocol
+**Motion Types** → Instant state changes replace transitions. Toggle switches snap position. Modals appear instantly. Menus show without animation.
 
-1. Emulate reduced motion in headless Chromium (`page.emulateMedia({ reducedMotion: "reduce" })` — or use `capture-frames.mjs`, bundled with the `animation-principles` skill).
-2. Verify every state transition (modal open, error message, loading, tab switch) still communicates clearly without spatial motion.
-3. Confirm focus rings, ARIA live regions, and keyboard dismissal work identically when motion is reduced.
+**Follow Through** → Eliminated. Elements reach final state immediately. No settling, bouncing, or overshoot effects.
 
-## Original v1 Guide
+**Easing** → Either instant (0ms) or very gentle, extended duration (500ms+) with minimal distance. If using motion, slow and subtle.
 
-The full v1 version of this skill, with its original examples, is kept in `references/v1-guide.md`. Load it when working in an older API or tool that this file does not cover.
+**Arc/Paths** → Straight movement only if any movement. Prefer opacity transitions over positional. No circular or complex motion paths.
+
+**Secondary Action** → Significantly reduced or eliminated. Single, clear feedback per interaction. No cascading or staggered animations.
+
+**Timing** → Two approaches: instant (0ms) for snappy feedback, or extended (500ms+) for gentle perception. Avoid 150-400ms range—fast enough to notice, slow enough to trigger symptoms.
+
+**Exaggeration** → Removed entirely. Literal, proportional visual feedback only. No overshoots, bounces, or dramatic effects.
+
+**Solid Drawing** → Maintain visual clarity in static states. Design must work without any animation. Strong contrast and clear hierarchy.
+
+**Appeal** → Appeal through clarity, not personality. Clean, predictable interactions. User confidence in interface stability.
+
+## Safe Motion Patterns
+
+### Generally Safe
+- Opacity fades (keep subtle)
+- Color transitions
+- Small scale changes (<5%)
+- Very slow movement (500ms+)
+- Non-repeating animations
+
+### Potentially Harmful
+- Parallax scrolling
+- Background movement
+- Zoom animations
+- Spinning/rotating elements
+- Fast repeated animations
+- Large moving areas (>1/4 viewport)
+
+### Always Avoid
+- Auto-playing video backgrounds
+- Infinite animations
+- Vestibular-triggering patterns
+- Flashing (seizure risk)
+- Rapid zoom in/out
+
+## WCAG Guidelines
+
+### WCAG 2.1 Success Criteria
+
+**2.3.3 Animation from Interactions (AAA)**
+Motion triggered by interaction can be disabled unless essential.
+
+**2.2.2 Pause, Stop, Hide (A)**
+Moving content lasting >5 seconds must be pausable.
+
+**2.3.1 Three Flashes (A)**
+No content flashes more than 3 times per second.
+
+## Implementation Checklist
+
+- [ ] `prefers-reduced-motion` respected globally
+- [ ] All animations have reduced/no-motion alternative
+- [ ] No auto-playing motion over 5 seconds
+- [ ] User can pause/stop any animation
+- [ ] No content flashes more than 3x/second
+- [ ] Essential functionality works without animation
+- [ ] Focus states clear without motion
+- [ ] Loading states work without animation
+- [ ] Error states visible without motion
+- [ ] Form validation static-friendly
+
+## Testing
+
+1. Enable reduced motion in OS settings
+2. Verify all functionality works
+3. Check all states are clearly communicated
+4. Ensure no motion remains that should be reduced
+5. Test with screen reader users
+6. Validate with vestibular disorder users if possible

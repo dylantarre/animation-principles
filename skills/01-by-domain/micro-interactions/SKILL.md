@@ -1,105 +1,114 @@
 ---
 name: micro-interactions
-description: Use when designing small UI feedback moments like button states, toggles, checkboxes, tooltips, form validation, loading indicators, or notification badges. Applies Disney's 12 principles under 300ms with tactile press and settle.
-license: MIT
-metadata:
-  author: dylantarre
-  version: "2.0.0"
+description: Use when designing small UI feedback moments like button states, toggles, form validation, loading indicators, or notification badges.
 ---
 
-# UI Micro-Interactions
+# Micro-interaction Animation
 
-Micro-interactions happen hundreds of times per session. Disney's 12 principles still govern why they feel responsive instead of cheap—but **restraint, speed, and zero layout shift** rule every decision.
+Apply Disney's 12 animation principles to small UI feedback moments and interface details.
 
-## Calibrated Timing Table
+## Quick Reference
 
-| Control / Moment | Duration | Easing | Disney Principle Lever |
-|------------------|----------|--------|------------------------|
-| Hover lift / color shift | `80–120 ms` | `ease-out` | **Anticipation** (signals readiness) |
-| Active press (`:active`) | `60–100 ms` | `ease-out` | **Squash** (`scale(0.97)` or `scale(1.02, 0.96)`) |
-| Toggle switch thumb | `160–220 ms` | Spring / `cubic-bezier(0.34, 1.4, 0.64, 1)` | **Follow Through** (subtle settle, ≤6% overshoot) |
-| Checkbox SVG draw | `160–200 ms` (`+30 ms` stroke delay) | `ease-out` | **Overlapping Action** (box fills, then check draws) |
-| Tooltip enter / exit | `140 ms` in / `90 ms` out | `ease-out` / `ease-in` | **Staging** (`transform-origin` toward trigger) |
-| Copy / save icon swap | `150–180 ms` | `ease-out` | **Secondary Action** (scale `0.7 → 1` + opacity crossfade) |
-| Form validation error | `240–300 ms` | Decaying horizontal shake (`±6 px → ±3 px → 0`) | **Exaggeration** (unmistakable without alarm) |
-| Notification badge pop | `200–260 ms` | Spring (`1.0 → 1.16 → 1.0`) | **Appeal + Squash/Stretch** |
-| Skeleton shimmer | `1400–1800 ms` | Gentle `ease-in-out` loop | **Timing** (calm wait; pauses under reduced motion) |
+| Principle | Micro-interaction Implementation |
+|-----------|--------------------------------|
+| Squash & Stretch | Button press compression, toggle bounce |
+| Anticipation | Hover state hints, pre-click feedback |
+| Staging | Focus attention on active element |
+| Straight Ahead / Pose to Pose | Progress vs state changes |
+| Follow Through / Overlapping | Ripple effects, settling motion |
+| Slow In / Slow Out | Snappy but smooth transitions |
+| Arc | Toggle switches, circular menus |
+| Secondary Action | Icons respond to parent state |
+| Timing | 100-300ms for most interactions |
+| Exaggeration | Clear but not distracting |
+| Solid Drawing | Consistent transform behavior |
+| Appeal | Delightful, purposeful feedback |
 
-## Tactile Production Patterns
+## Principle Applications
 
-### 1. Compositor-Only Tactile Button (Zero `box-shadow` Thrashing)
+**Squash & Stretch**: Buttons compress slightly on press (scaleY: 0.95). Toggle thumbs squash when hitting bounds. Notification badges bounce on update. Keep subtle—this is UI, not cartoon.
+
+**Anticipation**: Hover states prepare for click. Buttons lift/grow slightly before press animation. Draggable items elevate on grab start. Loading spinners wind up before spinning.
+
+**Staging**: Active form field clearly distinguished. Error states demand attention. Success confirmations are unmistakable. One interaction feedback at a time.
+
+**Straight Ahead vs Pose to Pose**: Progress indicators animate continuously (straight ahead). Checkboxes snap between states (pose to pose). Combine: loading indicator ends with state-change snap.
+
+**Follow Through & Overlapping**: Ripple effects expand past tap point. Toggle switches overshoot then settle. Checkmarks draw with slight delay after box fills. Menu items stagger in.
+
+**Slow In / Slow Out**: Quick ease-out for responsive feel. 100ms with ease-out feels instant. Avoid linear—looks broken. Snappy entrance, gentle settling.
+
+**Arc**: Toggle switches travel in slight arc. Circular action buttons expand radially. Dropdown carets rotate smoothly. Menu items can follow curved path.
+
+**Secondary Action**: Icon changes color as button state changes. Badge count updates with parent notification. Helper text appears as input focuses. Shadow responds to elevation.
+
+**Timing**: Immediate feedback: 50-100ms. Standard transitions: 100-200ms. Complex micro-interactions: 200-300ms. Anything longer feels sluggish for small UI.
+
+**Exaggeration**: Enough to notice, not enough to distract. Error shakes: 3-5px, not 20px. Success scales: 1.05-1.1, not 1.5. Subtle but unmistakable.
+
+**Solid Drawing**: Transform origin matters—buttons scale from center, tooltips from pointer. Consistent behavior across similar elements. Maintain visual integrity during animation.
+
+**Appeal**: Micro-interactions add personality without overwhelming. Users should feel the interface is responsive and alive. Small delights build into overall experience quality.
+
+## Component Patterns
+
+### Button States
 ```css
-.btn {
-  position: relative;
-  transform: translateY(0) scale(1);
-  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+.button {
+    transition: transform 100ms ease-out,
+                box-shadow 100ms ease-out;
 }
-/* Pre-rendered elevated shadow on pseudo-element; animate opacity only */
-.btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.16);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 120ms ease-out;
+.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
-.btn:hover { transform: translateY(-1px); }
-.btn:hover::after { opacity: 1; }
-.btn:active {
-  transform: translateY(0) scale(1.015, 0.965); /* Volume-preserving micro squash */
-  transition-duration: 70ms;
+.button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
 }
 ```
 
-### 2. Overlapping Checkbox Fill + Checkmark Stroke
+### Toggle Switch
 ```css
-.checkbox-box {
-  transition: background-color 140ms ease-out, transform 120ms ease-out;
+.toggle-thumb {
+    transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.checkbox-input:checked + .checkbox-box {
-  transform: scale(1.04);
-}
-.checkbox-mark {
-  stroke-dasharray: 22;
-  stroke-dashoffset: 22;
-  transition: stroke-dashoffset 180ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
-}
-.checkbox-input:checked + .checkbox-box .checkbox-mark {
-  stroke-dashoffset: 0;
+.toggle-thumb.active {
+    transform: translateX(20px);
 }
 ```
 
-### 3. Decaying Error Shake (Exaggeration with Restraint)
+### Checkbox
 ```css
-@keyframes field-shake {
-  0%, 100% { transform: translateX(0); }
-  20%      { transform: translateX(-6px); }
-  45%      { transform: translateX(5px); }
-  70%      { transform: translateX(-3px); }
-  88%      { transform: translateX(1.5px); }
+.checkmark {
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    transition: stroke-dashoffset 200ms ease-out 50ms;
 }
-.field-invalid {
-  animation: field-shake 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+.checkbox:checked + .checkmark {
+    stroke-dashoffset: 0;
 }
 ```
 
-## Rules for Frequency & Interruptibility
+## Timing Reference
 
-- **High-frequency controls** (toolbar buttons, keyboard-driven menus, search inputs): Keep ≤`140 ms`, zero bounce, skip anticipation wind-up.
-- **State toggles & confirmations** (bookmark, copy, subscribe, toggle): Allow a single spring overshoot (`1.06–1.12`) or icon morph so the state change reads effortlessly in peripheral vision.
-- **Always interruptible:** Hovering off mid-transition or rapid double-clicking must smoothly reverse from the current computed transform—CSS transitions and spring physics handle this natively; avoid `setTimeout` animation locks.
-- **Disabled controls:** Zero hover/press animation; lower opacity immediately.
-- **Reduced motion:** Under `@media (prefers-reduced-motion: reduce)`, replace shakes, slides, and bounces with immediate border/color/opacity state shifts (`≤100 ms`).
+| Interaction | Duration | Easing |
+|-------------|----------|--------|
+| Hover | 100ms | ease-out |
+| Click/tap | 100ms | ease-out |
+| Toggle | 150-200ms | spring/elastic |
+| Checkbox | 150ms | ease-out |
+| Focus ring | 100ms | ease-out |
+| Tooltip show | 150ms | ease-out |
+| Tooltip hide | 100ms | ease-in |
+| Badge update | 200ms | elastic |
+| Form error | 200ms | ease-out |
 
-## Never Ship
+## Best Practices
 
-- **Never** exceed `300 ms` on a button, toggle, tooltip, or dropdown—past 300 ms users perceive lag, not polish.
-- **Never** bounce or squash elements in dense tables, financial confirm buttons, or destructive delete dialogs.
-- **Never** trigger a tooltip instantaneously on accidental pointer pass-through; wait `250–400 ms` for the first tooltip, then `0 ms` when moving between sibling tooltips (warm-up window).
-- **Never** animate `border-width`, `font-weight`, or `padding` on hover—they reflow neighboring elements.
-
-## Original v1 Guide
-
-The full v1 version of this skill, with its original examples, is kept in `references/v1-guide.md`. Load it when working in an older API or tool that this file does not cover.
+1. Every interactive element needs feedback
+2. Disabled states: no animation, reduced opacity
+3. Group related feedback together
+4. Don't animate on every change—filter unnecessary updates
+5. Test without animation—functionality shouldn't depend on it
+6. Respect `prefers-reduced-motion`

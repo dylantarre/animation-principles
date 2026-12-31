@@ -3,8 +3,6 @@ name: gesture-responses
 description: Use when responding to touch or click interactions - button presses, drag feedback, swipe responses, tap ripples, or any direct manipulation animation.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`mobile-touch`](../../v2/skills/mobile-touch/SKILL.md).
-
 # Gesture Response Animations
 
 Apply Disney's 12 principles to direct user interactions.

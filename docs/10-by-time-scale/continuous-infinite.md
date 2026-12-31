@@ -3,8 +3,6 @@ name: continuous-infinite
 description: Use when building ongoing loop animations - loading states, ambient motion, background effects that run indefinitely without user fatigue
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Continuous Animations (Infinite)
 
 Infinite animations run **without end state**. They indicate ongoing processes, create ambient atmosphere, or provide persistent visual interest. The challenge: avoiding fatigue.

@@ -3,8 +3,6 @@ name: rive-animations
 description: Use when implementing Disney's 12 animation principles with Rive interactive animations
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Rive Animation Principles
 
 Implement all 12 Disney animation principles using Rive's state machine and interactive animations.

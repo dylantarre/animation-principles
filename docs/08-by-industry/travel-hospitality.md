@@ -3,8 +3,6 @@ name: travel-hospitality
 description: Use when designing animations for travel booking, hospitality apps, tourism platforms, or vacation planning experiences
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Travel & Hospitality Animation Principles
 
 Apply Disney's 12 principles to create aspirational, exciting experiences that inspire wanderlust and build booking confidence.

@@ -3,8 +3,6 @@ name: universal-emotion
 description: Use when you need to achieve any emotional outcome through animation—provides a framework for mapping Disney principles to any target emotion.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Universal Emotion Animation Framework
 
 Map Disney's 12 principles to any emotional goal through systematic analysis.

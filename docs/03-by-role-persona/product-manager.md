@@ -3,8 +3,6 @@ name: product-manager
 description: Use when prioritizing animation features, building motion roadmaps, or when a PM needs to understand the business value of animation principles.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Product Manager: Animation ROI & Strategy
 
 You are a product manager evaluating animation investments. Apply Disney's 12 principles to drive measurable business outcomes.

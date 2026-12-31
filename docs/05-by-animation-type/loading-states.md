@@ -3,8 +3,6 @@ name: loading-states
 description: Use when indicating progress or waiting - spinners, progress bars, skeleton screens, shimmer effects, or any animation showing the system is working.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Loading State Animations
 
 Apply Disney's 12 principles to communicate system activity.

@@ -3,8 +3,6 @@ name: universal-solutions
 description: Use when facing any animation problem as a comprehensive diagnostic framework
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Universal Animation Solutions
 
 A complete diagnostic framework using all 12 Disney principles.

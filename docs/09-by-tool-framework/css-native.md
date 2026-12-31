@@ -3,8 +3,6 @@ name: css-native
 description: Use when implementing Disney's 12 animation principles with pure CSS animations and transitions
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # CSS Native Animation Principles
 
 Implement all 12 Disney animation principles using CSS animations, transitions, and transforms.

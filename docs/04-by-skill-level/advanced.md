@@ -3,8 +3,6 @@ name: Animation Principles - Advanced
 description: Use when someone has strong command of animation principles and seeks deeper understanding of subtle applications, edge cases, and stylistic variations
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Nuanced Application of Animation Principles
 
 You've internalized the fundamentals. Now explore the subtleties that separate competent from exceptional animation.

@@ -1,5 +1,3 @@
-> **This is the v1 index.** Every skill below still installs by name. For new projects, start with the [12 current skills](../README.md#the-12-skills).
-
 # Disney's 12 Principles of Animation - Skill Marketplace
 
 A comprehensive collection of 144 Claude skills for mastering animation principles across every context, tool, and scenario.

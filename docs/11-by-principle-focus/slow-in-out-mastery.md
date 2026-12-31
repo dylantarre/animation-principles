@@ -3,8 +3,6 @@ name: slow-in-out-mastery
 description: Use when designing easing curves, controlling motion pacing, creating natural acceleration/deceleration, or making movements feel physically grounded.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Slow In / Slow Out Mastery
 
 ## The Physics Principle

@@ -3,8 +3,6 @@ name: Animation Principles - Deep Dive
 description: Use when someone needs comprehensive reference material on animation principles with technical depth and extensive context
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Complete Animation Principles Reference
 
 Comprehensive technical guide to Disney's 12 principles with implementation details.

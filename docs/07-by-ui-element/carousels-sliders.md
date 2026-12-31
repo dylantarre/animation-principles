@@ -3,8 +3,6 @@ name: carousels-sliders
 description: Use when animating carousels, sliders, image galleries, or horizontally scrolling content for smooth navigation
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Carousel & Slider Animation Principles
 
 Apply Disney's 12 principles to carousels and sliders for smooth, intuitive navigation.

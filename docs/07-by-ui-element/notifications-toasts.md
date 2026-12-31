@@ -3,8 +3,6 @@ name: notifications-toasts
 description: Use when animating notifications, toasts, alerts, snackbars, or system messages to grab attention appropriately
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Notification & Toast Animation Principles
 
 Apply Disney's 12 principles to notifications for attention-grabbing yet non-disruptive alerts.

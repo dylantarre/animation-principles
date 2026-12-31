@@ -3,8 +3,6 @@ name: Animation Principles - Teaching Others
 description: Use when someone needs to explain animation principles to students, mentees, or team members at various skill levels
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Teaching the 12 Principles Effectively
 
 Teaching animation principles requires meeting students where they are. Here's how to communicate each principle at different levels.

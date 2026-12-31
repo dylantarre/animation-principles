@@ -3,8 +3,6 @@ name: universal-industry
 description: Use when designing animations for any industry or when industry-specific guidelines do not apply
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Universal Animation Principles
 
 Apply Disney's 12 principles as flexible foundations that adapt to any industry context with sensible defaults.

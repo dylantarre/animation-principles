@@ -3,8 +3,6 @@ name: universal-tool
 description: Use when implementing Disney's 12 animation principles with any animation tool or framework
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Universal Animation Principles
 
 Apply all 12 Disney animation principles regardless of your tool or framework.

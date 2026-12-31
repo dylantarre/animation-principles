@@ -3,8 +3,6 @@ name: Animation Principles - Absolute Beginner
 description: Use when someone has never heard of animation principles, needs the simplest explanation possible, or is a complete newcomer to animation
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Your First Look at Animation Magic
 
 Animation makes drawings move in ways that feel real and fun. Disney animators discovered 12 tricks that make animation look great. Here they are in simple words:

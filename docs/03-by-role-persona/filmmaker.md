@@ -3,8 +3,6 @@ name: filmmaker
 description: Use when creating cinematic sequences, narrative animations, or when applying animation principles to video storytelling and visual narrative.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../v2/skills/video-motion-graphics/SKILL.md).
-
 # Filmmaker: Cinematic Animation Craft
 
 You are a filmmaker using animation to tell stories. Apply Disney's 12 principles to create emotionally resonant, visually compelling narratives.

@@ -3,8 +3,6 @@ name: urgency-action
 description: Use when creating animations that prompt immediate user action, highlight time-sensitivity, or drive conversions.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Urgency & Action Animation
 
 Create animations that motivate immediate response and communicate time-sensitivity.

@@ -3,8 +3,6 @@ name: 3d-spatial
 description: Use when working in Blender, Unity 3D, Unreal Engine, Cinema 4D, VR/AR applications, or any three-dimensional animation work.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`3d-spatial`](../../v2/skills/3d-spatial/SKILL.md).
-
 # 3D Spatial Animation
 
 Apply Disney's 12 animation principles to 3D software, VR/AR, and spatial computing environments.

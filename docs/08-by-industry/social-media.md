@@ -3,8 +3,6 @@ name: social-media
 description: Use when designing animations for social platforms, messaging apps, content sharing, or community features
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../v2/skills/video-motion-graphics/SKILL.md).
-
 # Social Media Animation Principles
 
 Apply Disney's 12 principles to create engaging, expressive experiences that encourage interaction and emotional connection.

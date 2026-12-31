@@ -3,8 +3,6 @@ name: motion-one
 description: Use when implementing Disney's 12 animation principles with Motion One (modern, lightweight animation library)
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`motion-react`](../../v2/skills/motion-react/SKILL.md).
-
 # Motion One Animation Principles
 
 Implement all 12 Disney animation principles using Motion One's performant Web Animations API wrapper.

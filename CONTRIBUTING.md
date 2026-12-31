@@ -1,27 +1,161 @@
 # Contributing to Animation Principles
 
-Contributions that improve physical motion calibration, modern platform recipes, verification tooling, or evaluation cases are welcome.
+Thank you for your interest in contributing to the Animation Principles Skill Marketplace!
 
-## Architecture Principles (v2.0)
+## Ways to Contribute
 
-1. **Progressive disclosure over skill sprawl:** Keep top-level skills lean (`v2/skills/<name>/SKILL.md`, under 500 lines) so startup Level 1 metadata stays compact across all harnesses. Put extended lookup tables, platform guides, and migration sheets in `references/*.md`.
-2. **Strict `agentskills.io` frontmatter:** Use only standard keys (`name`, `description`, `license`, `compatibility`, `metadata`). `name` must be lowercase kebab-case matching the directory name. Do not add vendor-only keys.
-3. **Model-agnostic phrasing:** Write direct imperative instructions that work identically on **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **DeepSeek**, and other coding agents.
-4. **Numbers over adjectives:** Prefer calibrated durations, spring configs, cubic-bezier curves, and explicit `Never Ship` rules over generic prose.
-5. **No anti-patterns in examples:** Every code snippet must animate compositor-safe properties (`transform`, `opacity`, `clip-path`) and respect `prefers-reduced-motion`.
-6. **Never break v1:** `skills/` and `docs/` hold the v1 collection that people still install and update. Work in `v2/skills/`, then run `node scripts/sync-v1-paths.mjs`. The validator enforces this through `evals/v1-compat.json`.
+### 1. Add New Skills
 
-## Validation Checklist
+We're always looking for new skills that cover:
+- Additional industries or domains
+- New animation frameworks/tools
+- Different cultural perspectives on motion
+- Specialized use cases
 
-Run the automated validator before opening a pull request:
+### 2. Improve Existing Skills
 
-```bash
-node evals/validate.mjs
+- Fix errors or unclear explanations
+- Add better code examples
+- Improve timing recommendations
+- Add accessibility considerations
+
+### 3. Documentation
+
+- Fix typos and grammar
+- Improve examples
+- Add translations
+- Enhance the index or navigation
+
+### 4. Report Issues
+
+- Skills that don't work as expected
+- Missing coverage for important use cases
+- Outdated framework information
+
+---
+
+## Skill Writing Guidelines
+
+### File Structure
+
+Each skill lives in a directory under the appropriate category:
+
+```
+skills/
+  <category>/
+    <skill-name>/
+      SKILL.md
 ```
 
-If adding or updating demo animations, verify them with the bundled tools:
+### SKILL.md Format
+
+```markdown
+---
+name: skill-name-with-hyphens
+description: Use when [specific triggering conditions]. Third person, max 500 chars.
+---
+
+# Skill Title
+
+Brief overview of what this skill teaches.
+
+## Quick Reference
+
+| Principle | Application |
+|-----------|-------------|
+| Squash & Stretch | How it applies here |
+| ... | ... |
+
+## Detailed Sections
+
+Explain each principle in context...
+
+## Code Examples (if applicable)
+
+```css
+/* Practical code */
+```
+
+## Common Mistakes
+
+- What to avoid
+```
+
+### Naming Conventions
+
+- Use lowercase with hyphens: `joy-delight`, not `JoyDelight` or `joy_delight`
+- Be descriptive: `fintech-banking` not `finance`
+- Keep names under 30 characters
+
+### Description Requirements
+
+- Start with "Use when..."
+- Focus on triggering conditions, not what the skill does
+- Third person voice
+- Max 500 characters
+- No workflow summaries
+
+### Quality Standards
+
+1. **Accuracy**: Principles should be correctly applied
+2. **Practicality**: Include actionable guidance
+3. **Conciseness**: Under 500 words for main content
+4. **Code examples**: When applicable, provide working code
+5. **Timing values**: Be specific (e.g., "200-300ms" not "fast")
+
+---
+
+## Development Workflow
+
+### 1. Fork the Repository
 
 ```bash
-node v2/skills/animation-principles/scripts/audit-motion.mjs <your-file>
-node v2/skills/animation-principles/scripts/capture-frames.mjs <your-demo.html> --out /tmp/filmstrip.png
+git clone https://github.com/YOUR-USERNAME/animation-principles.git
+cd animation-principles
 ```
+
+### 2. Create a Branch
+
+```bash
+git checkout -b add-new-skill-name
+```
+
+### 3. Write Your Skill
+
+Create the skill in the appropriate category directory.
+
+### 4. Test Your Skill
+
+- Read through for clarity
+- Verify code examples work
+- Check timing recommendations make sense
+- Ensure all 12 principles are addressed (if applicable)
+
+### 5. Update Documentation
+
+If adding a new skill, add it to `docs/index.md` in the appropriate table.
+
+### 6. Submit a Pull Request
+
+- Clear title describing the addition
+- Brief description of what the skill covers
+- Any special considerations
+
+---
+
+## Code of Conduct
+
+- Be respectful and constructive
+- Focus on the work, not the person
+- Welcome newcomers
+- Assume good intent
+
+---
+
+## Questions?
+
+Open an issue with the "question" label and we'll help you out.
+
+---
+
+Thank you for helping make animation principles accessible to everyone!

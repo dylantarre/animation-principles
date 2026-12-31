@@ -3,8 +3,6 @@ name: professionalism-credibility
 description: Use when creating animations for business contexts that require seriousness, competence, and trustworthy presentation.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Professionalism & Credibility Animation
 
 Create animations that convey competence, seriousness, and business-appropriate polish.

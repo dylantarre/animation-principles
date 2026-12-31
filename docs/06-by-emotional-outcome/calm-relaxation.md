@@ -3,8 +3,6 @@ name: calm-relaxation
 description: Use when creating animations that soothe users, reduce anxiety, or create peaceful, meditative experiences.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Calm & Relaxation Animation
 
 Create animations that soothe, settle, and create peaceful user experiences.

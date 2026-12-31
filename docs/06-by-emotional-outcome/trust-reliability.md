@@ -3,8 +3,6 @@ name: trust-reliability
 description: Use when creating animations that build user confidence, establish credibility, and communicate dependability.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Trust & Reliability Animation
 
 Create animations that establish confidence, consistency, and dependable user experiences.

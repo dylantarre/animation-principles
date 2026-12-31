@@ -3,8 +3,6 @@ name: power-confidence
 description: Use when creating animations that convey strength, authority, or bold confidence in brand and product.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Power & Confidence Animation
 
 Create animations that convey strength, authority, and commanding presence.

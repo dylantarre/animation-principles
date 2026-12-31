@@ -3,8 +3,6 @@ name: page-transitions
 description: Use when implementing route changes, view transitions, modal opens/closes, or navigation animation in web and mobile applications.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Page Transition Animation
 
 Apply Disney's 12 animation principles to route changes, view transitions, and navigation patterns.

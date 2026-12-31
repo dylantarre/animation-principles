@@ -3,8 +3,6 @@ name: hover-interactions
 description: Use when creating mouse hover effects - button highlights, card lifts, link underlines, image zooms, or any pointer-triggered animation.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Hover Interaction Animations
 
 Apply Disney's 12 principles to mouse hover states.

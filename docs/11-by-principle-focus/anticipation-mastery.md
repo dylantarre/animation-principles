@@ -3,8 +3,6 @@ name: anticipation-mastery
 description: Use when designing action sequences, user interactions, state transitions, or any motion that needs telegraphing to feel intentional rather than sudden.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Anticipation Mastery
 
 ## The Setup Principle

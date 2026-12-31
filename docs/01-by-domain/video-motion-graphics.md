@@ -3,8 +3,6 @@ name: video-motion-graphics
 description: Use when creating After Effects compositions, Premiere Pro motion, video titles, explainer videos, or broadcast motion graphics.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../v2/skills/video-motion-graphics/SKILL.md).
-
 # Video Motion Graphics
 
 Apply Disney's 12 animation principles to After Effects, Premiere Pro, and video motion design.

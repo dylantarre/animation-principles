@@ -3,8 +3,6 @@ name: lists-grids
 description: Use when animating lists, grids, tables, or collections of items to create smooth ordering, filtering, and loading states
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # List & Grid Animation Principles
 
 Apply Disney's 12 principles to lists and grids for smooth, organized motion.

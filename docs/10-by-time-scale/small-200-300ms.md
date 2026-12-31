@@ -3,8 +3,6 @@ name: small-200-300ms
 description: Use when building small transitions between 200-300ms - modal appearances, card expansions, navigation transitions that users consciously perceive
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Small Transitions (200-300ms)
 
 At 200-300ms, users **consciously perceive motion**. This duration bridges micro-interactions and full animations - ideal for UI state changes.

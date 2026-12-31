@@ -3,8 +3,6 @@ name: appeal-mastery
 description: Use when designing character personalities, creating memorable motion signatures, ensuring animations feel polished, or making visual experiences that audiences want to watch.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Appeal Mastery
 
 ## The Magnetism Principle

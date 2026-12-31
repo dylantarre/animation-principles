@@ -3,8 +3,6 @@ name: exit-animations
 description: Use when elements need to leave the screen - closing modals, dismissing notifications, removing items, page transitions out, or any "leaving view" animation.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Exit Animations
 
 Apply Disney's 12 principles when removing elements from view.

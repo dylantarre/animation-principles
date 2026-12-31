@@ -3,8 +3,6 @@ name: Animation Principles - Master
 description: Use when someone seeks the philosophical foundation of animation principles, wants to understand why they work, or is at a teaching/mentorship level
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # The Philosophy Behind the Principles
 
 Masters don't just apply principles - they understand their origins in human perception and storytelling. This is animation as visual psychology.

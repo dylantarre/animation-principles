@@ -3,8 +3,6 @@ name: Animation Principles - Refresher
 description: Use when an experienced animator needs a quick reminder of the 12 principles without basic explanations
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Quick Principles Refresher
 
 You know these. Here's the checklist.

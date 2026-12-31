@@ -3,8 +3,6 @@ name: squash-stretch-mastery
 description: Use when implementing deformation effects, bounce animations, impact responses, or any motion requiring organic elasticity and weight expression.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Squash & Stretch Mastery
 
 ## The Foundation Principle

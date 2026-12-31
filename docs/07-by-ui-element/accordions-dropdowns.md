@@ -3,8 +3,6 @@ name: accordions-dropdowns
 description: Use when animating accordions, collapsibles, dropdowns, or expand/collapse elements for smooth reveal transitions
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Accordion & Dropdown Animation Principles
 
 Apply Disney's 12 principles to expand/collapse elements for smooth, informative reveals.

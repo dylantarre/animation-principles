@@ -3,8 +3,6 @@ name: feedback-indicators
 description: Use when confirming user actions - success checkmarks, error alerts, form validation, save confirmations, or any animation acknowledging what the user did.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Feedback Indicator Animations
 
 Apply Disney's 12 principles to action confirmation animations.

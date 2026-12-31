@@ -3,8 +3,6 @@ name: cards-containers
 description: Use when animating cards, panels, tiles, or container elements to create depth and interactivity
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Card & Container Animation Principles
 
 Apply Disney's 12 principles to cards and containers for engaging, dimensional interfaces.

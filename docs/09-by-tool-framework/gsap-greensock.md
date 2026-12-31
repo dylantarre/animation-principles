@@ -3,8 +3,6 @@ name: gsap-greensock
 description: Use when implementing Disney's 12 animation principles with GSAP (GreenSock Animation Platform)
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`gsap-greensock`](../../v2/skills/gsap-greensock/SKILL.md).
-
 # GSAP Animation Principles
 
 Implement all 12 Disney animation principles using GSAP's powerful timeline and tween system.

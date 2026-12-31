@@ -3,8 +3,6 @@ name: universal-patterns
 description: Use when creating any animation type - provides foundational timing, easing, and principle application that applies to all motion in interfaces.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Universal Animation Patterns
 
 Apply Disney's 12 principles as baseline defaults for any animation.

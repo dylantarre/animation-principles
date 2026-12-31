@@ -3,8 +3,6 @@ name: accessibility-issues
 description: Use when animation excludes users with vestibular disorders, cognitive disabilities, or assistive technology needs
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../v2/skills/accessible-motion/SKILL.md).
-
 # Accessibility Issues
 
 Make animations inclusive using Disney's principles thoughtfully.

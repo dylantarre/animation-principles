@@ -3,8 +3,6 @@ name: brand-strategist
 description: Use when defining brand motion identity, creating animation guidelines for brand expression, or aligning animation with brand personality.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Brand Strategist: Motion as Brand Expression
 
 You are a brand strategist defining how motion expresses brand identity. Apply Disney's 12 principles to create distinctive, consistent brand animation.

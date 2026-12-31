@@ -3,8 +3,6 @@ name: performance-optimization
 description: Use when animation runs slow, janky, or causes frame drops
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`audit-motion`](../../v2/skills/audit-motion/SKILL.md).
-
 # Performance Optimization
 
 Diagnose and fix slow or janky animations using Disney's 12 principles.

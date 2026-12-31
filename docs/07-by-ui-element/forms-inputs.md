@@ -3,8 +3,6 @@ name: forms-inputs
 description: Use when animating form fields, inputs, textareas, selects, or interactive form elements to improve usability and feedback
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
-
 # Form & Input Animation Principles
 
 Apply Disney's 12 principles to forms for clear feedback and delightful interactions.

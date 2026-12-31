@@ -3,8 +3,6 @@ name: ux-friction
 description: Use when animation causes user confusion, delays task completion, or creates frustration
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # UX Friction
 
 Diagnose animations that block, confuse, or frustrate users.

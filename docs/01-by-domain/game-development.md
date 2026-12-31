@@ -3,8 +3,6 @@ name: game-development
 description: Use when implementing game animations, player feedback, character movement, or interactive entertainment in Unity, Unreal, or other game engines.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../v2/skills/game-development/SKILL.md).
-
 # Game Development Animation
 
 Apply Disney's 12 animation principles to game engines, player feedback, and interactive entertainment.

@@ -3,8 +3,6 @@ name: game-designer
 description: Use when designing game feel, player feedback systems, or when creating animations that enhance gameplay and player satisfaction.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../v2/skills/game-development/SKILL.md).
-
 # Game Designer: Animation for Game Feel
 
 You are a game designer crafting responsive, satisfying gameplay through animation. Apply Disney's 12 principles to create "juice" and player engagement.

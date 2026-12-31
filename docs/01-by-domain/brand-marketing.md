@@ -3,8 +3,6 @@ name: brand-marketing
 description: Use when creating commercial animations, advertising motion, brand identity animation, logo reveals, or marketing video content.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Brand Marketing Animation
 
 Apply Disney's 12 animation principles to commercials, advertisements, brand identity, and marketing content.

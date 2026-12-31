@@ -3,8 +3,6 @@ name: instant-0-100ms
 description: Use when building instantaneous UI feedback under 100ms - button presses, toggles, state changes that feel immediate and responsive
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
-
 # Instant Animations (0-100ms)
 
 Animations under 100ms feel **instantaneous** to users. This duration is for immediate feedback that confirms actions without perceived delay.

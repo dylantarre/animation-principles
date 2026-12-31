@@ -3,8 +3,6 @@ name: web-motion-design
 description: Use when building CSS animations, JavaScript transitions, React/Vue motion, or any browser-based animation work.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Web Motion Design
 
 Apply Disney's 12 animation principles to CSS, JavaScript, and frontend frameworks.

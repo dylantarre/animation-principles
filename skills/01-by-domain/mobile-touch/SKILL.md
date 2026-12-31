@@ -1,97 +1,88 @@
 ---
 name: mobile-touch
-description: Use when designing iOS/Android gestures, haptic feedback, touch interactions, bottom sheets, swipe cards, or native mobile animations. Applies Disney's 12 principles in SwiftUI, UIKit, Jetpack Compose, and React Native Reanimated with interruptible springs.
-license: MIT
-metadata:
-  author: dylantarre
-  version: "2.0.0"
+description: Use when designing iOS/Android gestures, haptic feedback, touch interactions, or native mobile animations.
 ---
 
-# Mobile Touch & Native Motion
+# Mobile Touch Animation
 
-Apply Disney's 12 animation principles to modern mobile platforms: **SwiftUI**, **Jetpack Compose**, and **React Native Reanimated 3/4 + Gesture Handler**.
+Apply Disney's 12 animation principles to mobile gestures, haptics, and native app motion.
 
-## Core Rule: Direct Manipulation First
+## Quick Reference
 
-On touch screens, users physically hold the UI. **Interruptibility and velocity preservation are non-negotiable**:
-- A sheet, card, or drawer mid-animation must reverse smoothly if the finger grabs it again—never freeze input until a timer finishes.
-- When a gesture ends, inject the finger's **release velocity** into a spring (`initialVelocity`) so momentum flows seamlessly from touch into Follow Through.
+| Principle | Mobile Implementation |
+|-----------|----------------------|
+| Squash & Stretch | Rubber-banding, bounce on scroll limits |
+| Anticipation | Peek before reveal, long-press preview |
+| Staging | Sheet presentations, focus states |
+| Straight Ahead / Pose to Pose | Gesture-driven vs preset transitions |
+| Follow Through / Overlapping | Momentum scrolling, trailing elements |
+| Slow In / Slow Out | iOS spring animations, Material easing |
+| Arc | Swipe-to-dismiss curves, card throws |
+| Secondary Action | Haptic pulse with visual feedback |
+| Timing | Touch response <100ms, transitions 250-350ms |
+| Exaggeration | Bounce amplitude, haptic intensity |
+| Solid Drawing | Respect safe areas, consistent anchors |
+| Appeal | 60fps minimum, gesture continuity |
 
-## Mobile Timing & Spring Calibration
+## Principle Applications
 
-| Interaction | Duration / Feel | SwiftUI Spring | Compose `SpringSpec` | Reanimated `withSpring` |
-|-------------|-----------------|----------------|----------------------|-------------------------|
-| Tap press / ack | `<100 ms` | `.snappy(duration: 0.18)` | `stiffness: 800, dampingRatio: 0.85` | `{ stiffness: 450, damping: 32 }` |
-| Toggle / pill switch | `160–220 ms` | `.spring(duration: 0.24, bounce: 0.18)` | `stiffness: 500, dampingRatio: 0.72` | `{ stiffness: 360, damping: 24 }` |
-| Sheet / drawer detent | `280–360 ms` | `.spring(duration: 0.36, bounce: 0.08)` | `stiffness: 350, dampingRatio: 0.85` | `{ stiffness: 280, damping: 28, velocity }` |
-| Card throw / dismiss | Velocity-driven | `.interactiveSpring(response: 0.32, dampingFraction: 0.78)` | `stiffness: 300, dampingRatio: 0.78` | `{ stiffness: 260, damping: 22, velocity }` |
-| Celebration / mascot | `400–600 ms` | `.bouncy(duration: 0.45, extraBounce: 0.2)` | `stiffness: 240, dampingRatio: 0.55` | `{ stiffness: 220, damping: 14 }` |
+**Squash & Stretch**: Implement rubber-band effect at scroll boundaries. Pull-to-refresh should stretch content naturally. Buttons compress on touch.
 
-## The 12 Principles on Touch Devices
+**Anticipation**: Long-press shows preview before full action. Drag threshold provides visual hint before item lifts. Swipe shows edge of destination content.
 
-- **Squash & Stretch:** Rubber-banding past scroll boundaries (`d = (c * x) / (c + x)` resistance curve), `scale(0.96)` tactile button press, pull-to-refresh tension.
-- **Anticipation:** Long-press scale-up preview before context menu opens; drag threshold haptic tick (`8–12 pt` hysteresis) before lifting a reorderable row.
-- **Staging:** Recessed scaled background (`scale: 0.94`, rounded top corners, subtle dim scrim) behind bottom sheets so users never lose spatial context.
-- **Straight Ahead vs. Pose to Pose:** Active finger tracking is **straight ahead** (1:1 displacement on the UI thread); release-to-detent snap is **pose to pose** bridged by release velocity.
-- **Follow Through & Overlapping Action:** Momentum scroll deceleration (`UIScrollView.DecelerationRate.normal` / `0.998`), header titles settling `30–50 ms` after sheet arrival, trailing list items.
-- **Slow In & Slow Out:** Use critically damped or lightly underdamped springs on iOS/RN and `EmphasizedDecelerate` / `SpringSpec` on Material 3—never linear on gestures or sheets.
-- **Arc:** Swipe-to-dismiss cards rotate proportionally to horizontal travel (`rotation = dx / 22 deg`) and exit along the throw vector's parabolic arc.
-- **Secondary Action (Haptics):** Sync haptic pulse to the **exact threshold crossing or landing contact**, not gesture start. Pair light selection ticks with detents; medium impact with snap/land.
-- **Solid Drawing:** Respect safe-area insets, Dynamic Island / camera cutouts, and thumb-reach anchors. Keep `matchedGeometryEffect` / shared-element aspect ratios distortion-free.
-- **Appeal:** Run gesture animations on the **native/UI thread** (SwiftUI Metal, Compose UI thread, Reanimated worklets) at 60–120 Hz ProMotion. Honor `accessibilityReduceMotion` / `prefersReducedMotion`.
+**Staging**: Use sheet presentations to maintain context. Dim and scale background during modal focus. Hero transitions connect views meaningfully.
 
-## Modern SwiftUI Pattern (Interruptible Spring + Haptics)
+**Straight Ahead vs Pose to Pose**: Gesture-following animations (drag, pinch) are straight ahead—driven by touch input. System transitions (push, present) are pose to pose—predefined keyframes.
 
+**Follow Through & Overlapping**: Content continues moving after finger lifts (momentum). Navigation bar elements animate slightly after main content. Lists items settle with stagger.
+
+**Slow In / Slow Out**: iOS uses spring physics—configure mass, stiffness, damping. Android Material uses standard easing: `FastOutSlowIn`. Never use linear for user-initiated motion.
+
+**Arc**: Thrown cards follow parabolic arcs. Swipe-to-dismiss curves based on velocity vector. FAB expand/collapse follows natural arc path.
+
+**Secondary Action**: Pair haptic feedback with visual response. Button ripple accompanies press. Success checkmark triggers light haptic.
+
+**Timing**: Touch acknowledgment: <100ms. Quick actions: 150-250ms. View transitions: 250-350ms. Complex animations: 350-500ms. Haptic should sync precisely with visual.
+
+**Exaggeration**: Pull-to-refresh stretches beyond natural—makes feedback clear. Error shake is pronounced. Success animations celebrate appropriately.
+
+**Solid Drawing**: Respect device safe areas during animation. Maintain consistent transform origins. Account for notch/dynamic island in motion paths.
+
+**Appeal**: Minimum 60fps, target 120fps on ProMotion displays. Gesture-driven animation must feel connected to finger. Interruptible animations essential.
+
+## Platform Patterns
+
+### iOS
 ```swift
-import SwiftUI
+// Spring animation with follow-through
+UIView.animate(withDuration: 0.5,
+               delay: 0,
+               usingSpringWithDamping: 0.7,
+               initialSpringVelocity: 0.5,
+               options: .curveEaseOut)
 
-struct TactileActionButton: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isPressed = false
-    @State private var triggerCount = 0
-
-    var body: some View {
-        Button {
-            triggerCount += 1
-        } label: {
-            Label("Save", systemImage: "bookmark.fill")
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
-                .background(.tint, in: Capsule())
-                .foregroundStyle(.white)
-                // Subtle volume-preserving squash on press
-                .scaleEffect(
-                    x: isPressed ? 1.03 : 1.0,
-                    y: isPressed ? 0.94 : 1.0,
-                    anchor: .center
-                )
-        }
-        .buttonStyle(.plain)
-        .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.7), trigger: triggerCount)
-        .animation(reduceMotion ? .none : .spring(duration: 0.22, bounce: 0.25), value: isPressed)
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in isPressed = true }
-                .onEnded { _ in isPressed = false }
-        )
-    }
-}
+// Haptic pairing
+let feedback = UIImpactFeedbackGenerator(style: .medium)
+feedback.impactOccurred()
 ```
 
-## Never Ship (Mobile Anti-Patterns)
+### Android
+```kotlin
+// Material spring animation
+SpringAnimation(view, DynamicAnimation.TRANSLATION_Y)
+    .setSpring(SpringForce()
+        .setStiffness(SpringForce.STIFFNESS_MEDIUM)
+        .setDampingRatio(SpringForce.DAMPING_RATIO_MEDIUM_BOUNCY))
+    .start()
+```
 
-- **Never** write new iOS code with legacy `UIView.animate(withDuration:usingSpringWithDamping:)` unless maintaining an existing UIKit view—prefer SwiftUI `.spring(...)` / `KeyframeAnimator` / `PhaseAnimator`.
-- **Never** run React Native gesture animations over the JS bridge (`Animated` without `useNativeDriver` or JS state updates per touch frame)—use **Reanimated worklets** + `GestureDetector`.
-- **Never** ignore release velocity when snapping a dragged sheet/card to its next detent—discarding velocity feels sticky and broken.
-- **Never** fire haptics on every scroll tick or without matching visual state change.
-- **Never** ignore `accessibilityReduceMotion` (iOS) or `Settings.Global.ANIMATOR_DURATION_SCALE` (Android).
+## Haptic Guidelines
 
-## Deep-Dive References
+| Action | iOS | Android |
+|--------|-----|---------|
+| Selection | `.selection` | `EFFECT_TICK` |
+| Success | `.success` | `EFFECT_CLICK` |
+| Warning | `.warning` | `EFFECT_DOUBLE_CLICK` |
+| Error | `.error` | `EFFECT_HEAVY_CLICK` |
 
-- **SwiftUI (`KeyframeAnimator`, `PhaseAnimator`, `matchedGeometryEffect`, interactive sheets):** Read `references/swiftui-motion.md`
-- **Jetpack Compose (`SpringSpec`, `AnimatedContent`) & React Native Reanimated worklets:** Read `references/compose-and-reanimated.md`
-- **Velocity projection math, rubber-banding, and haptic mapping tables:** Read `references/haptics-and-gestures.md`
-
-## Original v1 Guide
-
-The full v1 version of this skill, with its original examples, is kept in `references/v1-guide.md`. Load it when working in an older API or tool that this file does not cover.
+Haptics are secondary action—always pair with visual confirmation.

@@ -3,8 +3,6 @@ name: transition-sequences
 description: Use when orchestrating multi-step animations - page transitions, onboarding flows, wizard steps, complex reveals, or any choreographed animation sequence.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
-
 # Transition Sequence Animations
 
 Apply Disney's 12 principles to choreographed multi-step motion.

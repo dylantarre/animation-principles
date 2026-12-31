@@ -3,8 +3,6 @@ name: spatial-thinking
 description: Use when animation involves depth, perspective, volume, or three-dimensional awareness—camera moves, character positioning, environmental interaction, or maintaining consistent spatial relationships.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`3d-spatial`](../../v2/skills/3d-spatial/SKILL.md).
-
 # Spatial Thinking
 
 Think like a sculptor working in time. Your characters exist in three-dimensional space, even on a 2D screen. Every frame is a frozen moment in a world with depth.
