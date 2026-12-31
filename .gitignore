@@ -28,3 +28,8 @@ build/
 # Environment
 .env
 .env.local
+.claude/settings.local.json
+
+node_modules/
+evals/.work-*/
+evals/package-lock.json

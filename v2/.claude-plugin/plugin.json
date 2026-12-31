@@ -1,0 +1,26 @@
+{
+  "name": "animation-principles",
+  "description": "Disney's 12 principles of animation for AI coding agents. Reads your project's motion first, then builds, captures, and measures the result.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Dylan Tarre",
+    "url": "https://github.com/dylantarre"
+  },
+  "homepage": "https://github.com/dylantarre/animation-principles",
+  "repository": "https://github.com/dylantarre/animation-principles",
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "motion-design",
+    "disney",
+    "12-principles",
+    "ui-motion",
+    "micro-interactions",
+    "remotion",
+    "swiftui",
+    "gsap",
+    "motion",
+    "accessibility",
+    "agent-skills"
+  ]
+}

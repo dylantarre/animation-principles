@@ -1,197 +1,105 @@
-# Animation Principles Skill Marketplace
+# Animation Principles
 
-**Give Claude the superpower of a Disney animator.**
+**Disney's 12 principles of animation, as skills for AI coding agents.** Your agent already knows the principles by name. These skills teach it when to use them, how to make motion match your project, and how to look at the result before calling it done.
 
-A comprehensive collection of 144 Claude Code skills that teach Disney's 12 Principles of Animation and ways to apply them across every context, tool, and scenario imaginable. 
+[![GitHub stars](https://img.shields.io/github/stars/dylantarre/animation-principles?style=flat&logo=github&label=stars&color=e3b341)](https://github.com/dylantarre/animation-principles/stargazers)
+[![Skill installs on skills.sh](https://skills.sh/b/dylantarre/animation-principles)](https://skills.sh/dylantarre/animation-principles)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-[![Skills](https://img.shields.io/badge/skills-144-blue)](./docs/index.md)
-[![Categories](https://img.shields.io/badge/categories-12-green)](./docs/index.md)
-[![License](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
+[English](./README.md) | [简体中文](./README.zh-CN.md)
 
----
+<a href="https://dylantarre.github.io/animation-principles/examples/pips-leap.html"><img src="./assets/demos/mascot-landing.gif" width="680" alt="Pip the puffin jumps in both panes. On the left he slides up and down stiffly. On the right he crouches, stretches, leaps, and squashes on landing."></a>
 
-## What is This?
-
-This is a **skill marketplace** for Claude Code that transforms Claude into a Disney animation expert. Whether you're building UI micro-interactions, game animations, loading states, or complex motion sequences, these skills provide contextual guidance rooted in the timeless principles that made Disney animation legendary. 
-
-There are 12 sets of 12 skills each. Use this to give Claude animation powers in any scenario or to learn more yourself. 
-
-### The 12 Principles
-
-| # | Principle | What It Does |
-|---|-----------|--------------|
-| 1 | **Squash & Stretch** | Shows weight and flexibility through deformation |
-| 2 | **Anticipation** | Prepares the viewer for what's coming |
-| 3 | **Staging** | Directs attention to what matters |
-| 4 | **Straight Ahead / Pose to Pose** | Two approaches to creating movement |
-| 5 | **Follow Through / Overlapping** | Parts move at different rates |
-| 6 | **Slow In / Slow Out** | Natural acceleration and deceleration |
-| 7 | **Arc** | Organic curved motion paths |
-| 8 | **Secondary Action** | Supporting movements that reinforce |
-| 9 | **Timing** | Speed conveys weight and emotion |
-| 10 | **Exaggeration** | Push beyond reality for clarity |
-| 11 | **Solid Drawing** | Maintain volume and consistency |
-| 12 | **Appeal** | Charisma that draws viewers in |
-
----
-
-## Installation
-
-### Claude Code Plugin
-
-Add to your Claude Code settings:
-
-```json
-{
-  "plugins": [
-    "animation-principles@github:dylantarre/animation-principles"
-  ]
-}
-```
-
-### Manual Installation
+*The same jump, without the principles and with them. [Step through it frame by frame →](https://dylantarre.github.io/animation-principles/examples/pips-leap.html)*
 
 ```bash
-# Clone to your Claude plugins directory
-git clone https://github.com/dylantarre/animation-principles.git \
-  ~/.claude/plugins/animation-principles
+npx skills add dylantarre/animation-principles/v2
 ```
 
-### Direct Use
+Works with any agent that reads the open [Agent Skills](https://agentskills.io) format, including Claude Code, Codex, Cursor, Antigravity, and OpenCode.
 
-You can also reference skills directly in conversations:
+## What you can ask for
 
-```
-Use the animation-principles:joy-delight skill for this celebration animation
-```
+- "Make our mascot jump for joy when an order ships."
+- "This dropdown feels cheap. Fix it."
+- "Add a side panel that matches the rest of the app."
+- "Why does this animation look janky?"
+- "Make a ten-second title sequence in Remotion."
 
----
+## The six skills
 
-## Skill Categories
+| Skill | What it does |
+|---|---|
+| [`animation-principles`](./v2/skills/animation-principles/SKILL.md) | Decides whether something should move and how it should feel: timing, weight, characters, restraint, and reduced motion |
+| [`web-motion`](./v2/skills/web-motion/SKILL.md) | Menus, dialogs, lists, page changes, and scroll, in CSS, Tailwind, Radix, Motion, and GSAP |
+| [`mobile-motion`](./v2/skills/mobile-motion/SKILL.md) | Gestures, sheets, and haptics in SwiftUI, Jetpack Compose, and Reanimated |
+| [`video-motion`](./v2/skills/video-motion/SKILL.md) | Titles, logo reveals, and explainers in Remotion and After Effects, plus prompts for AI video |
+| [`game-motion`](./v2/skills/game-motion/SKILL.md) | Jumps, hits, and cameras in Godot, Unity, Three.js, and Blender |
+| [`motion-audit`](./v2/skills/motion-audit/SKILL.md) | Captures and measures real frames, then finds what is wrong |
 
-### By Application Domain
-| Skill | Best For |
-|-------|----------|
-| [web-motion-design](docs/01-by-domain/web-motion-design.md) | CSS/JS web animations |
-| [mobile-touch](docs/01-by-domain/mobile-touch.md) | Touch gestures, mobile patterns |
-| [game-development](docs/01-by-domain/game-development.md) | Game UI and characters |
-| [data-visualization](docs/01-by-domain/data-visualization.md) | Charts and data storytelling |
-| [micro-interactions](docs/01-by-domain/micro-interactions.md) | Small, delightful moments |
+Each one is a short file. The detail sits in reference files that load only when needed.
 
-### By Role
-| Skill | Best For |
-|-------|----------|
-| [frontend-developer](docs/03-by-role-persona/frontend-developer.md) | Code-first implementation |
-| [motion-designer](docs/03-by-role-persona/motion-designer.md) | Professional motion design |
-| [game-designer](docs/03-by-role-persona/game-designer.md) | Interactive game motion |
-| [creative-director](docs/03-by-role-persona/creative-director.md) | High-level direction |
+## It can see the motion
 
-### By Tool/Framework
-| Skill | Technology |
-|-------|------------|
-| [css-native](docs/09-by-tool-framework/css-native.md) | Pure CSS animations |
-| [framer-motion](docs/09-by-tool-framework/framer-motion.md) | Framer Motion (React) |
-| [gsap-greensock](docs/09-by-tool-framework/gsap-greensock.md) | GSAP/GreenSock |
-| [react-spring](docs/09-by-tool-framework/react-spring.md) | React Spring |
-| [lottie-bodymovin](docs/09-by-tool-framework/lottie-bodymovin.md) | Lottie animations |
+Code that looks right can still move badly. `motion-audit` runs your page in a headless browser, steps time one frame at a time, and gives the agent a sheet of frames plus measurements: how far each element goes, when it is fastest, where it stalls, and what happens with reduced motion on.
 
-### By Emotional Outcome
-| Skill | Creates |
-|-------|---------|
-| [joy-delight](docs/06-by-emotional-outcome/joy-delight.md) | Happiness and surprise |
-| [trust-reliability](docs/06-by-emotional-outcome/trust-reliability.md) | User confidence |
-| [urgency-action](docs/06-by-emotional-outcome/urgency-action.md) | Immediate action |
-| [elegance-sophistication](docs/06-by-emotional-outcome/elegance-sophistication.md) | Premium feel |
-
-### By Skill Level
-| Skill | Level |
-|-------|-------|
-| [absolute-beginner](docs/04-by-skill-level/absolute-beginner.md) | First introduction |
-| [intermediate](docs/04-by-skill-level/intermediate.md) | Working knowledge |
-| [expert](docs/04-by-skill-level/expert.md) | Professional mastery |
-| [teaching-others](docs/04-by-skill-level/teaching-others.md) | How to teach |
-
-[**View all 144 skills →**](docs/index.md)
-
----
-
-## Quick Start
-
-### New to Animation?
-```
-Use animation-principles:absolute-beginner
+```bash
+node v2/skills/motion-audit/scripts/capture-frames.mjs http://localhost:3000 \
+  --do click:#open-menu --duration 400 --clip '#menu' --out menu.png
 ```
 
-### Frontend Developer?
-```
-Use animation-principles:frontend-developer
-```
+It needs Node 22 and Chrome, with nothing to install from npm. It found a mid-air stall in this project's own jump example that nobody had noticed.
 
-### Need a Specific Framework?
-```
-Use animation-principles:framer-motion
-```
+## Does it help?
 
-### Debugging Animation Issues?
-```
-Use animation-principles:implementation-debugging
-```
+In our latest blind test, two judges compared pages made with and without the skills, on requests we had not tuned for:
 
----
+- **Opus 5.6:** the pages made with the skills were preferred in 7 of 8 judgments.
+- **Haiku, a smaller model:** preferred in 6 of 8, but its to-do list had an undo bug.
 
-## How Skills Work
+It was a small test with AI judges. An earlier draft did not help Opus at all, and [those results are published too](./evals/RESULTS.md).
 
-Each skill teaches Claude how to apply the 12 principles in a specific context. For example:
+## More before and after
 
-**`joy-delight`** teaches:
-- Exaggerated bounces for celebrations
-- Confetti and particle timing
-- Overshoot easing curves
-- When to use playful spring physics
+![A button opens a popover in both panes. On the left it grows slowly from nothing. On the right it opens from the button and closes quickly.](./assets/demos/button-popover.gif)
 
-**`fintech-banking`** teaches:
-- Subtle, trustworthy motion
-- Professional timing (no bounces)
-- Security-conveying transitions
-- Accessibility requirements for finance
+![Three cards appear in both panes. On the left they all slide in together. On the right the main card leads and the others follow.](./assets/demos/staggered-reveal.gif)
 
-**`squash-stretch-mastery`** teaches:
-- Deep theory behind the principle
-- Volume preservation techniques
-- When to break the rules
-- Cross-domain applications
+*These three clips were made by hand to show the ideas. They are not recordings of a model's output.*
 
----
+## Install
 
-## Directory Structure
-
-```
-animation-principles/
-├── README.md
-├── CLAUDE.md              # Claude Code integration instructions
-├── LICENSE
-├── CONTRIBUTING.md
-├── CHANGELOG.md
-├── skills/                # Source skill files
-│   ├── 01-by-domain/
-│   ├── 02-by-thinking-style/
-│   ├── 03-by-role-persona/
-│   ├── 04-by-skill-level/
-│   ├── 05-by-animation-type/
-│   ├── 06-by-emotional-outcome/
-│   ├── 07-by-ui-element/
-│   ├── 08-by-industry/
-│   ├── 09-by-tool-framework/
-│   ├── 10-by-time-scale/
-│   ├── 11-by-principle-focus/
-│   └── 12-by-problem-type/
-└── docs/                  # Rendered documentation
-    └── index.md           # Full skill directory
+```bash
+npx skills add dylantarre/animation-principles/v2                      # all six
+npx skills add dylantarre/animation-principles/v2 --skill web-motion   # just one
+npx skills add dylantarre/animation-principles/v2 --agent codex        # for one agent
 ```
 
----
+As a Claude Code plugin:
 
-## Star History
+```
+/plugin marketplace add dylantarre/animation-principles
+/plugin install animation-principles@animation-principles
+```
+
+For any other agent, point it at [AGENTS.md](./AGENTS.md).
+
+## Already using v1?
+
+**Nothing changes for you.** All 144 original skills are still here, unedited, at the same paths. Your installs, updates, and links keep working:
+
+```bash
+npx skills add dylantarre/animation-principles                          # the original collection
+npx skills add dylantarre/animation-principles --skill framer-motion    # one original skill
+```
+
+The six new skills have new names, so they never replace one you have. Browse the originals in the [v1 index](./docs/index.md), or see [which new skill covers which old ones](./CHANGELOG.md#where-v1-topics-live-now).
+
+## What has been tested
+
+The CSS, React, Tailwind, Motion, GSAP, Remotion, and SwiftUI examples are compiled or run by [the test suite](./evals/test-examples.mjs), and the component examples are played in a real browser and measured. The Blender example is run on 4.3. The Jetpack Compose, Godot, and Unity examples are written from their documentation and have not been compiled.
+
+## Star history
 
 <a href="https://star-history.com/#dylantarre/animation-principles&amp;Date">
   <picture>
@@ -200,30 +108,6 @@ animation-principles/
   </picture>
 </a>
 
----
+## Contributing and credits
 
-## Contributing
-
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-**Ideas for contributions:**
-- New industry-specific skills
-- Additional framework implementations
-- Translations
-- Bug fixes and improvements
-
----
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
----
-
-## Credits
-
-Based on the 12 Principles of Animation developed by Disney animators Ollie Johnston and Frank Thomas, as documented in *The Illusion of Life: Disney Animation* (1981).
-
----
-
-**Made with care for the animation community.**
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Based on the 12 principles set out by Ollie Johnston and Frank Thomas in *The Illusion of Life: Disney Animation* (1981). Released under the [MIT License](./LICENSE).

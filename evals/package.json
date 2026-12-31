@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "description": "Development only. Installs the real libraries so every example in v2/skills can be compiled or run.",
+  "type": "module",
+  "scripts": { "test": "node test-examples.mjs" },
+  "devDependencies": {
+    "@gsap/react": "^2.1.2",
+    "@radix-ui/react-dropdown-menu": "^2",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/media": "4.0.553",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.25.0",
+    "gsap": "^3.15.1",
+    "lightningcss": "^1.30.0",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-native": "^0.89.0",
+    "react-native-gesture-handler": "*",
+    "react-native-reanimated": "^4.9.0",
+    "react-native-worklets": "0.15.x",
+    "remotion": "4.0.553",
+    "tailwindcss": "^4",
+    "@tailwindcss/node": "^4",
+    "three": "^0.188.0",
+    "typescript": "^5.9.0"
+  }
+}

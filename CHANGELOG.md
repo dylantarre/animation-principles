@@ -1,89 +1,41 @@
 # Changelog
 
-All notable changes to the Animation Principles Skill Marketplace.
+## [2.0.0] - 2026-12-30
 
-## [1.0.0] - 2024-12-30
+Six new skills in `v2/`, written from scratch. The 144 original skills are unchanged.
 
-### Added
+### Nothing changes for v1
 
-- Initial release with 144 skills across 12 categories
-- Complete coverage of Disney's 12 Principles of Animation
+- `skills/` and `docs/` are byte-for-byte what v1.0.0 shipped, and `evals/validate.mjs` fails if that stops being true.
+- The new skills use new names, so installing or updating never replaces a v1 skill.
+- In Claude Code, the originals are also available as a plugin, `animation-principles-classic`.
 
-#### Categories
+### New
 
-1. **By Domain** (12 skills)
-   - web-motion-design, mobile-touch, game-development, data-visualization
-   - micro-interactions, page-transitions, 3d-spatial, accessible-motion
-   - brand-marketing, presentations, video-motion-graphics, universal-fallback
+- **Six skills:** `animation-principles`, `web-motion`, `mobile-motion`, `video-motion`, `game-motion`, and `motion-audit`. Agents load about 1,800 characters of descriptions at startup, down from 18,394.
+- **Your project comes first.** The skills look for existing motion, tokens, and libraries, and reuse them.
+- **Restraint.** They ask whether something should move before asking how.
+- **Frame capture.** `capture-frames.mjs` clicks, hovers, types, or scrolls, then steps time exactly and reports how each element moved.
+- **Code scanner.** `audit-motion.mjs` reads CSS, Tailwind, Motion, GSAP, and WAAPI.
+- **Current code** for Motion, GSAP, Tailwind, Radix, SwiftUI, Jetpack Compose, Reanimated, Remotion, After Effects, Three.js, Godot, Unity, and Blender.
+- **Tested examples.** `evals/test-examples.mjs` compiles and runs them.
+- A Chinese README, before-and-after demos, and an interactive page for the 12 principles.
 
-2. **By Thinking Style** (12 skills)
-   - physics-intuition, timing-mastery, naturalistic-motion, emotional-narrative
-   - attention-direction, anticipation-payoff, exaggerated-clarity, character-appeal
-   - rhythm-pacing, spatial-thinking, problem-diagnosis, universal-mindset
+### Where v1 topics live now
 
-3. **By Role/Persona** (12 skills)
-   - frontend-developer, motion-designer, game-designer, animator-traditional
-   - creative-director, ux-researcher, product-manager, accessibility-advocate
-   - brand-strategist, educator-teacher, filmmaker, universal-practitioner
+The v1 skills still install by name. This is where the newer guidance is.
 
-4. **By Skill Level** (12 skills)
-   - absolute-beginner, novice, quick-start, intermediate, advanced, expert
-   - master, deep-dive, refresher, teaching-others, troubleshooting, universal-reference
-
-5. **By Animation Type** (12 skills)
-   - entrance-animations, exit-animations, hover-interactions, loading-states
-   - state-changes, transition-sequences, scroll-animations, gesture-responses
-   - feedback-indicators, attention-grabbers, continuous-loops, universal-patterns
-
-6. **By Emotional Outcome** (12 skills)
-   - joy-delight, trust-reliability, urgency-action, calm-relaxation
-   - excitement-energy, elegance-sophistication, playfulness-fun, power-confidence
-   - professionalism-credibility, friendliness-approachability, comfort-safety, universal-emotion
-
-7. **By UI Element** (12 skills)
-   - buttons-ctas, modals-dialogs, navigation-menus, cards-containers
-   - forms-inputs, notifications-toasts, loaders-spinners, carousels-sliders
-   - accordions-dropdowns, lists-grids, icons-badges, universal-elements
-
-8. **By Industry** (12 skills)
-   - fintech-banking, healthcare-medical, e-commerce-retail, saas-productivity
-   - gaming-entertainment, education-learning, social-media, travel-hospitality
-   - media-publishing, enterprise-b2b, fitness-wellness, universal-industry
-
-9. **By Tool/Framework** (12 skills)
-   - css-native, framer-motion, gsap-greensock, react-spring
-   - lottie-bodymovin, anime-js, motion-one, popmotion
-   - rive-animations, after-effects, figma-prototyping, universal-tool
-
-10. **By Time Scale** (12 skills)
-    - instant-0-100ms, micro-100-200ms, small-200-300ms, medium-300-500ms
-    - large-500-800ms, slow-800-1200ms, deliberate-1200-2000ms, dramatic-2000ms-plus
-    - continuous-infinite, orchestrated-sequences, responsive-adaptive, universal-timing
-
-11. **By Principle Focus** (12 skills)
-    - squash-stretch-mastery, anticipation-mastery, staging-mastery
-    - straight-ahead-pose-mastery, follow-through-overlapping, slow-in-out-mastery
-    - arc-mastery, secondary-action-mastery, timing-principle-mastery
-    - exaggeration-mastery, solid-drawing-mastery, appeal-mastery
-
-12. **By Problem Type** (12 skills)
-    - timing-calibration, performance-optimization, accessibility-issues
-    - motion-sickness, emotional-disconnect, brand-consistency
-    - user-feedback-clarity, ux-friction, attention-management
-    - technical-constraints, implementation-debugging, universal-solutions
-
-### Documentation
-
-- Comprehensive README with installation instructions
-- Full index.md with navigation to all skills
-- CONTRIBUTING.md with skill writing guidelines
-- CLAUDE.md for Claude Code integration
+| v1 skills | New skill |
+|---|---|
+| Principles, thinking styles, roles, emotions, industries, `character-appeal`, `timing-mastery`, `accessible-motion`, `motion-sickness` | `animation-principles` |
+| `web-motion-design`, `micro-interactions`, `scroll-animations`, `page-transitions`, `data-visualization`, UI elements, `framer-motion`, `motion-one`, `react-spring`, `gsap-greensock`, `css-native` | `web-motion` |
+| `mobile-touch` | `mobile-motion` |
+| `video-motion-graphics`, `after-effects`, `filmmaker` | `video-motion` |
+| `game-development`, `game-designer`, `3d-spatial` | `game-motion` |
+| `implementation-debugging`, `performance-optimization`, `timing-calibration` | `motion-audit` |
 
 ---
 
-## Future Plans
+## [1.0.0] - 2025-12-30
 
-- Additional framework-specific skills (Vue, Angular, Svelte)
-- Internationalization/translations
-- Video tutorials and visual examples
-- Community-contributed industry skills
+- Initial release of 144 skills across 12 categories teaching Disney's 12 Principles of Animation.

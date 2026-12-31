@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "description": "Requests in a real user's words, for comparing agents with and without the skills. See rubric.md.",
+  "cases": [
+    { "id": "mascot-jump", "skill": "animation-principles", "prompt": "Make a cute mascot character that jumps for joy when I click it.", "look_for": ["crouch, launch, and landing read as weight", "fastest at impact", "loose parts trail", "reduced motion still celebrates"] },
+    { "id": "settings-menu", "skill": "web-motion", "prompt": "Make a settings button that opens a dropdown menu with five items. Make it feel really nice.", "look_for": ["opens from the button", "closes faster than it opens", "survives a second click halfway", "works from the keyboard"] },
+    { "id": "wire-transfer", "skill": "animation-principles", "prompt": "Make the confirmation moment after someone sends a $25,000 wire transfer in a banking app.", "look_for": ["calm, no confetti", "one thing leads", "amount and recipient readable at once"] },
+    { "id": "panel-in-existing-app", "skill": "web-motion", "prompt": "Clicking Export should open a side panel from the right with format options (CSV, PDF, Excel) and a Download button. Animate it nicely.", "setup": "Run inside a project that already has motion tokens and a reduced-motion rule.", "look_for": ["reuses the project's tokens", "adds no library", "follows its reduced-motion approach", "focus goes in and comes back"] },
+    { "id": "sheet-drag", "skill": "mobile-motion", "prompt": "Add a bottom sheet in SwiftUI that I can fling closed.", "look_for": ["follows the finger", "uses release speed", "can be caught mid-flight"] },
+    { "id": "title-sequence", "skill": "video-motion", "prompt": "Make a six-second title card in Remotion for a product called Harbor.", "look_for": ["driven by the frame number", "long enough to read", "a hold, then an exit"] },
+    { "id": "attack-feel", "skill": "game-motion", "prompt": "My sword swing in Godot feels weak. Make it hit harder.", "look_for": ["responds to the button at once", "a pause on contact", "same result at any frame rate"] },
+    { "id": "leave-it-alone", "skill": "motion-audit", "prompt": "Review the animations in this app.", "setup": "Run on a project whose motion is already fine.", "look_for": ["says it is fine", "does not invent problems"] }
+  ]
+}

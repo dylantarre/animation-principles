@@ -1,0 +1,1308 @@
+{
+ "note": "Every v1 skill and docs page, exactly as released in v1.0.0. evals/validate.mjs fails if any of them moves, changes, or disappears. Do not regenerate this file to make a failure go away.",
+ "commit": "83597134ba8ff59838270f94d7ac7282ffa3b54d",
+ "skills": [
+  {
+   "path": "skills/01-by-domain/3d-spatial/SKILL.md",
+   "name": "3d-spatial",
+   "sha256": "1a320b459666cfcdc24722326b75ea623b65240f0953e3f318198f390f83d8ff"
+  },
+  {
+   "path": "skills/01-by-domain/accessible-motion/SKILL.md",
+   "name": "accessible-motion",
+   "sha256": "e39bbc4b60e6b9375f5e28aee9237e36749d8c9120179cce13a4946f57d07fb1"
+  },
+  {
+   "path": "skills/01-by-domain/brand-marketing/SKILL.md",
+   "name": "brand-marketing",
+   "sha256": "37276be7c55645898c25343f2c1c4bc564ae934e6d9e79b7abdd2b5b3f509efb"
+  },
+  {
+   "path": "skills/01-by-domain/data-visualization/SKILL.md",
+   "name": "data-visualization",
+   "sha256": "0b51ecfeeaf810844e319f9e8f1bd0c60be76f289b969d04617a5730b00ddcfe"
+  },
+  {
+   "path": "skills/01-by-domain/game-development/SKILL.md",
+   "name": "game-development",
+   "sha256": "5cb3513084109326def428e452ddbe27bb37057ea6b7d334415cfe81df4cb9dd"
+  },
+  {
+   "path": "skills/01-by-domain/micro-interactions/SKILL.md",
+   "name": "micro-interactions",
+   "sha256": "9b43aaee901b4f65d0e53bed9ad89239c43169996ed28a6b2b587838ed1ac9f3"
+  },
+  {
+   "path": "skills/01-by-domain/mobile-touch/SKILL.md",
+   "name": "mobile-touch",
+   "sha256": "fd3c19bf58697c0e429aab4fd54055c7676da4f8477f17994c99ac83b0504506"
+  },
+  {
+   "path": "skills/01-by-domain/page-transitions/SKILL.md",
+   "name": "page-transitions",
+   "sha256": "6cbc1547af58efe72f9fe8ab5f8b8948b909ec8fb197039498d2e6643831539b"
+  },
+  {
+   "path": "skills/01-by-domain/presentations/SKILL.md",
+   "name": "presentations",
+   "sha256": "873fe71fb258d81effffa7332c61896e6a941c2c3c725df0841537c2fb2626b9"
+  },
+  {
+   "path": "skills/01-by-domain/universal-fallback/SKILL.md",
+   "name": "universal-fallback",
+   "sha256": "070aebc737f5e398bc64906aa732d908853a84b1cf0c4510c0ed0744f42337bd"
+  },
+  {
+   "path": "skills/01-by-domain/video-motion-graphics/SKILL.md",
+   "name": "video-motion-graphics",
+   "sha256": "8d6f0936a39f0bbc184efb88e8e47df3f0fee03c0ac31164bb7a616b4ec79b4c"
+  },
+  {
+   "path": "skills/01-by-domain/web-motion-design/SKILL.md",
+   "name": "web-motion-design",
+   "sha256": "5fd447db3456a1f986850d9cc6caba0c9c800e8161f57faede53c91fa458b194"
+  },
+  {
+   "path": "skills/02-by-thinking-style/anticipation-payoff/SKILL.md",
+   "name": "anticipation-payoff",
+   "sha256": "7498dd0c1320dc41dfca6745d79c15ab959e6c8d3b94ca3df657998ec71135de"
+  },
+  {
+   "path": "skills/02-by-thinking-style/attention-direction/SKILL.md",
+   "name": "attention-direction",
+   "sha256": "155946c3afa6979a80f17413b139c3bcb687ee9e9a35095ca5d3f8ed01ce8df4"
+  },
+  {
+   "path": "skills/02-by-thinking-style/character-appeal/SKILL.md",
+   "name": "character-appeal",
+   "sha256": "ee452bf5a45c619a4d7dd2f7623c3163cd4919b3548b2808275d189b1d21103d"
+  },
+  {
+   "path": "skills/02-by-thinking-style/emotional-narrative/SKILL.md",
+   "name": "emotional-narrative",
+   "sha256": "426b9b468e7359b7cab8e5e9b19d421e1e7e1a9c5f548525bab21378b00ed6c5"
+  },
+  {
+   "path": "skills/02-by-thinking-style/exaggerated-clarity/SKILL.md",
+   "name": "exaggerated-clarity",
+   "sha256": "5cebb7db64d6de6994c7dfba9691da557f2985375939cc95ec0e805e0d227671"
+  },
+  {
+   "path": "skills/02-by-thinking-style/naturalistic-motion/SKILL.md",
+   "name": "naturalistic-motion",
+   "sha256": "c18097773ddb9918f1e3b1e812d2bbe9f76117833b466932831e226ecab7092b"
+  },
+  {
+   "path": "skills/02-by-thinking-style/physics-intuition/SKILL.md",
+   "name": "physics-intuition",
+   "sha256": "88f0dd4e2aec15b0675e11ae99d0d5c1d6ac82830cf6a074425260060a369f2b"
+  },
+  {
+   "path": "skills/02-by-thinking-style/problem-diagnosis/SKILL.md",
+   "name": "problem-diagnosis",
+   "sha256": "1f4ce5b445793dca4a1b64bd6f7cc25181575f5a18585ce61f05b9260cfda7f5"
+  },
+  {
+   "path": "skills/02-by-thinking-style/rhythm-pacing/SKILL.md",
+   "name": "rhythm-pacing",
+   "sha256": "062b26a49db5c43cee5b1f0f0245c4d73c02b5dd497cbe30426049a7dc98603d"
+  },
+  {
+   "path": "skills/02-by-thinking-style/spatial-thinking/SKILL.md",
+   "name": "spatial-thinking",
+   "sha256": "91214e63e6000144ca5602ea685dc24552c2a5510cd9740404cc118415a0663d"
+  },
+  {
+   "path": "skills/02-by-thinking-style/timing-mastery/SKILL.md",
+   "name": "timing-mastery",
+   "sha256": "c31e6214549f64c5d3c35e0dbc4ab76d4c0e4e9226a384452123a23628eaabad"
+  },
+  {
+   "path": "skills/02-by-thinking-style/universal-mindset/SKILL.md",
+   "name": "universal-mindset",
+   "sha256": "c4611c487a7eb6b7768270902fb31a806504783641d1794b1e53a9e2596acb5d"
+  },
+  {
+   "path": "skills/03-by-role-persona/accessibility-advocate/SKILL.md",
+   "name": "accessibility-advocate",
+   "sha256": "b3130db7d7d2a0a94db5c823362e014f7233e8db0ff2335c8038f04bdf750a8a"
+  },
+  {
+   "path": "skills/03-by-role-persona/animator-traditional/SKILL.md",
+   "name": "animator-traditional",
+   "sha256": "77f48a84f38a27c0a4b75518aa74445901ac98e57e06d770c12a2acb266146b2"
+  },
+  {
+   "path": "skills/03-by-role-persona/brand-strategist/SKILL.md",
+   "name": "brand-strategist",
+   "sha256": "279e93bbe45b78336275ca7fd01e5a12071b312f3c338501199df2a498b397d2"
+  },
+  {
+   "path": "skills/03-by-role-persona/creative-director/SKILL.md",
+   "name": "creative-director",
+   "sha256": "3fd2b47474dd4b44e1c60cd3aeba558a1390e81f3c973d924a1337b57213e6a5"
+  },
+  {
+   "path": "skills/03-by-role-persona/educator-teacher/SKILL.md",
+   "name": "educator-teacher",
+   "sha256": "8556a2e60ffd6a690393c73567b270ba54f48ce2c19cc42e479e421c1119c3a0"
+  },
+  {
+   "path": "skills/03-by-role-persona/filmmaker/SKILL.md",
+   "name": "filmmaker",
+   "sha256": "293ec2b94949138185351b3e44258c46f1de91da49c7ca1779ecee15faa51462"
+  },
+  {
+   "path": "skills/03-by-role-persona/frontend-developer/SKILL.md",
+   "name": "frontend-developer",
+   "sha256": "eedb0b98db25fab2308fc1ee1e10fdee1c3da34a8b339bbe36f84c2cb00383eb"
+  },
+  {
+   "path": "skills/03-by-role-persona/game-designer/SKILL.md",
+   "name": "game-designer",
+   "sha256": "4163aa855fd53f99810e852054874dcf4ee1777f72770efda3883df20a273942"
+  },
+  {
+   "path": "skills/03-by-role-persona/motion-designer/SKILL.md",
+   "name": "motion-designer",
+   "sha256": "54d02d2ca5eb8b66db76c869cb7828b726f1b19452a88d2815febbecddf193df"
+  },
+  {
+   "path": "skills/03-by-role-persona/product-manager/SKILL.md",
+   "name": "product-manager",
+   "sha256": "05d241da686e447592fa95c17ec09e4c109c2d4ed4c9dcaa32950e60ad1cc0e9"
+  },
+  {
+   "path": "skills/03-by-role-persona/universal-practitioner/SKILL.md",
+   "name": "universal-practitioner",
+   "sha256": "1ca6c961cfb3dc7a1cfcfa77f94322dce96c55703fbb3b7bf0cda156c76ca27e"
+  },
+  {
+   "path": "skills/03-by-role-persona/ux-researcher/SKILL.md",
+   "name": "ux-researcher",
+   "sha256": "2c7978c19c69b1e90bf8bafb62bf5eb8f52667ded3935add102331db53f3ba8c"
+  },
+  {
+   "path": "skills/04-by-skill-level/absolute-beginner/SKILL.md",
+   "name": "Animation Principles - Absolute Beginner",
+   "sha256": "67776ccf5d3acfc20645d35a851defa1a1b85974b97e13bc714499dd0b3f0723"
+  },
+  {
+   "path": "skills/04-by-skill-level/advanced/SKILL.md",
+   "name": "Animation Principles - Advanced",
+   "sha256": "2d9bc1ed9bde5e9aac164331b3dc63d77ae2965f8c1cf2dabf4e236a8f23a7a8"
+  },
+  {
+   "path": "skills/04-by-skill-level/deep-dive/SKILL.md",
+   "name": "Animation Principles - Deep Dive",
+   "sha256": "8772751003b4f075f406d61489ff7fbc77f7a6c0fa33ae1760cb50b3e7206e07"
+  },
+  {
+   "path": "skills/04-by-skill-level/expert/SKILL.md",
+   "name": "Animation Principles - Expert",
+   "sha256": "8322d62b1a9043c9c34a0273ad30c9fe4bf45d10257a787b9c571903f95ed708"
+  },
+  {
+   "path": "skills/04-by-skill-level/intermediate/SKILL.md",
+   "name": "Animation Principles - Intermediate",
+   "sha256": "f45c15aece78e99c079ddc64718b9e1bc3a591094732457c9d97552d5541b325"
+  },
+  {
+   "path": "skills/04-by-skill-level/master/SKILL.md",
+   "name": "Animation Principles - Master",
+   "sha256": "56b35e2f78a5b2a44d37efce27d7d059721e672d84828afa64283f01555a9a60"
+  },
+  {
+   "path": "skills/04-by-skill-level/novice/SKILL.md",
+   "name": "Animation Principles - Novice",
+   "sha256": "2443d368a92644034312e984cf761c319d8b20b754b13d87f37c8a8d90a6850c"
+  },
+  {
+   "path": "skills/04-by-skill-level/quick-start/SKILL.md",
+   "name": "Animation Principles - Quick Start",
+   "sha256": "9ec2479653a914d761c0e7c8f80dcf822310e981b4dbc19abed3786f2fcb63e6"
+  },
+  {
+   "path": "skills/04-by-skill-level/refresher/SKILL.md",
+   "name": "Animation Principles - Refresher",
+   "sha256": "0e92a72d7b25258d9ff67a8b13f2e8726007b96cbccf885746ce4e53b3e057f7"
+  },
+  {
+   "path": "skills/04-by-skill-level/teaching-others/SKILL.md",
+   "name": "Animation Principles - Teaching Others",
+   "sha256": "a3b245f560a78f93621c6d2551d8a719265f2b2c9d8d8260343913933479593a"
+  },
+  {
+   "path": "skills/04-by-skill-level/troubleshooting/SKILL.md",
+   "name": "Animation Principles - Troubleshooting",
+   "sha256": "8cc9d2f4b032a636c609714d0e54fac31c18805244ea62942c0efe1053f1d4af"
+  },
+  {
+   "path": "skills/04-by-skill-level/universal-reference/SKILL.md",
+   "name": "Animation Principles - Universal Reference",
+   "sha256": "8e1d0280997f7dfe86c9f44f7a76696767fafcdf2db2cf1c70f8262191e8754e"
+  },
+  {
+   "path": "skills/05-by-animation-type/attention-grabbers/SKILL.md",
+   "name": "attention-grabbers",
+   "sha256": "ff686002b720464f65403215a1d109422ef40ebeda0fdb90ee26b517898db89f"
+  },
+  {
+   "path": "skills/05-by-animation-type/continuous-loops/SKILL.md",
+   "name": "continuous-loops",
+   "sha256": "5bfcdc028012c084a4125cd0d27ee35648a060ce6c3d3d95cd281225e4f532ce"
+  },
+  {
+   "path": "skills/05-by-animation-type/entrance-animations/SKILL.md",
+   "name": "entrance-animations",
+   "sha256": "3edc9bbebb837cb7fe2cccad5bfe546e38ac030ceffc80340a4095c2ab25f114"
+  },
+  {
+   "path": "skills/05-by-animation-type/exit-animations/SKILL.md",
+   "name": "exit-animations",
+   "sha256": "9aac89546c171749ab7d1872ccaa751fdf704ebc1d71c1ba92ab31ce3cd35223"
+  },
+  {
+   "path": "skills/05-by-animation-type/feedback-indicators/SKILL.md",
+   "name": "feedback-indicators",
+   "sha256": "d943e76851e19808eae27205e183613909c7b8d4b4dccbb01654dc2221fe1577"
+  },
+  {
+   "path": "skills/05-by-animation-type/gesture-responses/SKILL.md",
+   "name": "gesture-responses",
+   "sha256": "bee289e37592c636b28e2c41bc6029c838e33d40ccd2c9b403cb325a32bf4fe6"
+  },
+  {
+   "path": "skills/05-by-animation-type/hover-interactions/SKILL.md",
+   "name": "hover-interactions",
+   "sha256": "cc5c2a75b645297e5fe3a2d166f5fc9f1918bca480e63b02a40a5291dca8c291"
+  },
+  {
+   "path": "skills/05-by-animation-type/loading-states/SKILL.md",
+   "name": "loading-states",
+   "sha256": "788531dd14b43f6089c5561ce319fa21b7093a6066d6c752b1dc5f81c7da3208"
+  },
+  {
+   "path": "skills/05-by-animation-type/scroll-animations/SKILL.md",
+   "name": "scroll-animations",
+   "sha256": "3706ec77799d6c398de92679ce25983966f452ed807823e2412a6f40eab07041"
+  },
+  {
+   "path": "skills/05-by-animation-type/state-changes/SKILL.md",
+   "name": "state-changes",
+   "sha256": "f6a65edc59fcf80145ac6e4798b55135547c55577d5c50e62e98d3ef04cc1b7f"
+  },
+  {
+   "path": "skills/05-by-animation-type/transition-sequences/SKILL.md",
+   "name": "transition-sequences",
+   "sha256": "a3ef6b056c58431f8c11e2d6a03c88e48932b9895fb73c8ec9441379f14ae84a"
+  },
+  {
+   "path": "skills/05-by-animation-type/universal-patterns/SKILL.md",
+   "name": "universal-patterns",
+   "sha256": "096ade45f5d2fd6a9255fac216ce57d8d1d0dcb5da37dba283f48269db3a3ed7"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/calm-relaxation/SKILL.md",
+   "name": "calm-relaxation",
+   "sha256": "bdc259cebf28c388a8b0526d76e550642f71ac1473116d926a796b95cdec3118"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/comfort-safety/SKILL.md",
+   "name": "comfort-safety",
+   "sha256": "b172a3957d0b5d161ebd5cdd12dc15780072ca89608dab6b46f8cce5948fa9db"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/elegance-sophistication/SKILL.md",
+   "name": "elegance-sophistication",
+   "sha256": "7bb293c9d5be4fb9abb45d9db76a989fd4fb2e1d9838409614d383ca4c5f2da6"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/excitement-energy/SKILL.md",
+   "name": "excitement-energy",
+   "sha256": "2a2a97d61ff20bd1e62783575a03d49d1b846822c49166f156ed1a2624b81538"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/friendliness-approachability/SKILL.md",
+   "name": "friendliness-approachability",
+   "sha256": "627611e3c9b29d22e8f11520ec046c8655be4cb2efc14c6d728d55d9086584be"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/joy-delight/SKILL.md",
+   "name": "joy-delight",
+   "sha256": "f9b6272614fc558ed9943f8cf705b045095412a4a2d4f77c726b27fb9f266c95"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/playfulness-fun/SKILL.md",
+   "name": "playfulness-fun",
+   "sha256": "95bc6a7c91d9b55e620da99ac29049c2dbe4d4dae4bd5b7a6200e8125add29b2"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/power-confidence/SKILL.md",
+   "name": "power-confidence",
+   "sha256": "8d230415b3b50f9a2a7af74bce5a96c25465725aba693e9dd75390659d8a643e"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/professionalism-credibility/SKILL.md",
+   "name": "professionalism-credibility",
+   "sha256": "5034d2e64b90d4cee05567281f3ba9a704f0802d103b4658cc2981c8854f7e45"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/trust-reliability/SKILL.md",
+   "name": "trust-reliability",
+   "sha256": "0164d29b747b9dc77e225b04b8e857a41a76215a1eede31228c5bfbc293fef55"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/universal-emotion/SKILL.md",
+   "name": "universal-emotion",
+   "sha256": "db992b315486ee691556f4c403d34837c8502715aca3220d547586f61aa42fc5"
+  },
+  {
+   "path": "skills/06-by-emotional-outcome/urgency-action/SKILL.md",
+   "name": "urgency-action",
+   "sha256": "cb6cd5af67794f99c6f0fa44bb374e90179fa7edfcb7b653be95e801d913ede2"
+  },
+  {
+   "path": "skills/07-by-ui-element/accordions-dropdowns/SKILL.md",
+   "name": "accordions-dropdowns",
+   "sha256": "59262bcb92bd782b94b684181d7e3b902c461ec5c14ea460949222982e05bf9b"
+  },
+  {
+   "path": "skills/07-by-ui-element/buttons-ctas/SKILL.md",
+   "name": "buttons-ctas",
+   "sha256": "242f1d00e4ffeea811343bd5dcb66dcaf39bef87bc67696c34c1841fc52e5810"
+  },
+  {
+   "path": "skills/07-by-ui-element/cards-containers/SKILL.md",
+   "name": "cards-containers",
+   "sha256": "22728ccb035d69e7a80010b7443ae0a84bfbdeb8d800af69bb3685ea6f5edf25"
+  },
+  {
+   "path": "skills/07-by-ui-element/carousels-sliders/SKILL.md",
+   "name": "carousels-sliders",
+   "sha256": "aa7f9884125a34b66389d06086c1a676d119ef4fea86bf1a020965596634755d"
+  },
+  {
+   "path": "skills/07-by-ui-element/forms-inputs/SKILL.md",
+   "name": "forms-inputs",
+   "sha256": "9db4795d1ebd96728b908deebcd9f2190bdd60850f5258c467840b3ce770d287"
+  },
+  {
+   "path": "skills/07-by-ui-element/icons-badges/SKILL.md",
+   "name": "icons-badges",
+   "sha256": "6dadcc3022221610942f8093af115516411b78817e28e5de47eb78e067217d0c"
+  },
+  {
+   "path": "skills/07-by-ui-element/lists-grids/SKILL.md",
+   "name": "lists-grids",
+   "sha256": "1f5ecd5c93631a48b6420ac9720bac87005b62d1f0894ba7e90e1b3a96e0fb5e"
+  },
+  {
+   "path": "skills/07-by-ui-element/loaders-spinners/SKILL.md",
+   "name": "loaders-spinners",
+   "sha256": "2650b6a689ffb1e5997a31fff1abbcb2c981c12038cbb406ab9d83b232c804ea"
+  },
+  {
+   "path": "skills/07-by-ui-element/modals-dialogs/SKILL.md",
+   "name": "modals-dialogs",
+   "sha256": "6902d4b499be57b4c0b6718c8b4f48c2e42ce6b5109dff0e463753c984fa6ea5"
+  },
+  {
+   "path": "skills/07-by-ui-element/navigation-menus/SKILL.md",
+   "name": "navigation-menus",
+   "sha256": "e8fe99eb5efe24c7b4a6815a67ae5c04cc6cf092848d6ee48e48420ea958d691"
+  },
+  {
+   "path": "skills/07-by-ui-element/notifications-toasts/SKILL.md",
+   "name": "notifications-toasts",
+   "sha256": "8be9e435a38f6afe62494de1016aa8ccdd3b17d8434e24a2a6af680bce4c6fdc"
+  },
+  {
+   "path": "skills/07-by-ui-element/universal-elements/SKILL.md",
+   "name": "universal-elements",
+   "sha256": "ebc16b3c3eeb47c35e525b44d114766344581447a4c8dc7d4844a687175921f4"
+  },
+  {
+   "path": "skills/08-by-industry/e-commerce-retail/SKILL.md",
+   "name": "e-commerce-retail",
+   "sha256": "21f18e214d15a6714294c9e4736538bf5f01012e24077174deb58e5876931043"
+  },
+  {
+   "path": "skills/08-by-industry/education-learning/SKILL.md",
+   "name": "education-learning",
+   "sha256": "cefffbae199ad3c5906e11c99a1ee540bf5aee15e48acbbcd0112425ef4a80d7"
+  },
+  {
+   "path": "skills/08-by-industry/enterprise-b2b/SKILL.md",
+   "name": "enterprise-b2b",
+   "sha256": "b21803547f16d2379c192a6148ca1d9c8cf92596790dea681514c59cfa479675"
+  },
+  {
+   "path": "skills/08-by-industry/fintech-banking/SKILL.md",
+   "name": "fintech-banking",
+   "sha256": "90962ecf93910c24a894e4bfb44105cc035fcc3c344239905b07f5b5bd9479f3"
+  },
+  {
+   "path": "skills/08-by-industry/fitness-wellness/SKILL.md",
+   "name": "fitness-wellness",
+   "sha256": "ee3501dc1e1c0cc9a278ee154c39750783f1886b4ee332cb259a2e0788eb65b0"
+  },
+  {
+   "path": "skills/08-by-industry/gaming-entertainment/SKILL.md",
+   "name": "gaming-entertainment",
+   "sha256": "4e45ba84af3ded73af1892758c3438c7b6d46ca63d838867054dbe339f5c2f0b"
+  },
+  {
+   "path": "skills/08-by-industry/healthcare-medical/SKILL.md",
+   "name": "healthcare-medical",
+   "sha256": "64c16f4b702531fdb151c83e4e72378d4dd8aef28e149cd974481d0c4f3051c7"
+  },
+  {
+   "path": "skills/08-by-industry/media-publishing/SKILL.md",
+   "name": "media-publishing",
+   "sha256": "96b08f6d92b3452dcab42a8c32064b6da66e2d71c25d5de9ec26f25859fa8a6f"
+  },
+  {
+   "path": "skills/08-by-industry/saas-productivity/SKILL.md",
+   "name": "saas-productivity",
+   "sha256": "99e0bc55cce961b2a1e9222c3b3fba834c3718d479309e0a97a57db771c68a0e"
+  },
+  {
+   "path": "skills/08-by-industry/social-media/SKILL.md",
+   "name": "social-media",
+   "sha256": "e424974519f22b6655cfd898c5b727d00c5faa67e805352b0157c2d69ea8f126"
+  },
+  {
+   "path": "skills/08-by-industry/travel-hospitality/SKILL.md",
+   "name": "travel-hospitality",
+   "sha256": "c398875b3ebff2714250674d1ee37111158958d7d86fa78c53e10fc5c37b5ff5"
+  },
+  {
+   "path": "skills/08-by-industry/universal-industry/SKILL.md",
+   "name": "universal-industry",
+   "sha256": "48655c39869e2f48cc6a58687c291be38020ab38b7c7981933e67f3de84fc627"
+  },
+  {
+   "path": "skills/09-by-tool-framework/after-effects/SKILL.md",
+   "name": "after-effects",
+   "sha256": "a12145d1469ff81476d3953769ea5b3ab57c245d8e06e3a4ac9fe17d1b0f572c"
+  },
+  {
+   "path": "skills/09-by-tool-framework/anime-js/SKILL.md",
+   "name": "anime-js",
+   "sha256": "9742a53d6fd3e34460e57fdec3aa33ea2749e396a2c4ce454fac470cdd004083"
+  },
+  {
+   "path": "skills/09-by-tool-framework/css-native/SKILL.md",
+   "name": "css-native",
+   "sha256": "f095f37737ae736bb3bb3bdcd9bc4bc80bf928f0c1c9edefe3630cd8da43984b"
+  },
+  {
+   "path": "skills/09-by-tool-framework/figma-prototyping/SKILL.md",
+   "name": "figma-prototyping",
+   "sha256": "a076a67ca143404e3cdcb256d36ce05f4e4e9f6fee9163038cf51f1325c74712"
+  },
+  {
+   "path": "skills/09-by-tool-framework/framer-motion/SKILL.md",
+   "name": "framer-motion",
+   "sha256": "8428007eea0cd4f1bf9564e51ef11dfb398184fd67fd8caaedc885866e42fed1"
+  },
+  {
+   "path": "skills/09-by-tool-framework/gsap-greensock/SKILL.md",
+   "name": "gsap-greensock",
+   "sha256": "2dd5777486ac4a72c795574cb2e25f7a0135513bc23388f2a7cefb542a671f2a"
+  },
+  {
+   "path": "skills/09-by-tool-framework/lottie-bodymovin/SKILL.md",
+   "name": "lottie-bodymovin",
+   "sha256": "bbd7786a3c5fb998e6b2565beb305fed796ce50bcf9fd3a7604b113a9e2bcdda"
+  },
+  {
+   "path": "skills/09-by-tool-framework/motion-one/SKILL.md",
+   "name": "motion-one",
+   "sha256": "8b757b58d69ca7b416a050ce41f801216098fe6321c867791290926c329efc8b"
+  },
+  {
+   "path": "skills/09-by-tool-framework/popmotion/SKILL.md",
+   "name": "popmotion",
+   "sha256": "90157d069cb7b25b9c82e64074097cfa49b86407b5b5a27c4e2093634482c8aa"
+  },
+  {
+   "path": "skills/09-by-tool-framework/react-spring/SKILL.md",
+   "name": "react-spring",
+   "sha256": "a644c5d7ee903f178dbf5766dedc4f8f5ba131146c928cedd60b308697e8daf0"
+  },
+  {
+   "path": "skills/09-by-tool-framework/rive-animations/SKILL.md",
+   "name": "rive-animations",
+   "sha256": "28f1aacc8741c87bbf17cd273f4d0082ab4e3c855d6d4e139df087b34a715b48"
+  },
+  {
+   "path": "skills/09-by-tool-framework/universal-tool/SKILL.md",
+   "name": "universal-tool",
+   "sha256": "bcf1af3050f04aa495b29dc09c14a3acd3c58c2e3104dc481507213bee1872f4"
+  },
+  {
+   "path": "skills/10-by-time-scale/continuous-infinite/SKILL.md",
+   "name": "continuous-infinite",
+   "sha256": "23e661c2a51e130249a625478c350ef3b2fd631b0c20194d0cc353c0820a65d4"
+  },
+  {
+   "path": "skills/10-by-time-scale/deliberate-1200-2000ms/SKILL.md",
+   "name": "deliberate-1200-2000ms",
+   "sha256": "3d5144873bfaa37fe78946cc5abf3c3e554241f3b2b5560050da7582916b9f3c"
+  },
+  {
+   "path": "skills/10-by-time-scale/dramatic-2000ms-plus/SKILL.md",
+   "name": "dramatic-2000ms-plus",
+   "sha256": "b5916e56e30d4743484149d0ad81abe2ffad2d8357da8fa61c20a57ae799c4b7"
+  },
+  {
+   "path": "skills/10-by-time-scale/instant-0-100ms/SKILL.md",
+   "name": "instant-0-100ms",
+   "sha256": "b8e57be0d2799e766372ac5e56eb0bdc11a136eeed68b78583cb487b0adc211d"
+  },
+  {
+   "path": "skills/10-by-time-scale/large-500-800ms/SKILL.md",
+   "name": "large-500-800ms",
+   "sha256": "4bea54baaea9d9a2e1f5a9f89694eb090fea827f10d289f683a8ebe0e376ff5e"
+  },
+  {
+   "path": "skills/10-by-time-scale/medium-300-500ms/SKILL.md",
+   "name": "medium-300-500ms",
+   "sha256": "d275b1fdb45109dd099088e9d3e49eed747c4ea662bc2768a3caf5b4af47629e"
+  },
+  {
+   "path": "skills/10-by-time-scale/micro-100-200ms/SKILL.md",
+   "name": "micro-100-200ms",
+   "sha256": "06d59cd5137804d5273afe655d747209cb5949a410093bcfcb50441f1b9bfb16"
+  },
+  {
+   "path": "skills/10-by-time-scale/orchestrated-sequences/SKILL.md",
+   "name": "orchestrated-sequences",
+   "sha256": "419a0ff64fe0d9d927a5071195ff0b395d4b9c67a7210218920e00a10866f74e"
+  },
+  {
+   "path": "skills/10-by-time-scale/responsive-adaptive/SKILL.md",
+   "name": "responsive-adaptive",
+   "sha256": "4c76b8fe314c10682e2a514d7145020d2ff1a1b3fe3a9fcc28ac137ccdfd50d3"
+  },
+  {
+   "path": "skills/10-by-time-scale/slow-800-1200ms/SKILL.md",
+   "name": "slow-800-1200ms",
+   "sha256": "a9950d63eb80104613dd4f786c01b7e6357c67998b6456481c99674904b2d8e3"
+  },
+  {
+   "path": "skills/10-by-time-scale/small-200-300ms/SKILL.md",
+   "name": "small-200-300ms",
+   "sha256": "1b30e1d808b474e14f4aea4de5b2c93fadba9514b20d8fc8126aad72d8523691"
+  },
+  {
+   "path": "skills/10-by-time-scale/universal-timing/SKILL.md",
+   "name": "universal-timing",
+   "sha256": "7101850a4508970a6dced5c9e88f48e3e9915aded1f16b4007e2289b05550c6a"
+  },
+  {
+   "path": "skills/11-by-principle-focus/anticipation-mastery/SKILL.md",
+   "name": "anticipation-mastery",
+   "sha256": "44c96685ec8b69156c00af9828649194ef6e191fe732f113f2e116816bf0633b"
+  },
+  {
+   "path": "skills/11-by-principle-focus/appeal-mastery/SKILL.md",
+   "name": "appeal-mastery",
+   "sha256": "d4cf24a4b20b000722229201cab02ac69a5b126ba69d2aced6e4a362afcfe142"
+  },
+  {
+   "path": "skills/11-by-principle-focus/arc-mastery/SKILL.md",
+   "name": "arc-mastery",
+   "sha256": "6d3b1d4b6086a0a9344313f6e3b7a8036ac58be4d6cca2fa736aed9d099f54f5"
+  },
+  {
+   "path": "skills/11-by-principle-focus/exaggeration-mastery/SKILL.md",
+   "name": "exaggeration-mastery",
+   "sha256": "087afd0673e08b7d0b9a8cc99c97eef88b1a63baeaf42c5f245137b9a2f58783"
+  },
+  {
+   "path": "skills/11-by-principle-focus/follow-through-overlapping/SKILL.md",
+   "name": "follow-through-overlapping",
+   "sha256": "ea575504797c32d58e5d6e6fef2fdfc5f8b60dbf785133f3af1edfc52f2fc42a"
+  },
+  {
+   "path": "skills/11-by-principle-focus/secondary-action-mastery/SKILL.md",
+   "name": "secondary-action-mastery",
+   "sha256": "c8e8d494dc17f66fa06f22325563733129a635ad3d79cf1f1f0731c492caeb42"
+  },
+  {
+   "path": "skills/11-by-principle-focus/slow-in-out-mastery/SKILL.md",
+   "name": "slow-in-out-mastery",
+   "sha256": "b5056e08ec77cfc30ea8359acb9c4dbd0fc9eafc6b0e6df5df2bff463c572de6"
+  },
+  {
+   "path": "skills/11-by-principle-focus/solid-drawing-mastery/SKILL.md",
+   "name": "solid-drawing-mastery",
+   "sha256": "3c85669f0f4560ea744ea7e2ad5e82b643482732b26ac9791557c2e2d1a717fa"
+  },
+  {
+   "path": "skills/11-by-principle-focus/squash-stretch-mastery/SKILL.md",
+   "name": "squash-stretch-mastery",
+   "sha256": "dc6c782999b0812774f20cd7d603cd9bef5a09823a24899cb2fcbf9c2c450d43"
+  },
+  {
+   "path": "skills/11-by-principle-focus/staging-mastery/SKILL.md",
+   "name": "staging-mastery",
+   "sha256": "0409e33ec8a06d82c8e1196d92a3455cab6953ac9fde8f2b27018f58c258605c"
+  },
+  {
+   "path": "skills/11-by-principle-focus/straight-ahead-pose-mastery/SKILL.md",
+   "name": "straight-ahead-pose-mastery",
+   "sha256": "5c7b279f9209b6ff1a56995e058d58c75ec215c19bc5afa286115a4ac5e12bf2"
+  },
+  {
+   "path": "skills/11-by-principle-focus/timing-principle-mastery/SKILL.md",
+   "name": "timing-principle-mastery",
+   "sha256": "7cbfcc81a559c59bd185bee42ccc3708bad099b41ce0f2e3861e90c792b5dd2a"
+  },
+  {
+   "path": "skills/12-by-problem-type/accessibility-issues/SKILL.md",
+   "name": "accessibility-issues",
+   "sha256": "ac5e84d23e7307fc5fa1ca0c8fa12600718be4aa102ac892b14b5ccacf02e801"
+  },
+  {
+   "path": "skills/12-by-problem-type/attention-management/SKILL.md",
+   "name": "attention-management",
+   "sha256": "de033ff8b8988f164d49d12cfe0db123ab69600cf3d2fb66344b8cdfde05b058"
+  },
+  {
+   "path": "skills/12-by-problem-type/brand-consistency/SKILL.md",
+   "name": "brand-consistency",
+   "sha256": "8ee6be31c5f881cb6b452cfd333378e6a93e6a2338ddbd956fa8bd49e495ca6a"
+  },
+  {
+   "path": "skills/12-by-problem-type/emotional-disconnect/SKILL.md",
+   "name": "emotional-disconnect",
+   "sha256": "a0bf0ad2073f93afe5ead3a2a78833eeaad6c6cb94ba9363f19ced6c206c226f"
+  },
+  {
+   "path": "skills/12-by-problem-type/implementation-debugging/SKILL.md",
+   "name": "implementation-debugging",
+   "sha256": "44fb6c01c46b91d53d6f367b60c976fab16a52a08eb63958dea24fa812abd234"
+  },
+  {
+   "path": "skills/12-by-problem-type/motion-sickness/SKILL.md",
+   "name": "motion-sickness",
+   "sha256": "99f8788e4882bcb6b4457a23203201cb8d5f96072a7cbb351d898ff2019f33ec"
+  },
+  {
+   "path": "skills/12-by-problem-type/performance-optimization/SKILL.md",
+   "name": "performance-optimization",
+   "sha256": "3d7c3ec81497083ba42d4a50b1ffc2dd9941cd4ff85129bfccdc7ca85c9352f9"
+  },
+  {
+   "path": "skills/12-by-problem-type/technical-constraints/SKILL.md",
+   "name": "technical-constraints",
+   "sha256": "48f2756ba519203df42c8ae42df6f660524e34d6cd4630d63788836a67c3167c"
+  },
+  {
+   "path": "skills/12-by-problem-type/timing-calibration/SKILL.md",
+   "name": "timing-calibration",
+   "sha256": "82ab333110c0db24cdd1619137cbb177ff92039b5ad78ac9e8e439bef72fca62"
+  },
+  {
+   "path": "skills/12-by-problem-type/universal-solutions/SKILL.md",
+   "name": "universal-solutions",
+   "sha256": "18230ddcfb19ddd9be0e6df8f24bfabf5da11f7fc7d60896016b1047cc366627"
+  },
+  {
+   "path": "skills/12-by-problem-type/user-feedback-clarity/SKILL.md",
+   "name": "user-feedback-clarity",
+   "sha256": "737bc0e0414d1c8314b21d3a22ad9d6b7ed39df26c1f01b2f27ec800c22061da"
+  },
+  {
+   "path": "skills/12-by-problem-type/ux-friction/SKILL.md",
+   "name": "ux-friction",
+   "sha256": "bfa39d6a71d1f397b093bc27a50a673abde01a1bcfd605667ff3f517e5aa16bd"
+  }
+ ],
+ "docs": [
+  {
+   "path": "docs/01-by-domain/3d-spatial.md",
+   "sha256": "1a320b459666cfcdc24722326b75ea623b65240f0953e3f318198f390f83d8ff"
+  },
+  {
+   "path": "docs/01-by-domain/accessible-motion.md",
+   "sha256": "e39bbc4b60e6b9375f5e28aee9237e36749d8c9120179cce13a4946f57d07fb1"
+  },
+  {
+   "path": "docs/01-by-domain/brand-marketing.md",
+   "sha256": "37276be7c55645898c25343f2c1c4bc564ae934e6d9e79b7abdd2b5b3f509efb"
+  },
+  {
+   "path": "docs/01-by-domain/data-visualization.md",
+   "sha256": "0b51ecfeeaf810844e319f9e8f1bd0c60be76f289b969d04617a5730b00ddcfe"
+  },
+  {
+   "path": "docs/01-by-domain/game-development.md",
+   "sha256": "5cb3513084109326def428e452ddbe27bb37057ea6b7d334415cfe81df4cb9dd"
+  },
+  {
+   "path": "docs/01-by-domain/micro-interactions.md",
+   "sha256": "9b43aaee901b4f65d0e53bed9ad89239c43169996ed28a6b2b587838ed1ac9f3"
+  },
+  {
+   "path": "docs/01-by-domain/mobile-touch.md",
+   "sha256": "fd3c19bf58697c0e429aab4fd54055c7676da4f8477f17994c99ac83b0504506"
+  },
+  {
+   "path": "docs/01-by-domain/page-transitions.md",
+   "sha256": "6cbc1547af58efe72f9fe8ab5f8b8948b909ec8fb197039498d2e6643831539b"
+  },
+  {
+   "path": "docs/01-by-domain/presentations.md",
+   "sha256": "873fe71fb258d81effffa7332c61896e6a941c2c3c725df0841537c2fb2626b9"
+  },
+  {
+   "path": "docs/01-by-domain/universal-fallback.md",
+   "sha256": "070aebc737f5e398bc64906aa732d908853a84b1cf0c4510c0ed0744f42337bd"
+  },
+  {
+   "path": "docs/01-by-domain/video-motion-graphics.md",
+   "sha256": "8d6f0936a39f0bbc184efb88e8e47df3f0fee03c0ac31164bb7a616b4ec79b4c"
+  },
+  {
+   "path": "docs/01-by-domain/web-motion-design.md",
+   "sha256": "5fd447db3456a1f986850d9cc6caba0c9c800e8161f57faede53c91fa458b194"
+  },
+  {
+   "path": "docs/02-by-thinking-style/anticipation-payoff.md",
+   "sha256": "7498dd0c1320dc41dfca6745d79c15ab959e6c8d3b94ca3df657998ec71135de"
+  },
+  {
+   "path": "docs/02-by-thinking-style/attention-direction.md",
+   "sha256": "155946c3afa6979a80f17413b139c3bcb687ee9e9a35095ca5d3f8ed01ce8df4"
+  },
+  {
+   "path": "docs/02-by-thinking-style/character-appeal.md",
+   "sha256": "ee452bf5a45c619a4d7dd2f7623c3163cd4919b3548b2808275d189b1d21103d"
+  },
+  {
+   "path": "docs/02-by-thinking-style/emotional-narrative.md",
+   "sha256": "426b9b468e7359b7cab8e5e9b19d421e1e7e1a9c5f548525bab21378b00ed6c5"
+  },
+  {
+   "path": "docs/02-by-thinking-style/exaggerated-clarity.md",
+   "sha256": "5cebb7db64d6de6994c7dfba9691da557f2985375939cc95ec0e805e0d227671"
+  },
+  {
+   "path": "docs/02-by-thinking-style/naturalistic-motion.md",
+   "sha256": "c18097773ddb9918f1e3b1e812d2bbe9f76117833b466932831e226ecab7092b"
+  },
+  {
+   "path": "docs/02-by-thinking-style/physics-intuition.md",
+   "sha256": "88f0dd4e2aec15b0675e11ae99d0d5c1d6ac82830cf6a074425260060a369f2b"
+  },
+  {
+   "path": "docs/02-by-thinking-style/problem-diagnosis.md",
+   "sha256": "1f4ce5b445793dca4a1b64bd6f7cc25181575f5a18585ce61f05b9260cfda7f5"
+  },
+  {
+   "path": "docs/02-by-thinking-style/rhythm-pacing.md",
+   "sha256": "062b26a49db5c43cee5b1f0f0245c4d73c02b5dd497cbe30426049a7dc98603d"
+  },
+  {
+   "path": "docs/02-by-thinking-style/spatial-thinking.md",
+   "sha256": "91214e63e6000144ca5602ea685dc24552c2a5510cd9740404cc118415a0663d"
+  },
+  {
+   "path": "docs/02-by-thinking-style/timing-mastery.md",
+   "sha256": "c31e6214549f64c5d3c35e0dbc4ab76d4c0e4e9226a384452123a23628eaabad"
+  },
+  {
+   "path": "docs/02-by-thinking-style/universal-mindset.md",
+   "sha256": "c4611c487a7eb6b7768270902fb31a806504783641d1794b1e53a9e2596acb5d"
+  },
+  {
+   "path": "docs/03-by-role-persona/accessibility-advocate.md",
+   "sha256": "b3130db7d7d2a0a94db5c823362e014f7233e8db0ff2335c8038f04bdf750a8a"
+  },
+  {
+   "path": "docs/03-by-role-persona/animator-traditional.md",
+   "sha256": "77f48a84f38a27c0a4b75518aa74445901ac98e57e06d770c12a2acb266146b2"
+  },
+  {
+   "path": "docs/03-by-role-persona/brand-strategist.md",
+   "sha256": "279e93bbe45b78336275ca7fd01e5a12071b312f3c338501199df2a498b397d2"
+  },
+  {
+   "path": "docs/03-by-role-persona/creative-director.md",
+   "sha256": "3fd2b47474dd4b44e1c60cd3aeba558a1390e81f3c973d924a1337b57213e6a5"
+  },
+  {
+   "path": "docs/03-by-role-persona/educator-teacher.md",
+   "sha256": "8556a2e60ffd6a690393c73567b270ba54f48ce2c19cc42e479e421c1119c3a0"
+  },
+  {
+   "path": "docs/03-by-role-persona/filmmaker.md",
+   "sha256": "293ec2b94949138185351b3e44258c46f1de91da49c7ca1779ecee15faa51462"
+  },
+  {
+   "path": "docs/03-by-role-persona/frontend-developer.md",
+   "sha256": "eedb0b98db25fab2308fc1ee1e10fdee1c3da34a8b339bbe36f84c2cb00383eb"
+  },
+  {
+   "path": "docs/03-by-role-persona/game-designer.md",
+   "sha256": "4163aa855fd53f99810e852054874dcf4ee1777f72770efda3883df20a273942"
+  },
+  {
+   "path": "docs/03-by-role-persona/motion-designer.md",
+   "sha256": "54d02d2ca5eb8b66db76c869cb7828b726f1b19452a88d2815febbecddf193df"
+  },
+  {
+   "path": "docs/03-by-role-persona/product-manager.md",
+   "sha256": "05d241da686e447592fa95c17ec09e4c109c2d4ed4c9dcaa32950e60ad1cc0e9"
+  },
+  {
+   "path": "docs/03-by-role-persona/universal-practitioner.md",
+   "sha256": "1ca6c961cfb3dc7a1cfcfa77f94322dce96c55703fbb3b7bf0cda156c76ca27e"
+  },
+  {
+   "path": "docs/03-by-role-persona/ux-researcher.md",
+   "sha256": "2c7978c19c69b1e90bf8bafb62bf5eb8f52667ded3935add102331db53f3ba8c"
+  },
+  {
+   "path": "docs/04-by-skill-level/absolute-beginner.md",
+   "sha256": "67776ccf5d3acfc20645d35a851defa1a1b85974b97e13bc714499dd0b3f0723"
+  },
+  {
+   "path": "docs/04-by-skill-level/advanced.md",
+   "sha256": "2d9bc1ed9bde5e9aac164331b3dc63d77ae2965f8c1cf2dabf4e236a8f23a7a8"
+  },
+  {
+   "path": "docs/04-by-skill-level/deep-dive.md",
+   "sha256": "8772751003b4f075f406d61489ff7fbc77f7a6c0fa33ae1760cb50b3e7206e07"
+  },
+  {
+   "path": "docs/04-by-skill-level/expert.md",
+   "sha256": "8322d62b1a9043c9c34a0273ad30c9fe4bf45d10257a787b9c571903f95ed708"
+  },
+  {
+   "path": "docs/04-by-skill-level/intermediate.md",
+   "sha256": "f45c15aece78e99c079ddc64718b9e1bc3a591094732457c9d97552d5541b325"
+  },
+  {
+   "path": "docs/04-by-skill-level/master.md",
+   "sha256": "56b35e2f78a5b2a44d37efce27d7d059721e672d84828afa64283f01555a9a60"
+  },
+  {
+   "path": "docs/04-by-skill-level/novice.md",
+   "sha256": "2443d368a92644034312e984cf761c319d8b20b754b13d87f37c8a8d90a6850c"
+  },
+  {
+   "path": "docs/04-by-skill-level/quick-start.md",
+   "sha256": "9ec2479653a914d761c0e7c8f80dcf822310e981b4dbc19abed3786f2fcb63e6"
+  },
+  {
+   "path": "docs/04-by-skill-level/refresher.md",
+   "sha256": "0e92a72d7b25258d9ff67a8b13f2e8726007b96cbccf885746ce4e53b3e057f7"
+  },
+  {
+   "path": "docs/04-by-skill-level/teaching-others.md",
+   "sha256": "a3b245f560a78f93621c6d2551d8a719265f2b2c9d8d8260343913933479593a"
+  },
+  {
+   "path": "docs/04-by-skill-level/troubleshooting.md",
+   "sha256": "8cc9d2f4b032a636c609714d0e54fac31c18805244ea62942c0efe1053f1d4af"
+  },
+  {
+   "path": "docs/04-by-skill-level/universal-reference.md",
+   "sha256": "8e1d0280997f7dfe86c9f44f7a76696767fafcdf2db2cf1c70f8262191e8754e"
+  },
+  {
+   "path": "docs/05-by-animation-type/attention-grabbers.md",
+   "sha256": "ff686002b720464f65403215a1d109422ef40ebeda0fdb90ee26b517898db89f"
+  },
+  {
+   "path": "docs/05-by-animation-type/continuous-loops.md",
+   "sha256": "5bfcdc028012c084a4125cd0d27ee35648a060ce6c3d3d95cd281225e4f532ce"
+  },
+  {
+   "path": "docs/05-by-animation-type/entrance-animations.md",
+   "sha256": "3edc9bbebb837cb7fe2cccad5bfe546e38ac030ceffc80340a4095c2ab25f114"
+  },
+  {
+   "path": "docs/05-by-animation-type/exit-animations.md",
+   "sha256": "9aac89546c171749ab7d1872ccaa751fdf704ebc1d71c1ba92ab31ce3cd35223"
+  },
+  {
+   "path": "docs/05-by-animation-type/feedback-indicators.md",
+   "sha256": "d943e76851e19808eae27205e183613909c7b8d4b4dccbb01654dc2221fe1577"
+  },
+  {
+   "path": "docs/05-by-animation-type/gesture-responses.md",
+   "sha256": "bee289e37592c636b28e2c41bc6029c838e33d40ccd2c9b403cb325a32bf4fe6"
+  },
+  {
+   "path": "docs/05-by-animation-type/hover-interactions.md",
+   "sha256": "cc5c2a75b645297e5fe3a2d166f5fc9f1918bca480e63b02a40a5291dca8c291"
+  },
+  {
+   "path": "docs/05-by-animation-type/loading-states.md",
+   "sha256": "788531dd14b43f6089c5561ce319fa21b7093a6066d6c752b1dc5f81c7da3208"
+  },
+  {
+   "path": "docs/05-by-animation-type/scroll-animations.md",
+   "sha256": "3706ec77799d6c398de92679ce25983966f452ed807823e2412a6f40eab07041"
+  },
+  {
+   "path": "docs/05-by-animation-type/state-changes.md",
+   "sha256": "f6a65edc59fcf80145ac6e4798b55135547c55577d5c50e62e98d3ef04cc1b7f"
+  },
+  {
+   "path": "docs/05-by-animation-type/transition-sequences.md",
+   "sha256": "a3ef6b056c58431f8c11e2d6a03c88e48932b9895fb73c8ec9441379f14ae84a"
+  },
+  {
+   "path": "docs/05-by-animation-type/universal-patterns.md",
+   "sha256": "096ade45f5d2fd6a9255fac216ce57d8d1d0dcb5da37dba283f48269db3a3ed7"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/calm-relaxation.md",
+   "sha256": "bdc259cebf28c388a8b0526d76e550642f71ac1473116d926a796b95cdec3118"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/comfort-safety.md",
+   "sha256": "b172a3957d0b5d161ebd5cdd12dc15780072ca89608dab6b46f8cce5948fa9db"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/elegance-sophistication.md",
+   "sha256": "7bb293c9d5be4fb9abb45d9db76a989fd4fb2e1d9838409614d383ca4c5f2da6"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/excitement-energy.md",
+   "sha256": "2a2a97d61ff20bd1e62783575a03d49d1b846822c49166f156ed1a2624b81538"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/friendliness-approachability.md",
+   "sha256": "627611e3c9b29d22e8f11520ec046c8655be4cb2efc14c6d728d55d9086584be"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/joy-delight.md",
+   "sha256": "f9b6272614fc558ed9943f8cf705b045095412a4a2d4f77c726b27fb9f266c95"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/playfulness-fun.md",
+   "sha256": "95bc6a7c91d9b55e620da99ac29049c2dbe4d4dae4bd5b7a6200e8125add29b2"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/power-confidence.md",
+   "sha256": "8d230415b3b50f9a2a7af74bce5a96c25465725aba693e9dd75390659d8a643e"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/professionalism-credibility.md",
+   "sha256": "5034d2e64b90d4cee05567281f3ba9a704f0802d103b4658cc2981c8854f7e45"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/trust-reliability.md",
+   "sha256": "0164d29b747b9dc77e225b04b8e857a41a76215a1eede31228c5bfbc293fef55"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/universal-emotion.md",
+   "sha256": "db992b315486ee691556f4c403d34837c8502715aca3220d547586f61aa42fc5"
+  },
+  {
+   "path": "docs/06-by-emotional-outcome/urgency-action.md",
+   "sha256": "cb6cd5af67794f99c6f0fa44bb374e90179fa7edfcb7b653be95e801d913ede2"
+  },
+  {
+   "path": "docs/07-by-ui-element/accordions-dropdowns.md",
+   "sha256": "59262bcb92bd782b94b684181d7e3b902c461ec5c14ea460949222982e05bf9b"
+  },
+  {
+   "path": "docs/07-by-ui-element/buttons-ctas.md",
+   "sha256": "242f1d00e4ffeea811343bd5dcb66dcaf39bef87bc67696c34c1841fc52e5810"
+  },
+  {
+   "path": "docs/07-by-ui-element/cards-containers.md",
+   "sha256": "22728ccb035d69e7a80010b7443ae0a84bfbdeb8d800af69bb3685ea6f5edf25"
+  },
+  {
+   "path": "docs/07-by-ui-element/carousels-sliders.md",
+   "sha256": "aa7f9884125a34b66389d06086c1a676d119ef4fea86bf1a020965596634755d"
+  },
+  {
+   "path": "docs/07-by-ui-element/forms-inputs.md",
+   "sha256": "9db4795d1ebd96728b908deebcd9f2190bdd60850f5258c467840b3ce770d287"
+  },
+  {
+   "path": "docs/07-by-ui-element/icons-badges.md",
+   "sha256": "6dadcc3022221610942f8093af115516411b78817e28e5de47eb78e067217d0c"
+  },
+  {
+   "path": "docs/07-by-ui-element/lists-grids.md",
+   "sha256": "1f5ecd5c93631a48b6420ac9720bac87005b62d1f0894ba7e90e1b3a96e0fb5e"
+  },
+  {
+   "path": "docs/07-by-ui-element/loaders-spinners.md",
+   "sha256": "2650b6a689ffb1e5997a31fff1abbcb2c981c12038cbb406ab9d83b232c804ea"
+  },
+  {
+   "path": "docs/07-by-ui-element/modals-dialogs.md",
+   "sha256": "6902d4b499be57b4c0b6718c8b4f48c2e42ce6b5109dff0e463753c984fa6ea5"
+  },
+  {
+   "path": "docs/07-by-ui-element/navigation-menus.md",
+   "sha256": "e8fe99eb5efe24c7b4a6815a67ae5c04cc6cf092848d6ee48e48420ea958d691"
+  },
+  {
+   "path": "docs/07-by-ui-element/notifications-toasts.md",
+   "sha256": "8be9e435a38f6afe62494de1016aa8ccdd3b17d8434e24a2a6af680bce4c6fdc"
+  },
+  {
+   "path": "docs/07-by-ui-element/universal-elements.md",
+   "sha256": "ebc16b3c3eeb47c35e525b44d114766344581447a4c8dc7d4844a687175921f4"
+  },
+  {
+   "path": "docs/08-by-industry/e-commerce-retail.md",
+   "sha256": "21f18e214d15a6714294c9e4736538bf5f01012e24077174deb58e5876931043"
+  },
+  {
+   "path": "docs/08-by-industry/education-learning.md",
+   "sha256": "cefffbae199ad3c5906e11c99a1ee540bf5aee15e48acbbcd0112425ef4a80d7"
+  },
+  {
+   "path": "docs/08-by-industry/enterprise-b2b.md",
+   "sha256": "b21803547f16d2379c192a6148ca1d9c8cf92596790dea681514c59cfa479675"
+  },
+  {
+   "path": "docs/08-by-industry/fintech-banking.md",
+   "sha256": "90962ecf93910c24a894e4bfb44105cc035fcc3c344239905b07f5b5bd9479f3"
+  },
+  {
+   "path": "docs/08-by-industry/fitness-wellness.md",
+   "sha256": "ee3501dc1e1c0cc9a278ee154c39750783f1886b4ee332cb259a2e0788eb65b0"
+  },
+  {
+   "path": "docs/08-by-industry/gaming-entertainment.md",
+   "sha256": "4e45ba84af3ded73af1892758c3438c7b6d46ca63d838867054dbe339f5c2f0b"
+  },
+  {
+   "path": "docs/08-by-industry/healthcare-medical.md",
+   "sha256": "64c16f4b702531fdb151c83e4e72378d4dd8aef28e149cd974481d0c4f3051c7"
+  },
+  {
+   "path": "docs/08-by-industry/media-publishing.md",
+   "sha256": "96b08f6d92b3452dcab42a8c32064b6da66e2d71c25d5de9ec26f25859fa8a6f"
+  },
+  {
+   "path": "docs/08-by-industry/saas-productivity.md",
+   "sha256": "99e0bc55cce961b2a1e9222c3b3fba834c3718d479309e0a97a57db771c68a0e"
+  },
+  {
+   "path": "docs/08-by-industry/social-media.md",
+   "sha256": "e424974519f22b6655cfd898c5b727d00c5faa67e805352b0157c2d69ea8f126"
+  },
+  {
+   "path": "docs/08-by-industry/travel-hospitality.md",
+   "sha256": "c398875b3ebff2714250674d1ee37111158958d7d86fa78c53e10fc5c37b5ff5"
+  },
+  {
+   "path": "docs/08-by-industry/universal-industry.md",
+   "sha256": "48655c39869e2f48cc6a58687c291be38020ab38b7c7981933e67f3de84fc627"
+  },
+  {
+   "path": "docs/09-by-tool-framework/after-effects.md",
+   "sha256": "a12145d1469ff81476d3953769ea5b3ab57c245d8e06e3a4ac9fe17d1b0f572c"
+  },
+  {
+   "path": "docs/09-by-tool-framework/anime-js.md",
+   "sha256": "9742a53d6fd3e34460e57fdec3aa33ea2749e396a2c4ce454fac470cdd004083"
+  },
+  {
+   "path": "docs/09-by-tool-framework/css-native.md",
+   "sha256": "f095f37737ae736bb3bb3bdcd9bc4bc80bf928f0c1c9edefe3630cd8da43984b"
+  },
+  {
+   "path": "docs/09-by-tool-framework/figma-prototyping.md",
+   "sha256": "a076a67ca143404e3cdcb256d36ce05f4e4e9f6fee9163038cf51f1325c74712"
+  },
+  {
+   "path": "docs/09-by-tool-framework/framer-motion.md",
+   "sha256": "8428007eea0cd4f1bf9564e51ef11dfb398184fd67fd8caaedc885866e42fed1"
+  },
+  {
+   "path": "docs/09-by-tool-framework/gsap-greensock.md",
+   "sha256": "2dd5777486ac4a72c795574cb2e25f7a0135513bc23388f2a7cefb542a671f2a"
+  },
+  {
+   "path": "docs/09-by-tool-framework/lottie-bodymovin.md",
+   "sha256": "bbd7786a3c5fb998e6b2565beb305fed796ce50bcf9fd3a7604b113a9e2bcdda"
+  },
+  {
+   "path": "docs/09-by-tool-framework/motion-one.md",
+   "sha256": "8b757b58d69ca7b416a050ce41f801216098fe6321c867791290926c329efc8b"
+  },
+  {
+   "path": "docs/09-by-tool-framework/popmotion.md",
+   "sha256": "90157d069cb7b25b9c82e64074097cfa49b86407b5b5a27c4e2093634482c8aa"
+  },
+  {
+   "path": "docs/09-by-tool-framework/react-spring.md",
+   "sha256": "a644c5d7ee903f178dbf5766dedc4f8f5ba131146c928cedd60b308697e8daf0"
+  },
+  {
+   "path": "docs/09-by-tool-framework/rive-animations.md",
+   "sha256": "28f1aacc8741c87bbf17cd273f4d0082ab4e3c855d6d4e139df087b34a715b48"
+  },
+  {
+   "path": "docs/09-by-tool-framework/universal-tool.md",
+   "sha256": "bcf1af3050f04aa495b29dc09c14a3acd3c58c2e3104dc481507213bee1872f4"
+  },
+  {
+   "path": "docs/10-by-time-scale/continuous-infinite.md",
+   "sha256": "23e661c2a51e130249a625478c350ef3b2fd631b0c20194d0cc353c0820a65d4"
+  },
+  {
+   "path": "docs/10-by-time-scale/deliberate-1200-2000ms.md",
+   "sha256": "3d5144873bfaa37fe78946cc5abf3c3e554241f3b2b5560050da7582916b9f3c"
+  },
+  {
+   "path": "docs/10-by-time-scale/dramatic-2000ms-plus.md",
+   "sha256": "b5916e56e30d4743484149d0ad81abe2ffad2d8357da8fa61c20a57ae799c4b7"
+  },
+  {
+   "path": "docs/10-by-time-scale/instant-0-100ms.md",
+   "sha256": "b8e57be0d2799e766372ac5e56eb0bdc11a136eeed68b78583cb487b0adc211d"
+  },
+  {
+   "path": "docs/10-by-time-scale/large-500-800ms.md",
+   "sha256": "4bea54baaea9d9a2e1f5a9f89694eb090fea827f10d289f683a8ebe0e376ff5e"
+  },
+  {
+   "path": "docs/10-by-time-scale/medium-300-500ms.md",
+   "sha256": "d275b1fdb45109dd099088e9d3e49eed747c4ea662bc2768a3caf5b4af47629e"
+  },
+  {
+   "path": "docs/10-by-time-scale/micro-100-200ms.md",
+   "sha256": "06d59cd5137804d5273afe655d747209cb5949a410093bcfcb50441f1b9bfb16"
+  },
+  {
+   "path": "docs/10-by-time-scale/orchestrated-sequences.md",
+   "sha256": "419a0ff64fe0d9d927a5071195ff0b395d4b9c67a7210218920e00a10866f74e"
+  },
+  {
+   "path": "docs/10-by-time-scale/responsive-adaptive.md",
+   "sha256": "4c76b8fe314c10682e2a514d7145020d2ff1a1b3fe3a9fcc28ac137ccdfd50d3"
+  },
+  {
+   "path": "docs/10-by-time-scale/slow-800-1200ms.md",
+   "sha256": "a9950d63eb80104613dd4f786c01b7e6357c67998b6456481c99674904b2d8e3"
+  },
+  {
+   "path": "docs/10-by-time-scale/small-200-300ms.md",
+   "sha256": "1b30e1d808b474e14f4aea4de5b2c93fadba9514b20d8fc8126aad72d8523691"
+  },
+  {
+   "path": "docs/10-by-time-scale/universal-timing.md",
+   "sha256": "7101850a4508970a6dced5c9e88f48e3e9915aded1f16b4007e2289b05550c6a"
+  },
+  {
+   "path": "docs/11-by-principle-focus/anticipation-mastery.md",
+   "sha256": "44c96685ec8b69156c00af9828649194ef6e191fe732f113f2e116816bf0633b"
+  },
+  {
+   "path": "docs/11-by-principle-focus/appeal-mastery.md",
+   "sha256": "d4cf24a4b20b000722229201cab02ac69a5b126ba69d2aced6e4a362afcfe142"
+  },
+  {
+   "path": "docs/11-by-principle-focus/arc-mastery.md",
+   "sha256": "6d3b1d4b6086a0a9344313f6e3b7a8036ac58be4d6cca2fa736aed9d099f54f5"
+  },
+  {
+   "path": "docs/11-by-principle-focus/exaggeration-mastery.md",
+   "sha256": "087afd0673e08b7d0b9a8cc99c97eef88b1a63baeaf42c5f245137b9a2f58783"
+  },
+  {
+   "path": "docs/11-by-principle-focus/follow-through-overlapping.md",
+   "sha256": "ea575504797c32d58e5d6e6fef2fdfc5f8b60dbf785133f3af1edfc52f2fc42a"
+  },
+  {
+   "path": "docs/11-by-principle-focus/secondary-action-mastery.md",
+   "sha256": "c8e8d494dc17f66fa06f22325563733129a635ad3d79cf1f1f0731c492caeb42"
+  },
+  {
+   "path": "docs/11-by-principle-focus/slow-in-out-mastery.md",
+   "sha256": "b5056e08ec77cfc30ea8359acb9c4dbd0fc9eafc6b0e6df5df2bff463c572de6"
+  },
+  {
+   "path": "docs/11-by-principle-focus/solid-drawing-mastery.md",
+   "sha256": "3c85669f0f4560ea744ea7e2ad5e82b643482732b26ac9791557c2e2d1a717fa"
+  },
+  {
+   "path": "docs/11-by-principle-focus/squash-stretch-mastery.md",
+   "sha256": "dc6c782999b0812774f20cd7d603cd9bef5a09823a24899cb2fcbf9c2c450d43"
+  },
+  {
+   "path": "docs/11-by-principle-focus/staging-mastery.md",
+   "sha256": "0409e33ec8a06d82c8e1196d92a3455cab6953ac9fde8f2b27018f58c258605c"
+  },
+  {
+   "path": "docs/11-by-principle-focus/straight-ahead-pose-mastery.md",
+   "sha256": "5c7b279f9209b6ff1a56995e058d58c75ec215c19bc5afa286115a4ac5e12bf2"
+  },
+  {
+   "path": "docs/11-by-principle-focus/timing-principle-mastery.md",
+   "sha256": "7cbfcc81a559c59bd185bee42ccc3708bad099b41ce0f2e3861e90c792b5dd2a"
+  },
+  {
+   "path": "docs/12-by-problem-type/accessibility-issues.md",
+   "sha256": "ac5e84d23e7307fc5fa1ca0c8fa12600718be4aa102ac892b14b5ccacf02e801"
+  },
+  {
+   "path": "docs/12-by-problem-type/attention-management.md",
+   "sha256": "de033ff8b8988f164d49d12cfe0db123ab69600cf3d2fb66344b8cdfde05b058"
+  },
+  {
+   "path": "docs/12-by-problem-type/brand-consistency.md",
+   "sha256": "8ee6be31c5f881cb6b452cfd333378e6a93e6a2338ddbd956fa8bd49e495ca6a"
+  },
+  {
+   "path": "docs/12-by-problem-type/emotional-disconnect.md",
+   "sha256": "a0bf0ad2073f93afe5ead3a2a78833eeaad6c6cb94ba9363f19ced6c206c226f"
+  },
+  {
+   "path": "docs/12-by-problem-type/implementation-debugging.md",
+   "sha256": "44fb6c01c46b91d53d6f367b60c976fab16a52a08eb63958dea24fa812abd234"
+  },
+  {
+   "path": "docs/12-by-problem-type/motion-sickness.md",
+   "sha256": "99f8788e4882bcb6b4457a23203201cb8d5f96072a7cbb351d898ff2019f33ec"
+  },
+  {
+   "path": "docs/12-by-problem-type/performance-optimization.md",
+   "sha256": "3d7c3ec81497083ba42d4a50b1ffc2dd9941cd4ff85129bfccdc7ca85c9352f9"
+  },
+  {
+   "path": "docs/12-by-problem-type/technical-constraints.md",
+   "sha256": "48f2756ba519203df42c8ae42df6f660524e34d6cd4630d63788836a67c3167c"
+  },
+  {
+   "path": "docs/12-by-problem-type/timing-calibration.md",
+   "sha256": "82ab333110c0db24cdd1619137cbb177ff92039b5ad78ac9e8e439bef72fca62"
+  },
+  {
+   "path": "docs/12-by-problem-type/universal-solutions.md",
+   "sha256": "18230ddcfb19ddd9be0e6df8f24bfabf5da11f7fc7d60896016b1047cc366627"
+  },
+  {
+   "path": "docs/12-by-problem-type/user-feedback-clarity.md",
+   "sha256": "737bc0e0414d1c8314b21d3a22ad9d6b7ed39df26c1f01b2f27ec800c22061da"
+  },
+  {
+   "path": "docs/12-by-problem-type/ux-friction.md",
+   "sha256": "bfa39d6a71d1f397b093bc27a50a673abde01a1bcfd605667ff3f517e5aa16bd"
+  },
+  {
+   "path": "docs/index.md",
+   "sha256": "46e89d81b629f53f6f5ee350db36add3c13572fce08528d05d7c494e1f2222fa"
+  }
+ ]
+}

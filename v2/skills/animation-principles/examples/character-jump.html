@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Character jump</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4efe6; font: 16px system-ui; }
+  svg { width: min(90vw, 420px); overflow: visible; }
+  #go { border: 0; background: none; padding: 0; cursor: pointer; display: block; }
+  #go:focus-visible { outline: 3px solid #2b2a33; outline-offset: 8px; border-radius: 24px; }
+</style>
+
+<button id="go" aria-label="Make Bean jump">
+  <svg viewBox="-160 -260 320 300" aria-hidden="true">
+    <ellipse id="shadow" rx="58" ry="8" fill="#2b2a33" opacity=".18" cy="4" />
+    <!-- Every group's origin (0,0) is its pivot: feet for the body, root for each ear. -->
+    <g id="lift">
+      <g id="body">
+        <g transform="translate(-24 -104)"><g id="earL"><path d="M-9 4C-18-28-16-62-3-66 10-68 14-30 9 4Z" fill="#e8744f"/></g></g>
+        <g transform="translate(24 -104)"><g id="earR"><path d="M-9 4C-14-30-10-68 3-66 16-62 18-28 9 4Z" fill="#e8744f"/></g></g>
+        <path d="M-58-54C-58-96-34-118 0-118S58-96 58-54 40 0 0 0-58-12-58-54Z" fill="#f08a63"/>
+        <path d="M-34-30C-34-50-18-58 0-58S34-50 34-30 20-6 0-6-34-10-34-34Z" fill="#fbd9c0"/>
+        <g id="face" transform="translate(0 -78)">
+          <g id="eyes" fill="#2b2a33"><ellipse cx="-20" rx="5" ry="7"/><ellipse cx="20" rx="5" ry="7"/></g>
+          <g id="happy" fill="none" stroke="#2b2a33" stroke-width="4.5" stroke-linecap="round" opacity="0"><path d="M-27 3q7-9 14 0"/><path d="M13 3q7-9 14 0"/></g>
+          <path id="mouth" d="M-7 11q7 7 14 0" fill="none" stroke="#2b2a33" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</button>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const HEIGHT = 96, GRAVITY = 2600;                 // SVG units, units/s^2
+const LAUNCH = Math.sqrt(2 * GRAVITY * HEIGHT);    // speed that just reaches HEIGHT
+const CROUCH = 0.17;                               // seconds of wind-up
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+// A spring: x chases target. One per loose part, each with its own stiffness.
+const spring = (k, c, x = 0) => ({ x, v: 0, target: x, k, c });
+const step = (s, dt, push = 0) => { s.v += ((s.target - s.x) * s.k - s.v * s.c + push) * dt; s.x += s.v * dt; };
+
+const stretch = spring(620, 22);                   // 0 rest, + tall, - squashed
+const earL = spring(170, 11), earR = spring(130, 9);  // different, so they never match
+let phase = "idle", clock = 0, y = 0, vy = 0, last = 0, spare = 0, running = false, smile = 0;
+
+function jump() {
+  if (reduced.matches) {                           // same joy, no travel
+    setFace(true); clearTimeout(jump.t); jump.t = setTimeout(() => setFace(false), 1200);
+    return;
+  }
+  if (phase === "crouch" || phase === "air") return;  // cannot push off from mid-air
+  phase = "crouch"; clock = 0;
+  if (!running) { running = true; last = performance.now(); spare = 0; requestAnimationFrame(frame); }
+}
+
+function simulate(dt) {
+  clock += dt;
+  let accel = 0;                                   // what the loose parts feel
+  if (phase === "crouch") {
+    stretch.target = -0.2;
+    if (clock >= CROUCH) { phase = "air"; vy = LAUNCH; stretch.v = 5.5; accel = LAUNCH / dt; }
+  } else if (phase === "air") {
+    vy -= GRAVITY * dt; y += vy * dt;
+    stretch.target = 0.13 * Math.min(1, Math.abs(vy) / LAUNCH);  // tall when fast, round at the top
+    if (y <= 0) {                                  // contact: speed turns into squash
+      accel = -vy / dt; y = 0; phase = "settle"; clock = 0;
+      stretch.v = vy / 48; stretch.target = 0; vy = 0;
+    }
+  } else stretch.target = 0;
+
+  step(stretch, dt);
+  const drag = accel * 0.42 + (phase === "air" ? vy * 9 : 0);  // + folds outward, - swings upright
+  step(earL, dt, drag); step(earR, dt, drag);
+  smile = phase === "idle" ? 0 : phase === "settle" && clock > 0.75 ? 0 : 1;  // face changes first
+  if (phase === "settle" && clock > 1.1) phase = "idle";
+}
+
+function setFace(on) { $("happy").style.opacity = on ? 1 : 0; $("eyes").style.opacity = on ? 0 : 1; $("mouth").setAttribute("d", on ? "M-10 9q10 16 20 0" : "M-7 11q7 7 14 0"); }
+
+function draw() {
+  const sy = Math.max(0.6, 1 + stretch.x), sx = 1 / sy;     // volume stays constant
+  $("lift").setAttribute("transform", `translate(0 ${-y})`);
+  $("body").setAttribute("transform", `scale(${sx} ${sy})`);
+  $("face").setAttribute("transform", `translate(0 -78) scale(${1 / Math.sqrt(sx)} ${1 / Math.sqrt(sy)})`);  // face resists the squash
+  const bend = (s) => 40 * Math.tanh(s.x / (s.x > 0 ? 45 : 160)) ;  // floppy outward, stiff inward so they never cross
+  $("earL").setAttribute("transform", `rotate(${-8 - bend(earL)})`);
+  $("earR").setAttribute("transform", `rotate(${8 + bend(earR)})`);
+  const up = Math.min(1, y / HEIGHT);
+  $("shadow").setAttribute("transform", `scale(${sx * (1 - 0.4 * up)} 1)`);
+  $("shadow").setAttribute("opacity", 0.18 - 0.1 * up);
+  setFace(smile);
+}
+
+function frame(now) {
+  spare += Math.min(0.05, (now - last) / 1000); last = now;
+  for (const dt = 1 / 240; spare >= dt; spare -= dt) simulate(dt);  // fixed steps: same jump at any refresh rate
+  draw();
+  if (phase === "idle") running = false; else requestAnimationFrame(frame);
+}
+
+$("go").addEventListener("click", jump);
+</script>
+</html>

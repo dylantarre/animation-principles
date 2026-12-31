@@ -12,12 +12,11 @@
 <!-- List the skills this PR touches -->
 
 ## Checklist
-- [ ] Skill follows the SKILL.md format
-- [ ] Description starts with "Use when..."
-- [ ] All 12 principles addressed (if applicable)
-- [ ] Code examples tested (if applicable)
-- [ ] Added to docs/index.md (if new skill)
-- [ ] Updated CHANGELOG.md
+- [ ] Skill follows strict `agentskills.io` frontmatter (`name` matches folder, no vendor-only keys)
+- [ ] Description includes clear `"Use when..."` and `"Do NOT use..."` boundaries
+- [ ] `node evals/validate.mjs` passes with 0 errors
+- [ ] Code examples animate compositor-safe properties and respect `prefers-reduced-motion`
+- [ ] Updated `CHANGELOG.md` (if user-facing)
 
 ## Testing
 <!-- How did you verify this works? -->
