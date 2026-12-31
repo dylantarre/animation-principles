@@ -1,8 +1,6 @@
 ---
 name: secondary-action-mastery
 description: Use when enriching primary animations, adding supporting details, creating depth in motion, or making scenes feel alive without distracting from main action.
-metadata:
-  internal: true
 ---
 
 # Secondary Action Mastery

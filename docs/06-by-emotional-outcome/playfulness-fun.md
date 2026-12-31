@@ -3,7 +3,7 @@ name: playfulness-fun
 description: Use when creating animations that entertain, engage with humor, or create lighthearted interactive experiences.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Playfulness & Fun Animation
 

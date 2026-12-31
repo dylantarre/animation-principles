@@ -3,7 +3,7 @@ name: continuous-loops
 description: Use when creating ongoing animations - loading spinners, pulsing indicators, ambient motion, background effects, or any animation that repeats indefinitely.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Continuous Loop Animations
 

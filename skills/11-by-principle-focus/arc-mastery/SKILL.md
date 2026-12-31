@@ -1,8 +1,6 @@
 ---
 name: arc-mastery
 description: Use when designing motion paths, character movement trajectories, gesture animations, or any motion that should feel natural rather than robotic.
-metadata:
-  internal: true
 ---
 
 # Arc Mastery

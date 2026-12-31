@@ -1,8 +1,6 @@
 ---
 name: universal-solutions
 description: Use when facing any animation problem as a comprehensive diagnostic framework
-metadata:
-  internal: true
 ---
 
 # Universal Animation Solutions

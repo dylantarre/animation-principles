@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Teaching Others
 description: Use when someone needs to explain animation principles to students, mentees, or team members at various skill levels
-metadata:
-  internal: true
 ---
 
 # Teaching the 12 Principles Effectively

@@ -3,7 +3,7 @@ name: game-designer
 description: Use when designing game feel, player feedback systems, or when creating animations that enhance gameplay and player satisfaction.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../skills/01-by-domain/game-development/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../v2/skills/game-development/SKILL.md).
 
 # Game Designer: Animation for Game Feel
 

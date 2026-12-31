@@ -1,8 +1,6 @@
 ---
 name: staging-mastery
 description: Use when composing scenes, designing layouts, directing user attention, or ensuring a single clear idea is communicated at any given moment.
-metadata:
-  internal: true
 ---
 
 # Staging Mastery

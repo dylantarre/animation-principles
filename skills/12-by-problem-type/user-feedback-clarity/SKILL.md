@@ -1,8 +1,6 @@
 ---
 name: user-feedback-clarity
 description: Use when users don't notice feedback, miss state changes, or can't tell if their action worked
-metadata:
-  internal: true
 ---
 
 # User Feedback Clarity

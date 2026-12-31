@@ -1,8 +1,6 @@
 ---
 name: loading-states
 description: Use when indicating progress or waiting - spinners, progress bars, skeleton screens, shimmer effects, or any animation showing the system is working.
-metadata:
-  internal: true
 ---
 
 # Loading State Animations

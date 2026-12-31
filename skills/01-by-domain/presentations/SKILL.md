@@ -1,8 +1,6 @@
 ---
 name: presentations
 description: Use when creating Keynote, PowerPoint, Google Slides animations, or any presentation motion design work.
-metadata:
-  internal: true
 ---
 
 # Presentation Animation

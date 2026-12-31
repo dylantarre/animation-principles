@@ -1,8 +1,6 @@
 ---
 name: figma-prototyping
 description: Use when implementing Disney's 12 animation principles in Figma prototypes and Smart Animate
-metadata:
-  internal: true
 ---
 
 # Figma Prototyping Animation Principles

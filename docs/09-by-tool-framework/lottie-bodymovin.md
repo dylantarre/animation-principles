@@ -3,7 +3,7 @@ name: lottie-bodymovin
 description: Use when implementing Disney's 12 animation principles with Lottie animations exported from After Effects
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../skills/01-by-domain/web-motion-design/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
 
 # Lottie Animation Principles
 

@@ -3,7 +3,7 @@ name: brand-marketing
 description: Use when creating commercial animations, advertising motion, brand identity animation, logo reveals, or marketing video content.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Brand Marketing Animation
 

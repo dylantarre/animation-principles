@@ -1,8 +1,6 @@
 ---
 name: healthcare-medical
 description: Use when designing animations for medical apps, patient portals, telehealth, or health tracking interfaces
-metadata:
-  internal: true
 ---
 
 # Healthcare & Medical Animation Principles

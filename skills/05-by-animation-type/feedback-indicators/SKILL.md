@@ -1,8 +1,6 @@
 ---
 name: feedback-indicators
 description: Use when confirming user actions - success checkmarks, error alerts, form validation, save confirmations, or any animation acknowledging what the user did.
-metadata:
-  internal: true
 ---
 
 # Feedback Indicator Animations

@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Advanced
 description: Use when someone has strong command of animation principles and seeks deeper understanding of subtle applications, edge cases, and stylistic variations
-metadata:
-  internal: true
 ---
 
 # Nuanced Application of Animation Principles

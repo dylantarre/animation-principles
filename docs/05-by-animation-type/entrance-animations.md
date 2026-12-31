@@ -3,7 +3,7 @@ name: entrance-animations
 description: Use when elements need to appear on screen - page loads, modals opening, items being added, content reveals, or any "coming into view" animation.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../skills/01-by-domain/web-motion-design/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`web-motion-design`](../../v2/skills/web-motion-design/SKILL.md).
 
 # Entrance Animations
 

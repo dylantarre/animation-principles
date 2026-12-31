@@ -22,6 +22,6 @@ node evals/validate.mjs
 If adding or updating demo animations, verify them with the bundled tools:
 
 ```bash
-node skills/animation-principles/scripts/audit-motion.mjs <your-file>
-node skills/animation-principles/scripts/capture-frames.mjs <your-demo.html> --out /tmp/filmstrip.png
+node v2/skills/animation-principles/scripts/audit-motion.mjs <your-file>
+node v2/skills/animation-principles/scripts/capture-frames.mjs <your-demo.html> --out /tmp/filmstrip.png
 ```

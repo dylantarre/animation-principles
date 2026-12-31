@@ -1,8 +1,6 @@
 ---
 name: media-publishing
 description: Use when designing animations for news sites, content platforms, publishing apps, or media consumption experiences
-metadata:
-  internal: true
 ---
 
 # Media & Publishing Animation Principles

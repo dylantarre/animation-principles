@@ -1,8 +1,6 @@
 ---
 name: rhythm-pacing
 description: Use when animation needs musical flow—dance sequences, action choreography, comedic timing, scene pacing, or any motion that should feel rhythmic and well-composed over time.
-metadata:
-  internal: true
 ---
 
 # Rhythm & Pacing

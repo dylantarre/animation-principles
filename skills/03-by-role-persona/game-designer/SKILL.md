@@ -1,8 +1,6 @@
 ---
 name: game-designer
 description: Use when designing game feel, player feedback systems, or when creating animations that enhance gameplay and player satisfaction.
-metadata:
-  internal: true
 ---
 
 # Game Designer: Animation for Game Feel

@@ -3,7 +3,7 @@ name: motion-sickness
 description: Use when animation causes dizziness, nausea, disorientation, or vestibular discomfort
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../skills/01-by-domain/accessible-motion/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../v2/skills/accessible-motion/SKILL.md).
 
 # Motion Sickness Prevention
 

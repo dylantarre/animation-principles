@@ -3,7 +3,7 @@ name: solid-drawing-mastery
 description: Use when creating motion that needs dimensional grounding, designing transforms that maintain object integrity, or ensuring animations feel structurally sound.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Solid Drawing Mastery
 

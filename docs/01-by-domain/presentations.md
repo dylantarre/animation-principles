@@ -3,7 +3,7 @@ name: presentations
 description: Use when creating Keynote, PowerPoint, Google Slides animations, or any presentation motion design work.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../skills/01-by-domain/video-motion-graphics/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../v2/skills/video-motion-graphics/SKILL.md).
 
 # Presentation Animation
 

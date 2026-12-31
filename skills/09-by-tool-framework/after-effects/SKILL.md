@@ -1,8 +1,6 @@
 ---
 name: after-effects
 description: Use when implementing Disney's 12 animation principles in Adobe After Effects
-metadata:
-  internal: true
 ---
 
 # After Effects Animation Principles

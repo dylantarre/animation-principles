@@ -1,8 +1,6 @@
 ---
 name: slow-800-1200ms
 description: Use when building deliberate motion between 800-1200ms - dramatic reveals, loading sequences, storytelling moments where users should pause and absorb
-metadata:
-  internal: true
 ---
 
 # Slow Animations (800-1200ms)

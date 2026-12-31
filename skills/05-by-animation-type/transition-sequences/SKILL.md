@@ -1,8 +1,6 @@
 ---
 name: transition-sequences
 description: Use when orchestrating multi-step animations - page transitions, onboarding flows, wizard steps, complex reveals, or any choreographed animation sequence.
-metadata:
-  internal: true
 ---
 
 # Transition Sequence Animations

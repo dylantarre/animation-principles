@@ -1,8 +1,6 @@
 ---
 name: power-confidence
 description: Use when creating animations that convey strength, authority, or bold confidence in brand and product.
-metadata:
-  internal: true
 ---
 
 # Power & Confidence Animation

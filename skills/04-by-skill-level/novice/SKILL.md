@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Novice
 description: Use when someone has basic awareness of animation principles and wants to start applying them in simple projects
-metadata:
-  internal: true
 ---
 
 # Building Your Animation Foundation

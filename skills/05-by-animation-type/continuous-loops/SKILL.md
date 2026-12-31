@@ -1,8 +1,6 @@
 ---
 name: continuous-loops
 description: Use when creating ongoing animations - loading spinners, pulsing indicators, ambient motion, background effects, or any animation that repeats indefinitely.
-metadata:
-  internal: true
 ---
 
 # Continuous Loop Animations

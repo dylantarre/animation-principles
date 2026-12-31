@@ -1,8 +1,6 @@
 ---
 name: deliberate-1200-2000ms
 description: Use when building slow intentional animations between 1200-2000ms - app intros, loading sequences, storytelling moments that create emotional resonance
-metadata:
-  internal: true
 ---
 
 # Deliberate Animations (1200-2000ms)

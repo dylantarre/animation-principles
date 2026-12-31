@@ -1,8 +1,6 @@
 ---
 name: orchestrated-sequences
 description: Use when building multi-part animation sequences - staggered reveals, choreographed UI, coordinated motion where multiple elements work together
-metadata:
-  internal: true
 ---
 
 # Orchestrated Sequences

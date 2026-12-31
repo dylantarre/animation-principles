@@ -1,8 +1,6 @@
 ---
 name: brand-strategist
 description: Use when defining brand motion identity, creating animation guidelines for brand expression, or aligning animation with brand personality.
-metadata:
-  internal: true
 ---
 
 # Brand Strategist: Motion as Brand Expression

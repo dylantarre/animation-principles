@@ -3,7 +3,7 @@ name: after-effects
 description: Use when implementing Disney's 12 animation principles in Adobe After Effects
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../skills/01-by-domain/video-motion-graphics/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../v2/skills/video-motion-graphics/SKILL.md).
 
 # After Effects Animation Principles
 

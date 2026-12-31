@@ -1,8 +1,6 @@
 ---
 name: urgency-action
 description: Use when creating animations that prompt immediate user action, highlight time-sensitivity, or drive conversions.
-metadata:
-  internal: true
 ---
 
 # Urgency & Action Animation

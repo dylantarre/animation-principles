@@ -3,7 +3,7 @@ name: loaders-spinners
 description: Use when creating loading indicators, spinners, progress bars, or skeleton screens to communicate system status
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../skills/01-by-domain/micro-interactions/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
 
 # Loader & Spinner Animation Principles
 

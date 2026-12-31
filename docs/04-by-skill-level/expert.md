@@ -3,7 +3,7 @@ name: Animation Principles - Expert
 description: Use when someone has mastery of animation principles and wants to explore intentional rule-breaking, stylistic innovation, and pushing creative boundaries
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Transcending the Principles
 

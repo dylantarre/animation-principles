@@ -1,8 +1,6 @@
 ---
 name: excitement-energy
 description: Use when creating animations that generate enthusiasm, build anticipation, or create high-energy experiences.
-metadata:
-  internal: true
 ---
 
 # Excitement & Energy Animation

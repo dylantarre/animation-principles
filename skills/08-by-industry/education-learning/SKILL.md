@@ -1,8 +1,6 @@
 ---
 name: education-learning
 description: Use when designing animations for educational platforms, e-learning, tutoring apps, or skill-building experiences
-metadata:
-  internal: true
 ---
 
 # Education & Learning Animation Principles

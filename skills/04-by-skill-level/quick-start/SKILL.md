@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Quick Start
 description: Use when someone needs a rapid overview of all 12 animation principles in under 5 minutes
-metadata:
-  internal: true
 ---
 
 # 12 Animation Principles in 5 Minutes

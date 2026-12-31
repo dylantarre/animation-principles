@@ -1,8 +1,6 @@
 ---
 name: universal-patterns
 description: Use when creating any animation type - provides foundational timing, easing, and principle application that applies to all motion in interfaces.
-metadata:
-  internal: true
 ---
 
 # Universal Animation Patterns

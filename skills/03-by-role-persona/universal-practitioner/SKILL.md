@@ -1,8 +1,6 @@
 ---
 name: universal-practitioner
 description: Use when applying animation principles in any context, for any role, or when a general understanding of Disney's 12 principles is needed.
-metadata:
-  internal: true
 ---
 
 # Universal Practitioner: Animation Principles for Everyone

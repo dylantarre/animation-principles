@@ -1,8 +1,6 @@
 ---
 name: fitness-wellness
 description: Use when designing animations for fitness apps, wellness platforms, workout trackers, or meditation experiences
-metadata:
-  internal: true
 ---
 
 # Fitness & Wellness Animation Principles

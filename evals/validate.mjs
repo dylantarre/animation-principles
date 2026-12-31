@@ -29,14 +29,10 @@ function ok(msg) {
   console.log(`PASS: ${msg}`);
 }
 
-// 1. Validate the current skills (the list published in the plugin manifests)
-const skillsDir = path.join(ROOT, "skills");
+// 1. Validate the current skills
+const skillsDir = path.join(ROOT, "v2/skills");
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
-const published = readJson(".claude-plugin/plugin.json").skills;
-const skillDirs = published.map((p) => p.replace("./skills/", "")).sort();
-if (JSON.stringify(published) !== JSON.stringify(readJson(".claude-plugin/marketplace.json").plugins[0].skills)) {
-  fail("plugin.json and marketplace.json must list the same skills");
-}
+const skillDirs = fs.readdirSync(skillsDir).filter((d) => fs.statSync(path.join(skillsDir, d)).isDirectory()).sort();
 
 if (skillDirs.length === 0) fail("No skill directories found in skills/");
 
@@ -45,18 +41,18 @@ let totalDescChars = 0;
 for (const dir of skillDirs) {
   const skillFile = path.join(skillsDir, dir, "SKILL.md");
   if (!fs.existsSync(skillFile)) {
-    fail(`Missing SKILL.md in skills/${dir}`);
+    fail(`Missing SKILL.md in v2/skills/${dir}`);
     continue;
   }
   const raw = fs.readFileSync(skillFile, "utf8");
   const lines = raw.split(/\r?\n/);
   if (lines.length > 500) {
-    fail(`skills/${dir}/SKILL.md exceeds 500-line ceiling (${lines.length} lines)`);
+    fail(`v2/skills/${dir}/SKILL.md exceeds 500-line ceiling (${lines.length} lines)`);
   }
 
   const fmMatch = raw.match(/^---\n([\s\S]*?)\n---/);
   if (!fmMatch) {
-    fail(`skills/${dir}/SKILL.md missing YAML frontmatter`);
+    fail(`v2/skills/${dir}/SKILL.md missing YAML frontmatter`);
     continue;
   }
   const fm = fmMatch[1];
@@ -65,46 +61,46 @@ for (const dir of skillDirs) {
   for (const line of fm.split("\n")) {
     const km = line.match(/^([a-zA-Z0-9_-]+):/);
     if (km && !ALLOWED_FM_KEYS.has(km[1])) {
-      fail(`skills/${dir}/SKILL.md uses non-standard frontmatter key "${km[1]}" (breaks strict cross-harness parsers)`);
+      fail(`v2/skills/${dir}/SKILL.md uses non-standard frontmatter key "${km[1]}" (breaks strict cross-harness parsers)`);
     }
   }
 
   // An unquoted ": " or " #" is invalid or truncated YAML, and strict installers skip the skill
   for (const line of fm.split("\n")) {
     const value = line.match(/^[a-zA-Z0-9_-]+:\s+(.*)$/)?.[1] ?? "";
-    if (!/^["'|>]/.test(value) && /: | #|:$/.test(value)) fail(`skills/${dir}/SKILL.md has unquoted YAML punctuation: ${line.slice(0, 60)}`);
+    if (!/^["'|>]/.test(value) && /: | #|:$/.test(value)) fail(`v2/skills/${dir}/SKILL.md has unquoted YAML punctuation: ${line.slice(0, 60)}`);
   }
 
   const nameMatch = fm.match(/^name:\s*(.+)$/m);
   const descMatch = fm.match(/^description:\s*(.+)$/m);
   if (!nameMatch) {
-    fail(`skills/${dir}/SKILL.md missing name`);
+    fail(`v2/skills/${dir}/SKILL.md missing name`);
   } else {
     const name = nameMatch[1].trim().replace(/^["']|["']$/g, "");
     if (!NAME_RE.test(name) || name.length > 64) {
-      fail(`skills/${dir}/SKILL.md invalid name "${name}" (must be lowercase kebab-case <= 64 chars)`);
+      fail(`v2/skills/${dir}/SKILL.md invalid name "${name}" (must be lowercase kebab-case <= 64 chars)`);
     }
-    if (name !== path.basename(dir)) {
-      fail(`skills/${dir}/SKILL.md name "${name}" does not match directory "${dir}"`);
+    if (name !== dir) {
+      fail(`v2/skills/${dir}/SKILL.md name "${name}" does not match directory "${dir}"`);
     }
   }
 
   if (!descMatch) {
-    fail(`skills/${dir}/SKILL.md missing description`);
+    fail(`v2/skills/${dir}/SKILL.md missing description`);
   } else {
     const desc = descMatch[1].trim().replace(/^["']|["']$/g, "");
     totalDescChars += desc.length;
     if (desc.length < 40 || desc.length > 1024) {
-      fail(`skills/${dir}/SKILL.md description length ${desc.length} out of bounds (40..1024)`);
+      fail(`v2/skills/${dir}/SKILL.md description length ${desc.length} out of bounds (40..1024)`);
     }
     if (!/use when/i.test(desc)) {
-      fail(`skills/${dir}/SKILL.md description should include explicit "Use when..." trigger clause`);
+      fail(`v2/skills/${dir}/SKILL.md description should include explicit "Use when..." trigger clause`);
     }
   }
 
   // Ensure no vendor-locked phrasing ("Claude should..." etc.) inside skill instructions
   if (/\b(?:Claude should|Tell Claude|Use Claude's)\b/i.test(raw)) {
-    fail(`skills/${dir}/SKILL.md contains model-specific phrasing; keep instructions harness-agnostic`);
+    fail(`v2/skills/${dir}/SKILL.md contains model-specific phrasing; keep instructions harness-agnostic`);
   }
 }
 
@@ -118,9 +114,13 @@ if (totalDescChars > 4000) {
 const compat = readJson("evals/v1-compat.json");
 const failuresBefore = failures;
 const sha = (text) => createHash("sha256").update(text).digest("hex");
-const FLAG = "\nmetadata:\n  internal: true\n---\n"; // hidden from the default install, still installable by name
-for (const entry of compat.skills) {
-  const { path: rel, name, status } = entry;
+const tree = (dir) =>
+  Object.fromEntries(
+    fs.readdirSync(dir, { recursive: true }).sort()
+      .filter((f) => fs.statSync(path.join(dir, f)).isFile())
+      .map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])
+  );
+for (const { path: rel, name, status, sha256, guideSha256 } of compat.skills) {
   const full = path.join(ROOT, rel);
   if (!fs.existsSync(full)) {
     fail(`v1 skill removed or moved: ${rel}`);
@@ -129,30 +129,33 @@ for (const entry of compat.skills) {
   const raw = fs.readFileSync(full, "utf8");
   if (raw.match(/^name:\s*(.+)$/m)?.[1].trim() !== name) fail(`v1 skill renamed: ${rel}`);
   if (status === "frozen") {
-    if (!raw.includes(FLAG)) fail(`${rel} must keep metadata.internal: true`);
-    if (sha(raw.replace(FLAG, "\n---\n")) !== entry.sha256) fail(`v1 skill content changed: ${rel}`);
-  } else {
-    if (raw.includes(FLAG)) fail(`${rel} is a current skill and must not be internal`);
-    const guide = path.join(path.dirname(full), "references/v1-guide.md");
-    if (!fs.existsSync(guide) || sha(fs.readFileSync(guide, "utf8")) !== entry.guideSha256) {
-      fail(`v1 text missing or changed: ${path.relative(ROOT, guide)}`);
-    }
+    if (sha(raw) !== sha256) fail(`v1 skill changed: ${rel}`);
+    continue;
   }
+  const dir = path.dirname(full);
+  const source = path.join(skillsDir, path.basename(dir));
+  if (JSON.stringify(tree(dir)) !== JSON.stringify(tree(source))) {
+    fail(`${path.dirname(rel)} is out of sync with v2. Run: node scripts/sync-v1-paths.mjs`);
+  }
+  const guide = path.join(dir, "references/v1-guide.md");
+  if (!fs.existsSync(guide) || sha(fs.readFileSync(guide, "utf8")) !== guideSha256) fail(`v1 text missing or changed: ${rel}`);
 }
 for (const rel of compat.docs) {
   if (!fs.existsSync(path.join(ROOT, rel))) fail(`v1 docs page removed or moved: ${rel}`);
 }
-// Every skill in the repo is either published or a hidden v1 skill
-const frozen = new Set(compat.skills.filter((e) => e.status === "frozen").map((e) => path.dirname(e.path)));
-for (const file of fs.readdirSync(skillsDir, { recursive: true })) {
-  if (path.basename(file) !== "SKILL.md") continue;
-  const dir = path.dirname(file);
-  if (!skillDirs.includes(dir) && !frozen.has(`skills/${dir}`)) fail(`skills/${dir} is not in the plugin manifests`);
+// A new skill under skills/ makes older installers stop before they reach the v1 folders
+const v1Dirs = new Set(compat.skills.map((e) => path.dirname(e.path)));
+for (const file of fs.readdirSync(path.join(ROOT, "skills"), { recursive: true })) {
+  const dir = path.join("skills", path.dirname(file));
+  if (path.basename(file) === "SKILL.md" && !v1Dirs.has(dir)) fail(`${dir}: new skills belong in v2/skills`);
 }
+const classic = readJson(".claude-plugin/marketplace.json").plugins.find((p) => p.name === "animation-principles-classic");
+if (JSON.stringify(classic?.skills) !== JSON.stringify([...v1Dirs].map((d) => `./${d}`))) fail("marketplace.json must list every v1 skill in animation-principles-classic");
+
 if (failures === failuresBefore) ok(`v1 compatibility: all ${compat.skills.length} skill names and ${compat.docs.length} docs pages intact at their original paths`);
 
 // 2. Validate plugin manifests
-for (const rel of [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "evals/prompts.json"]) {
+for (const rel of [".claude-plugin/marketplace.json", "v2/.claude-plugin/plugin.json", "evals/prompts.json"]) {
   const full = path.join(ROOT, rel);
   if (!fs.existsSync(full)) {
     fail(`Missing required manifest: ${rel}`);
@@ -217,7 +220,7 @@ for (const md of mdFiles) {
 ok(`Checked ${linksChecked} local links/references across ${mdFiles.length} markdown files`);
 
 // 4. Smoke test audit-motion.mjs on bad & good fixtures
-const auditScript = path.join(ROOT, "skills/animation-principles/scripts/audit-motion.mjs");
+const auditScript = path.join(ROOT, "v2/skills/animation-principles/scripts/audit-motion.mjs");
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ap-eval-"));
 try {
   const badCss = path.join(tmpDir, "bad.css");

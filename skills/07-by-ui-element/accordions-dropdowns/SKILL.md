@@ -1,8 +1,6 @@
 ---
 name: accordions-dropdowns
 description: Use when animating accordions, collapsibles, dropdowns, or expand/collapse elements for smooth reveal transitions
-metadata:
-  internal: true
 ---
 
 # Accordion & Dropdown Animation Principles

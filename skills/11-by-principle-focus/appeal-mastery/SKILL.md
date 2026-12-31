@@ -1,8 +1,6 @@
 ---
 name: appeal-mastery
 description: Use when designing character personalities, creating memorable motion signatures, ensuring animations feel polished, or making visual experiences that audiences want to watch.
-metadata:
-  internal: true
 ---
 
 # Appeal Mastery

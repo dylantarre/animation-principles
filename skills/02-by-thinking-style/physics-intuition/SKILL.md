@@ -1,8 +1,6 @@
 ---
 name: physics-intuition
 description: Use when motion needs to feel physically grounded—objects falling, characters jumping, things colliding, or any element that should obey believable weight and momentum.
-metadata:
-  internal: true
 ---
 
 # Physics Intuition

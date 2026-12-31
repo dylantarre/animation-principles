@@ -3,7 +3,7 @@ name: state-changes
 description: Use when elements transform in place - toggle switches, expanding accordions, checkbox animations, button states, or any transformation without entering/exiting.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../skills/01-by-domain/micro-interactions/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
 
 # State Change Animations
 

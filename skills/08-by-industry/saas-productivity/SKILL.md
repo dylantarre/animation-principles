@@ -1,8 +1,6 @@
 ---
 name: saas-productivity
 description: Use when designing animations for business tools, project management, collaboration software, or productivity apps
-metadata:
-  internal: true
 ---
 
 # SaaS & Productivity Animation Principles

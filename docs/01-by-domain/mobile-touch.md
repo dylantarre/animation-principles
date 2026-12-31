@@ -3,7 +3,7 @@ name: mobile-touch
 description: Use when designing iOS/Android gestures, haptic feedback, touch interactions, or native mobile animations.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`mobile-touch`](../../skills/01-by-domain/mobile-touch/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`mobile-touch`](../../v2/skills/mobile-touch/SKILL.md).
 
 # Mobile Touch Animation
 

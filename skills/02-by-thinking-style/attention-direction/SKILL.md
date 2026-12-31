@@ -1,8 +1,6 @@
 ---
 name: attention-direction
 description: Use when controlling where the audience looks—composing shots, choreographing action, revealing information, or any situation requiring clear visual hierarchy and focus management.
-metadata:
-  internal: true
 ---
 
 # Attention Direction

@@ -1,8 +1,6 @@
 ---
 name: accessibility-issues
 description: Use when animation excludes users with vestibular disorders, cognitive disabilities, or assistive technology needs
-metadata:
-  internal: true
 ---
 
 # Accessibility Issues

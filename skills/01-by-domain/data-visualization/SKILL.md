@@ -1,8 +1,6 @@
 ---
 name: data-visualization
 description: Use when animating charts, graphs, dashboards, data transitions, or any information visualization work.
-metadata:
-  internal: true
 ---
 
 # Data Visualization Animation

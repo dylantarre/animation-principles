@@ -1,8 +1,6 @@
 ---
 name: page-transitions
 description: Use when implementing route changes, view transitions, modal opens/closes, or navigation animation in web and mobile applications.
-metadata:
-  internal: true
 ---
 
 # Page Transition Animation

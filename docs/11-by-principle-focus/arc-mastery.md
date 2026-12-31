@@ -3,7 +3,7 @@ name: arc-mastery
 description: Use when designing motion paths, character movement trajectories, gesture animations, or any motion that should feel natural rather than robotic.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Arc Mastery
 

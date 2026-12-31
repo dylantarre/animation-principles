@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Expert
 description: Use when someone has mastery of animation principles and wants to explore intentional rule-breaking, stylistic innovation, and pushing creative boundaries
-metadata:
-  internal: true
 ---
 
 # Transcending the Principles

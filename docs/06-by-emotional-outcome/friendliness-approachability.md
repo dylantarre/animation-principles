@@ -3,7 +3,7 @@ name: friendliness-approachability
 description: Use when creating animations that feel warm, welcoming, and make users feel comfortable engaging.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Friendliness & Approachability Animation
 

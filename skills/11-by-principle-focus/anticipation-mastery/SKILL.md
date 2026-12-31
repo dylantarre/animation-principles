@@ -1,8 +1,6 @@
 ---
 name: anticipation-mastery
 description: Use when designing action sequences, user interactions, state transitions, or any motion that needs telegraphing to feel intentional rather than sudden.
-metadata:
-  internal: true
 ---
 
 # Anticipation Mastery

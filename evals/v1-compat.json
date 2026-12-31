@@ -1,17 +1,17 @@
 {
- "note": "v1 surface. frozen = content identical to v1 (only the metadata.internal flag may be added). current = same name and path with v2 content; the v1 text lives verbatim in references/v1-guide.md.",
+ "note": "v1 surface. frozen = byte-identical to v1. mirrored = same name and path, content copied from v2/skills by scripts/sync-v1-paths.mjs, with the v1 text verbatim in references/v1-guide.md.",
  "commit": "83597134ba8ff59838270f94d7ac7282ffa3b54d",
  "skills": [
   {
    "path": "skills/01-by-domain/3d-spatial/SKILL.md",
    "name": "3d-spatial",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "2d32c65209dc11f6f1f29fe49ce87b5b0f5623e1d8b967cfdfb771910cb53b83"
   },
   {
    "path": "skills/01-by-domain/accessible-motion/SKILL.md",
    "name": "accessible-motion",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "f603b2a0c1f9a7c719d9c5e2c79094796c1d60108f970c4d17d7ce6f93e8056b"
   },
   {
@@ -29,19 +29,19 @@
   {
    "path": "skills/01-by-domain/game-development/SKILL.md",
    "name": "game-development",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "58af11f5ab7fd72798c96db58d4815f88809f5fe9bb3249c92491ee56ae57c89"
   },
   {
    "path": "skills/01-by-domain/micro-interactions/SKILL.md",
    "name": "micro-interactions",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "b17d1bd6243fbf0320cd123074a8e371bf1ad977ef4d766e9c6848f49e78dc94"
   },
   {
    "path": "skills/01-by-domain/mobile-touch/SKILL.md",
    "name": "mobile-touch",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "b830162086303d99e066571faaa189b9b4082ba0d4e1cda9154d228fda4ed32d"
   },
   {
@@ -65,13 +65,13 @@
   {
    "path": "skills/01-by-domain/video-motion-graphics/SKILL.md",
    "name": "video-motion-graphics",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "660a86d730b67561138ddc25621c06b899a3f6a662bed51679a8ba9a7e54c965"
   },
   {
    "path": "skills/01-by-domain/web-motion-design/SKILL.md",
    "name": "web-motion-design",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "ce45779bd61e3f62211bd24acc40b9cee987e5f68b7063459ccd68d425f825f4"
   },
   {
@@ -341,7 +341,7 @@
   {
    "path": "skills/05-by-animation-type/scroll-animations/SKILL.md",
    "name": "scroll-animations",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "b2ea73768433c7a203e05ac3712d88d74f4e1531ec23bec4089e1f544bfdfb0e"
   },
   {
@@ -611,7 +611,7 @@
   {
    "path": "skills/09-by-tool-framework/gsap-greensock/SKILL.md",
    "name": "gsap-greensock",
-   "status": "current",
+   "status": "mirrored",
    "guideSha256": "21575671fca5039a5fcd14ef79c00b7dacabcb8bc29633f1ebedef16fe80bbb8"
   },
   {

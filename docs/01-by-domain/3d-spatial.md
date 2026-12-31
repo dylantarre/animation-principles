@@ -3,7 +3,7 @@ name: 3d-spatial
 description: Use when working in Blender, Unity 3D, Unreal Engine, Cinema 4D, VR/AR applications, or any three-dimensional animation work.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`3d-spatial`](../../skills/01-by-domain/3d-spatial/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`3d-spatial`](../../v2/skills/3d-spatial/SKILL.md).
 
 # 3D Spatial Animation
 

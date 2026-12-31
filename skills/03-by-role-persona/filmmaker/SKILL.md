@@ -1,8 +1,6 @@
 ---
 name: filmmaker
 description: Use when creating cinematic sequences, narrative animations, or when applying animation principles to video storytelling and visual narrative.
-metadata:
-  internal: true
 ---
 
 # Filmmaker: Cinematic Animation Craft

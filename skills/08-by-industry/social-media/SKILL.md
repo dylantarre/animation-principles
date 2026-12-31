@@ -1,8 +1,6 @@
 ---
 name: social-media
 description: Use when designing animations for social platforms, messaging apps, content sharing, or community features
-metadata:
-  internal: true
 ---
 
 # Social Media Animation Principles

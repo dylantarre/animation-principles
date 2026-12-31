@@ -1,8 +1,6 @@
 ---
 name: universal-tool
 description: Use when implementing Disney's 12 animation principles with any animation tool or framework
-metadata:
-  internal: true
 ---
 
 # Universal Animation Principles

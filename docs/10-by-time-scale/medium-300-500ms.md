@@ -3,7 +3,7 @@ name: medium-300-500ms
 description: Use when building standard animations between 300-500ms - page transitions, significant UI changes, animated illustrations that need clear communication
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Medium Animations (300-500ms)
 

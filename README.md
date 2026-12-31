@@ -78,11 +78,11 @@ Nine skills kept their name and moved up to v2, each with its original guide ins
 
 | If you used | The newer version is |
 |---|---|
-| `motion-designer`, `character-appeal`, `timing-mastery` | [`animation-principles`](./skills/animation-principles/SKILL.md) |
-| `framer-motion`, `motion-one`, `popmotion`, `react-spring` | [`motion-react`](./skills/motion-react/SKILL.md) |
-| `after-effects`, `filmmaker` | [`video-motion-graphics`](./skills/01-by-domain/video-motion-graphics/SKILL.md) |
-| `game-designer` | [`game-development`](./skills/01-by-domain/game-development/SKILL.md) |
-| `css-native`, `page-transitions`, `lottie-bodymovin` | [`web-motion-design`](./skills/01-by-domain/web-motion-design/SKILL.md) |
+| `motion-designer`, `character-appeal`, `timing-mastery` | [`animation-principles`](./v2/skills/animation-principles/SKILL.md) |
+| `framer-motion`, `motion-one`, `popmotion`, `react-spring` | [`motion-react`](./v2/skills/motion-react/SKILL.md) |
+| `after-effects`, `filmmaker` | [`video-motion-graphics`](./v2/skills/video-motion-graphics/SKILL.md) |
+| `game-designer` | [`game-development`](./v2/skills/game-development/SKILL.md) |
+| `css-native`, `page-transitions`, `lottie-bodymovin` | [`web-motion-design`](./v2/skills/web-motion-design/SKILL.md) |
 
 ---
 
@@ -92,32 +92,32 @@ Each one is a short file that loads only when it's needed, backed by deeper refe
 
 | Skill | Focus | Modern 2026–2027 Coverage |
 |-------|-------|---------------------------|
-| [`animation-principles`](./skills/animation-principles/SKILL.md) | Core physical craft & router | Volume-preserving squash/stretch, arcs, anticipation, industry & user-context restraint matrices, anti-slop guardrails |
-| [`video-motion-graphics`](./skills/01-by-domain/video-motion-graphics/SKILL.md) | Frame-based video & film | **Remotion** (`spring`, `interpolate`), Canvas/FFmpeg, **AI video prompting** (Veo/Sora/Kling/Seedance), After Effects expressions |
-| [`mobile-touch`](./skills/01-by-domain/mobile-touch/SKILL.md) | Native mobile gestures | **SwiftUI** (`KeyframeAnimator`, `.spring`, `.sensoryFeedback`), **Jetpack Compose**, **React Native Reanimated** worklets, velocity projection |
-| [`web-motion-design`](./skills/01-by-domain/web-motion-design/SKILL.md) | Native web & UI surfaces | CSS `linear()` springs, `@starting-style`, `interpolate-size`, **View Transitions API**, WAAPI, D3/Chart.js, Rive, dotLottie, Anime.js v4 |
-| [`micro-interactions`](./skills/01-by-domain/micro-interactions/SKILL.md) | Everyday controls (`<=300ms`) | Tactile buttons (compositor-only shadows), toggles, overlapping checkboxes, tooltips, decaying error shakes |
-| [`motion-react`](./skills/motion-react/SKILL.md) | React & vanilla JS Motion | Modern `motion/react` + vanilla `motion` (replaces legacy `framer-motion`, `motion-one`, `popmotion`), `layoutId`, `<MotionConfig>` |
-| [`gsap-greensock`](./skills/09-by-tool-framework/gsap-greensock/SKILL.md) | Complex timelines & SVG | All free GSAP plugins (`Flip`, `SplitText`, `MorphSVG`, `DrawSVG`, `MotionPathPlugin`), `useGSAP()`, `gsap.matchMedia()` |
-| [`scroll-animations`](./skills/05-by-animation-type/scroll-animations/SKILL.md) | Scroll-linked motion | Native CSS **Scroll-Driven Animations** (`scroll()`, `view()`), Motion `useScroll`, GSAP ScrollTrigger (zero scroll-hijacking) |
-| [`game-development`](./skills/01-by-domain/game-development/SKILL.md) | Game feel & juice | 60fps startup/active/recovery frame data, hit-stop, enemy tells vs. instant player input, Godot 4, Unity, Unreal, Canvas |
-| [`3d-spatial`](./skills/01-by-domain/3d-spatial/SKILL.md) | 3D & spatial computing | Three.js / React Three Fiber / WebGPU (`sx = sz = 1/sqrt(sy)`, zero-alloc `useFrame`), Blender `bpy`, VisionOS/XR 90–120fps comfort |
-| [`accessible-motion`](./skills/01-by-domain/accessible-motion/SKILL.md) | Vestibular & WCAG 2.2 safety | Production 4-strategy decision tree (Keep / Substitute / Dampen / Remove), live `matchMedia` listener, framework gating |
-| [`audit-motion`](./skills/audit-motion/SKILL.md) | Debugging & visual verification | Automated static linting (`audit-motion.mjs`) + headless keyframe filmstrip & reduced-motion capture (`capture-frames.mjs`) |
+| [`animation-principles`](./v2/skills/animation-principles/SKILL.md) | Core physical craft & router | Volume-preserving squash/stretch, arcs, anticipation, industry & user-context restraint matrices, anti-slop guardrails |
+| [`video-motion-graphics`](./v2/skills/video-motion-graphics/SKILL.md) | Frame-based video & film | **Remotion** (`spring`, `interpolate`), Canvas/FFmpeg, **AI video prompting** (Veo/Sora/Kling/Seedance), After Effects expressions |
+| [`mobile-touch`](./v2/skills/mobile-touch/SKILL.md) | Native mobile gestures | **SwiftUI** (`KeyframeAnimator`, `.spring`, `.sensoryFeedback`), **Jetpack Compose**, **React Native Reanimated** worklets, velocity projection |
+| [`web-motion-design`](./v2/skills/web-motion-design/SKILL.md) | Native web & UI surfaces | CSS `linear()` springs, `@starting-style`, `interpolate-size`, **View Transitions API**, WAAPI, D3/Chart.js, Rive, dotLottie, Anime.js v4 |
+| [`micro-interactions`](./v2/skills/micro-interactions/SKILL.md) | Everyday controls (`<=300ms`) | Tactile buttons (compositor-only shadows), toggles, overlapping checkboxes, tooltips, decaying error shakes |
+| [`motion-react`](./v2/skills/motion-react/SKILL.md) | React & vanilla JS Motion | Modern `motion/react` + vanilla `motion` (replaces legacy `framer-motion`, `motion-one`, `popmotion`), `layoutId`, `<MotionConfig>` |
+| [`gsap-greensock`](./v2/skills/gsap-greensock/SKILL.md) | Complex timelines & SVG | All free GSAP plugins (`Flip`, `SplitText`, `MorphSVG`, `DrawSVG`, `MotionPathPlugin`), `useGSAP()`, `gsap.matchMedia()` |
+| [`scroll-animations`](./v2/skills/scroll-animations/SKILL.md) | Scroll-linked motion | Native CSS **Scroll-Driven Animations** (`scroll()`, `view()`), Motion `useScroll`, GSAP ScrollTrigger (zero scroll-hijacking) |
+| [`game-development`](./v2/skills/game-development/SKILL.md) | Game feel & juice | 60fps startup/active/recovery frame data, hit-stop, enemy tells vs. instant player input, Godot 4, Unity, Unreal, Canvas |
+| [`3d-spatial`](./v2/skills/3d-spatial/SKILL.md) | 3D & spatial computing | Three.js / React Three Fiber / WebGPU (`sx = sz = 1/sqrt(sy)`, zero-alloc `useFrame`), Blender `bpy`, VisionOS/XR 90–120fps comfort |
+| [`accessible-motion`](./v2/skills/accessible-motion/SKILL.md) | Vestibular & WCAG 2.2 safety | Production 4-strategy decision tree (Keep / Substitute / Dampen / Remove), live `matchMedia` listener, framework gating |
+| [`audit-motion`](./v2/skills/audit-motion/SKILL.md) | Debugging & visual verification | Automated static linting (`audit-motion.mjs`) + headless keyframe filmstrip & reduced-motion capture (`capture-frames.mjs`) |
 
 ---
 
 ## Automated Verification Tools (Zero npm Dependencies)
 
-Bundled inside `skills/animation-principles/scripts/` (requires only Node ≥ 18 for static audit; Node ≥ 22 + local Chrome/Chromium for visual filmstrips):
+Bundled inside `v2/skills/animation-principles/scripts/` (requires only Node ≥ 18 for static audit; Node ≥ 22 + local Chrome/Chromium for visual filmstrips):
 
 ```bash
 # 1. Static audit for transition: all, layout/paint thrashing, linear eases,
 #    deprecated framer-motion / motion-path, and missing prefers-reduced-motion
-node skills/animation-principles/scripts/audit-motion.mjs src/
+node v2/skills/animation-principles/scripts/audit-motion.mjs src/
 
 # 2. Capture a 2-row keyframe contact sheet (default + prefers-reduced-motion: reduce)
-node skills/animation-principles/scripts/capture-frames.mjs ./assets/demos/demos.html \
+node v2/skills/animation-principles/scripts/capture-frames.mjs ./assets/demos/demos.html \
   --out /tmp/motion-filmstrip.png --duration 600 --frames 6
 ```
 

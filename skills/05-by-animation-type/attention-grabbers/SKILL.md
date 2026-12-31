@@ -1,8 +1,6 @@
 ---
 name: attention-grabbers
 description: Use when drawing user focus - notification badges, new feature highlights, error callouts, promotional banners, or any animation meant to attract attention.
-metadata:
-  internal: true
 ---
 
 # Attention-Grabbing Animations

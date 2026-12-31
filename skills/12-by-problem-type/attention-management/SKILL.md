@@ -1,8 +1,6 @@
 ---
 name: attention-management
 description: Use when wrong elements get attention, important content is missed, or visual hierarchy is broken by animation
-metadata:
-  internal: true
 ---
 
 # Attention Management

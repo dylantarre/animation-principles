@@ -1,8 +1,6 @@
 ---
 name: exaggerated-clarity
 description: Use when motion needs to read clearly and powerfully—broad comedy, action highlights, important story beats, or any moment that must unmistakably communicate to the audience.
-metadata:
-  internal: true
 ---
 
 # Exaggerated Clarity

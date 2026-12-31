@@ -1,8 +1,6 @@
 ---
 name: hover-interactions
 description: Use when creating mouse hover effects - button highlights, card lifts, link underlines, image zooms, or any pointer-triggered animation.
-metadata:
-  internal: true
 ---
 
 # Hover Interaction Animations

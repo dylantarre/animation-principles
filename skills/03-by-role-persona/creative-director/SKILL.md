@@ -1,8 +1,6 @@
 ---
 name: creative-director
 description: Use when overseeing animation vision, setting creative direction for motion, or guiding teams on animation quality and consistency.
-metadata:
-  internal: true
 ---
 
 # Creative Director: Animation Vision & Leadership

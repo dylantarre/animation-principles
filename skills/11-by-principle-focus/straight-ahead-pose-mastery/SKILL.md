@@ -1,8 +1,6 @@
 ---
 name: straight-ahead-pose-mastery
 description: Use when planning animation workflows, deciding between spontaneous vs controlled approaches, or balancing creative freedom with structural precision.
-metadata:
-  internal: true
 ---
 
 # Straight Ahead vs Pose to Pose Mastery

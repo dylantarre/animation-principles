@@ -1,8 +1,6 @@
 ---
 name: fintech-banking
 description: Use when designing animations for banking apps, payment systems, investment platforms, or financial dashboards
-metadata:
-  internal: true
 ---
 
 # Fintech & Banking Animation Principles

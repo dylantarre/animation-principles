@@ -1,8 +1,6 @@
 ---
 name: calm-relaxation
 description: Use when creating animations that soothe users, reduce anxiety, or create peaceful, meditative experiences.
-metadata:
-  internal: true
 ---
 
 # Calm & Relaxation Animation

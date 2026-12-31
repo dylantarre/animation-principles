@@ -1,8 +1,6 @@
 ---
 name: character-appeal
 description: Use when creating or animating characters that need to connect with audiences—hero protagonists, memorable villains, lovable sidekicks, or any figure that must have personality and presence.
-metadata:
-  internal: true
 ---
 
 # Character Appeal

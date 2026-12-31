@@ -1,8 +1,6 @@
 ---
 name: carousels-sliders
 description: Use when animating carousels, sliders, image galleries, or horizontally scrolling content for smooth navigation
-metadata:
-  internal: true
 ---
 
 # Carousel & Slider Animation Principles

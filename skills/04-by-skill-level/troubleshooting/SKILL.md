@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Troubleshooting
 description: Use when animation feels wrong and you need to diagnose which principle is failing or being misapplied
-metadata:
-  internal: true
 ---
 
 # Animation Troubleshooting Guide

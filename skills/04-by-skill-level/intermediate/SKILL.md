@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Intermediate
 description: Use when someone has working knowledge of animation principles and needs guidance on combining them effectively in more complex animations
-metadata:
-  internal: true
 ---
 
 # Combining Principles for Stronger Animation

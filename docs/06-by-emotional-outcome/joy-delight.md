@@ -3,7 +3,7 @@ name: joy-delight
 description: Use when creating animations that evoke happiness, surprise, or delightful moments in the user experience.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Joy & Delight Animation
 

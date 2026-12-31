@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Deep Dive
 description: Use when someone needs comprehensive reference material on animation principles with technical depth and extensive context
-metadata:
-  internal: true
 ---
 
 # Complete Animation Principles Reference

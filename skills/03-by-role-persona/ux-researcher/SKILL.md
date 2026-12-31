@@ -1,8 +1,6 @@
 ---
 name: ux-researcher
 description: Use when evaluating animation usability, conducting motion studies, or when researching how animation affects user perception and task completion.
-metadata:
-  internal: true
 ---
 
 # UX Researcher: Animation & User Experience

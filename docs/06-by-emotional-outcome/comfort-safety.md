@@ -3,7 +3,7 @@ name: comfort-safety
 description: Use when creating animations that reassure users, reduce anxiety, or communicate protection and security.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../skills/01-by-domain/accessible-motion/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../v2/skills/accessible-motion/SKILL.md).
 
 # Comfort & Safety Animation
 

@@ -19,7 +19,7 @@ Run the bundled zero-dependency static auditor against any file or directory:
 node ../animation-principles/scripts/audit-motion.mjs <target-file-or-dir>
 ```
 
-*(Adjust path relative to where the skill is installed, e.g. `.agents/skills/animation-principles/scripts/audit-motion.mjs` or `~/.claude/skills/animation-principles/scripts/audit-motion.mjs`.)*
+*(Adjust path relative to where the skill is installed, e.g. `.agents/v2/skills/animation-principles/scripts/audit-motion.mjs` or `~/.claude/v2/skills/animation-principles/scripts/audit-motion.mjs`.)*
 
 What the auditor flags automatically:
 - **`transition: all`** (unintended reflows and property leaks)

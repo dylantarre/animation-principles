@@ -1,8 +1,6 @@
 ---
 name: solid-drawing-mastery
 description: Use when creating motion that needs dimensional grounding, designing transforms that maintain object integrity, or ensuring animations feel structurally sound.
-metadata:
-  internal: true
 ---
 
 # Solid Drawing Mastery

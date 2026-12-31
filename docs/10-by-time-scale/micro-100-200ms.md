@@ -3,7 +3,7 @@ name: micro-100-200ms
 description: Use when building micro-interactions between 100-200ms - tooltips appearing, dropdown opens, small feedback animations that feel quick but perceptible
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../skills/01-by-domain/micro-interactions/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
 
 # Micro Animations (100-200ms)
 

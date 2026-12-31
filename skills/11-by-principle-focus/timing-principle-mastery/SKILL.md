@@ -1,8 +1,6 @@
 ---
 name: timing-principle-mastery
 description: Use when determining animation durations, controlling pacing, establishing rhythm, or making motion feel appropriately weighted and emotionally resonant.
-metadata:
-  internal: true
 ---
 
 # Timing Mastery

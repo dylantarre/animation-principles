@@ -1,8 +1,6 @@
 ---
 name: large-500-800ms
 description: Use when building larger movement animations between 500-800ms - hero transitions, complex reveals, animations that tell a story and deserve attention
-metadata:
-  internal: true
 ---
 
 # Large Animations (500-800ms)

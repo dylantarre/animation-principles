@@ -1,8 +1,6 @@
 ---
 name: professionalism-credibility
 description: Use when creating animations for business contexts that require seriousness, competence, and trustworthy presentation.
-metadata:
-  internal: true
 ---
 
 # Professionalism & Credibility Animation

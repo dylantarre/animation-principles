@@ -3,7 +3,7 @@ name: buttons-ctas
 description: Use when animating buttons, CTAs, or clickable action elements to create satisfying, responsive interactions
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../skills/01-by-domain/micro-interactions/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
 
 # Button & CTA Animation Principles
 

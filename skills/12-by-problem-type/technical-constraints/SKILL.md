@@ -1,8 +1,6 @@
 ---
 name: technical-constraints
 description: Use when animation is limited by browser support, platform capabilities, or technical requirements
-metadata:
-  internal: true
 ---
 
 # Technical Constraints

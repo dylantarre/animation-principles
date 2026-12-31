@@ -3,7 +3,7 @@ name: forms-inputs
 description: Use when animating form fields, inputs, textareas, selects, or interactive form elements to improve usability and feedback
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../skills/01-by-domain/micro-interactions/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
 
 # Form & Input Animation Principles
 

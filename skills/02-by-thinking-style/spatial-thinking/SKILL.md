@@ -1,8 +1,6 @@
 ---
 name: spatial-thinking
 description: Use when animation involves depth, perspective, volume, or three-dimensional awareness—camera moves, character positioning, environmental interaction, or maintaining consistent spatial relationships.
-metadata:
-  internal: true
 ---
 
 # Spatial Thinking

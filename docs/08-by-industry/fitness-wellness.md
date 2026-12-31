@@ -3,7 +3,7 @@ name: fitness-wellness
 description: Use when designing animations for fitness apps, wellness platforms, workout trackers, or meditation experiences
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Fitness & Wellness Animation Principles
 

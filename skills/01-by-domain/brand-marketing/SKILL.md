@@ -1,8 +1,6 @@
 ---
 name: brand-marketing
 description: Use when creating commercial animations, advertising motion, brand identity animation, logo reveals, or marketing video content.
-metadata:
-  internal: true
 ---
 
 # Brand Marketing Animation

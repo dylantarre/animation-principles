@@ -1,8 +1,6 @@
 ---
 name: emotional-disconnect
 description: Use when animation feels wrong, creates unintended emotional response, or mismatches context
-metadata:
-  internal: true
 ---
 
 # Emotional Disconnect

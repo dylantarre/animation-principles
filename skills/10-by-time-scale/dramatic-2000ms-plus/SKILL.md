@@ -1,8 +1,6 @@
 ---
 name: dramatic-2000ms-plus
 description: Use when building extended animation sequences over 2000ms - cinematic intros, story sequences, premium experiences where animation IS the product
-metadata:
-  internal: true
 ---
 
 # Dramatic Animations (2000ms+)

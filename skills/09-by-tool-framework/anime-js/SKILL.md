@@ -1,8 +1,6 @@
 ---
 name: anime-js
 description: Use when implementing Disney's 12 animation principles with Anime.js library
-metadata:
-  internal: true
 ---
 
 # Anime.js Animation Principles

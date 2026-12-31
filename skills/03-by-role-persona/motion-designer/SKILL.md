@@ -1,8 +1,6 @@
 ---
 name: motion-designer
 description: Use when designing visual motion systems, creating animation specifications, or when a designer needs guidance on crafting beautiful, meaningful movement.
-metadata:
-  internal: true
 ---
 
 # Motion Designer: Visual Animation Craft

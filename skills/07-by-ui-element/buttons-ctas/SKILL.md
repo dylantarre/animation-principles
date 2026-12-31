@@ -1,8 +1,6 @@
 ---
 name: buttons-ctas
 description: Use when animating buttons, CTAs, or clickable action elements to create satisfying, responsive interactions
-metadata:
-  internal: true
 ---
 
 # Button & CTA Animation Principles

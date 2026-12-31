@@ -3,7 +3,7 @@ name: accessible-motion
 description: Use when implementing reduced motion alternatives, vestibular-safe animations, WCAG compliance, or designing for users with motion sensitivity.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../skills/01-by-domain/accessible-motion/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../v2/skills/accessible-motion/SKILL.md).
 
 # Accessible Motion Design
 

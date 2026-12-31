@@ -1,8 +1,6 @@
 ---
 name: css-native
 description: Use when implementing Disney's 12 animation principles with pure CSS animations and transitions
-metadata:
-  internal: true
 ---
 
 # CSS Native Animation Principles

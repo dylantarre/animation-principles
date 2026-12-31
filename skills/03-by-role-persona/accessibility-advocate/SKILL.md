@@ -1,8 +1,6 @@
 ---
 name: accessibility-advocate
 description: Use when designing inclusive animations, addressing vestibular disorders and motion sensitivity, or ensuring animation accessibility compliance.
-metadata:
-  internal: true
 ---
 
 # Accessibility Advocate: Inclusive Animation Design

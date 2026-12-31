@@ -1,8 +1,6 @@
 ---
 name: playfulness-fun
 description: Use when creating animations that entertain, engage with humor, or create lighthearted interactive experiences.
-metadata:
-  internal: true
 ---
 
 # Playfulness & Fun Animation

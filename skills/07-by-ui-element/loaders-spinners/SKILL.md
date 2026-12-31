@@ -1,8 +1,6 @@
 ---
 name: loaders-spinners
 description: Use when creating loading indicators, spinners, progress bars, or skeleton screens to communicate system status
-metadata:
-  internal: true
 ---
 
 # Loader & Spinner Animation Principles

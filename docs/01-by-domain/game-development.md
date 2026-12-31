@@ -3,7 +3,7 @@ name: game-development
 description: Use when implementing game animations, player feedback, character movement, or interactive entertainment in Unity, Unreal, or other game engines.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../skills/01-by-domain/game-development/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../v2/skills/game-development/SKILL.md).
 
 # Game Development Animation
 

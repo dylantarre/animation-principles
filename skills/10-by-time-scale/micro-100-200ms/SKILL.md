@@ -1,8 +1,6 @@
 ---
 name: micro-100-200ms
 description: Use when building micro-interactions between 100-200ms - tooltips appearing, dropdown opens, small feedback animations that feel quick but perceptible
-metadata:
-  internal: true
 ---
 
 # Micro Animations (100-200ms)

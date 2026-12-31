@@ -1,8 +1,6 @@
 ---
 name: popmotion
 description: Use when implementing Disney's 12 animation principles with Popmotion's functional animation library
-metadata:
-  internal: true
 ---
 
 # Popmotion Animation Principles

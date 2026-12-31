@@ -3,7 +3,7 @@ name: Animation Principles - Intermediate
 description: Use when someone has working knowledge of animation principles and needs guidance on combining them effectively in more complex animations
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Combining Principles for Stronger Animation
 

@@ -3,7 +3,7 @@ name: social-media
 description: Use when designing animations for social platforms, messaging apps, content sharing, or community features
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../skills/01-by-domain/video-motion-graphics/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../v2/skills/video-motion-graphics/SKILL.md).
 
 # Social Media Animation Principles
 

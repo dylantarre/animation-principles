@@ -1,8 +1,6 @@
 ---
 name: notifications-toasts
 description: Use when animating notifications, toasts, alerts, snackbars, or system messages to grab attention appropriately
-metadata:
-  internal: true
 ---
 
 # Notification & Toast Animation Principles

@@ -3,7 +3,7 @@ name: universal-elements
 description: Use when animating any UI element not covered by specific skills, or when applying general animation principles across multiple element types
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Universal Element Animation Principles
 

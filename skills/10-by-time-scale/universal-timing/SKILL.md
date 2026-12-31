@@ -1,8 +1,6 @@
 ---
 name: universal-timing
 description: Use when learning animation timing fundamentals - principles that apply regardless of duration, the foundational rules that scale across all time ranges
-metadata:
-  internal: true
 ---
 
 # Universal Timing Principles

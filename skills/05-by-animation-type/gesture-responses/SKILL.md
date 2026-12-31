@@ -1,8 +1,6 @@
 ---
 name: gesture-responses
 description: Use when responding to touch or click interactions - button presses, drag feedback, swipe responses, tap ripples, or any direct manipulation animation.
-metadata:
-  internal: true
 ---
 
 # Gesture Response Animations

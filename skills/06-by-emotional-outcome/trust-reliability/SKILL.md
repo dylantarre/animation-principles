@@ -1,8 +1,6 @@
 ---
 name: trust-reliability
 description: Use when creating animations that build user confidence, establish credibility, and communicate dependability.
-metadata:
-  internal: true
 ---
 
 # Trust & Reliability Animation

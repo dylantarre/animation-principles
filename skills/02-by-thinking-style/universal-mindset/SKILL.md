@@ -1,8 +1,6 @@
 ---
 name: universal-mindset
 description: Use when approaching any animation task—establishing foundational thinking patterns, teaching animation principles, or when none of the specialized thinking styles quite fit the situation.
-metadata:
-  internal: true
 ---
 
 # Universal Animator Mindset

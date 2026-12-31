@@ -1,8 +1,6 @@
 ---
 name: universal-elements
 description: Use when animating any UI element not covered by specific skills, or when applying general animation principles across multiple element types
-metadata:
-  internal: true
 ---
 
 # Universal Element Animation Principles

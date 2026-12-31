@@ -1,8 +1,6 @@
 ---
 name: react-spring
 description: Use when implementing Disney's 12 animation principles with React Spring's physics-based animations
-metadata:
-  internal: true
 ---
 
 # React Spring Animation Principles

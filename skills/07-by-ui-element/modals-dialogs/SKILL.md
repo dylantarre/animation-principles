@@ -1,8 +1,6 @@
 ---
 name: modals-dialogs
 description: Use when animating modals, dialogs, popovers, or overlay content to create smooth entrances and exits
-metadata:
-  internal: true
 ---
 
 # Modal & Dialog Animation Principles

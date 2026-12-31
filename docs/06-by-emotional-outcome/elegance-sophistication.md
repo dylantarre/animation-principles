@@ -3,7 +3,7 @@ name: elegance-sophistication
 description: Use when creating animations that convey luxury, refinement, or premium brand experiences.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Elegance & Sophistication Animation
 

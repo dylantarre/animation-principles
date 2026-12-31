@@ -1,8 +1,6 @@
 ---
 name: universal-industry
 description: Use when designing animations for any industry or when industry-specific guidelines do not apply
-metadata:
-  internal: true
 ---
 
 # Universal Animation Principles

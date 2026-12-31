@@ -1,8 +1,6 @@
 ---
 name: timing-calibration
 description: Use when animation speed feels wrong—too fast, too slow, or inconsistent
-metadata:
-  internal: true
 ---
 
 # Timing Calibration

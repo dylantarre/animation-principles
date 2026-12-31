@@ -1,8 +1,6 @@
 ---
 name: travel-hospitality
 description: Use when designing animations for travel booking, hospitality apps, tourism platforms, or vacation planning experiences
-metadata:
-  internal: true
 ---
 
 # Travel & Hospitality Animation Principles

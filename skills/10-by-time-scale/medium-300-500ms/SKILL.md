@@ -1,8 +1,6 @@
 ---
 name: medium-300-500ms
 description: Use when building standard animations between 300-500ms - page transitions, significant UI changes, animated illustrations that need clear communication
-metadata:
-  internal: true
 ---
 
 # Medium Animations (300-500ms)

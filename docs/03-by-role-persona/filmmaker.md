@@ -3,7 +3,7 @@ name: filmmaker
 description: Use when creating cinematic sequences, narrative animations, or when applying animation principles to video storytelling and visual narrative.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../skills/01-by-domain/video-motion-graphics/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`video-motion-graphics`](../../v2/skills/video-motion-graphics/SKILL.md).
 
 # Filmmaker: Cinematic Animation Craft
 

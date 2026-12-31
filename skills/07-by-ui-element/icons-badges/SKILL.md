@@ -1,8 +1,6 @@
 ---
 name: icons-badges
 description: Use when animating icons, badges, avatars, status indicators, or small visual elements to add personality and feedback
-metadata:
-  internal: true
 ---
 
 # Icon & Badge Animation Principles

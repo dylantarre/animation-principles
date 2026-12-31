@@ -1,8 +1,6 @@
 ---
 name: product-manager
 description: Use when prioritizing animation features, building motion roadmaps, or when a PM needs to understand the business value of animation principles.
-metadata:
-  internal: true
 ---
 
 # Product Manager: Animation ROI & Strategy

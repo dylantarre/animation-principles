@@ -3,7 +3,7 @@ name: popmotion
 description: Use when implementing Disney's 12 animation principles with Popmotion's functional animation library
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`motion-react`](../../skills/motion-react/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`motion-react`](../../v2/skills/motion-react/SKILL.md).
 
 # Popmotion Animation Principles
 

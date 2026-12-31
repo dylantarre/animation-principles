@@ -1,8 +1,6 @@
 ---
 name: forms-inputs
 description: Use when animating form fields, inputs, textareas, selects, or interactive form elements to improve usability and feedback
-metadata:
-  internal: true
 ---
 
 # Form & Input Animation Principles

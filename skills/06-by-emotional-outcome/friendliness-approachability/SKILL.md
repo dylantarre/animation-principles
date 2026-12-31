@@ -1,8 +1,6 @@
 ---
 name: friendliness-approachability
 description: Use when creating animations that feel warm, welcoming, and make users feel comfortable engaging.
-metadata:
-  internal: true
 ---
 
 # Friendliness & Approachability Animation

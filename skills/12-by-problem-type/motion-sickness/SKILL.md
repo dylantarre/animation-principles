@@ -1,8 +1,6 @@
 ---
 name: motion-sickness
 description: Use when animation causes dizziness, nausea, disorientation, or vestibular discomfort
-metadata:
-  internal: true
 ---
 
 # Motion Sickness Prevention

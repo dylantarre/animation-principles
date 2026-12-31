@@ -1,8 +1,6 @@
 ---
 name: brand-consistency
 description: Use when animation doesn't match brand personality, feels generic, or clashes with design language
-metadata:
-  internal: true
 ---
 
 # Brand Consistency

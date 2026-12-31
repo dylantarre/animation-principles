@@ -3,7 +3,7 @@ name: Animation Principles - Absolute Beginner
 description: Use when someone has never heard of animation principles, needs the simplest explanation possible, or is a complete newcomer to animation
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Your First Look at Animation Magic
 

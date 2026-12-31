@@ -1,8 +1,6 @@
 ---
 name: implementation-debugging
 description: Use when animation doesn't work as expected, has bugs, or behaves inconsistently
-metadata:
-  internal: true
 ---
 
 # Implementation Debugging

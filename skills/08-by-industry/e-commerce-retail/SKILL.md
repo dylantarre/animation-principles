@@ -1,8 +1,6 @@
 ---
 name: e-commerce-retail
 description: Use when designing animations for shopping apps, product catalogs, checkout flows, or retail experiences
-metadata:
-  internal: true
 ---
 
 # E-Commerce & Retail Animation Principles

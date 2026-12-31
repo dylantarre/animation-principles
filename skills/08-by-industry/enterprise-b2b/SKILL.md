@@ -1,8 +1,6 @@
 ---
 name: enterprise-b2b
 description: Use when designing animations for enterprise software, B2B platforms, admin dashboards, or corporate applications
-metadata:
-  internal: true
 ---
 
 # Enterprise & B2B Animation Principles

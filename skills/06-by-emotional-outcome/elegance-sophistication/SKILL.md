@@ -1,8 +1,6 @@
 ---
 name: elegance-sophistication
 description: Use when creating animations that convey luxury, refinement, or premium brand experiences.
-metadata:
-  internal: true
 ---
 
 # Elegance & Sophistication Animation

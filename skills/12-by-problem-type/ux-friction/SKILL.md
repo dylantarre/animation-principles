@@ -1,8 +1,6 @@
 ---
 name: ux-friction
 description: Use when animation causes user confusion, delays task completion, or creates frustration
-metadata:
-  internal: true
 ---
 
 # UX Friction

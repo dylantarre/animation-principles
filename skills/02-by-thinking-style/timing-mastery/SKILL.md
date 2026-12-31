@@ -1,8 +1,6 @@
 ---
 name: timing-mastery
 description: Use when determining how fast or slow motion should be—pacing action sequences, dramatic pauses, comedic beats, or any situation where the duration of movement matters.
-metadata:
-  internal: true
 ---
 
 # Timing Mastery

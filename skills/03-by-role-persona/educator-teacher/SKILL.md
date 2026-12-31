@@ -1,8 +1,6 @@
 ---
 name: educator-teacher
 description: Use when creating educational content, explaining concepts through animation, or when teaching animation principles to students.
-metadata:
-  internal: true
 ---
 
 # Educator: Teaching Through Animation

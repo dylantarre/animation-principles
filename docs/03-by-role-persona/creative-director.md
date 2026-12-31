@@ -3,7 +3,7 @@ name: creative-director
 description: Use when overseeing animation vision, setting creative direction for motion, or guiding teams on animation quality and consistency.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Creative Director: Animation Vision & Leadership
 

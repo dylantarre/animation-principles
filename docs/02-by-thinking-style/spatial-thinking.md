@@ -3,7 +3,7 @@ name: spatial-thinking
 description: Use when animation involves depth, perspective, volume, or three-dimensional awareness—camera moves, character positioning, environmental interaction, or maintaining consistent spatial relationships.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`3d-spatial`](../../skills/01-by-domain/3d-spatial/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`3d-spatial`](../../v2/skills/3d-spatial/SKILL.md).
 
 # Spatial Thinking
 

@@ -1,8 +1,6 @@
 ---
 name: motion-one
 description: Use when implementing Disney's 12 animation principles with Motion One (modern, lightweight animation library)
-metadata:
-  internal: true
 ---
 
 # Motion One Animation Principles

@@ -1,8 +1,6 @@
 ---
 name: frontend-developer
 description: Use when implementing animations in code, building UI transitions, or when a developer needs practical animation guidance for web/mobile applications.
-metadata:
-  internal: true
 ---
 
 # Frontend Developer: Animation Implementation Guide

@@ -1,8 +1,6 @@
 ---
 name: follow-through-overlapping
 description: Use when animating multi-part objects, character appendages, fabric, hair, or any motion requiring realistic drag, momentum, and settling behavior.
-metadata:
-  internal: true
 ---
 
 # Follow Through & Overlapping Action Mastery

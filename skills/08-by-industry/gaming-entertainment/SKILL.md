@@ -1,8 +1,6 @@
 ---
 name: gaming-entertainment
 description: Use when designing animations for gaming apps, streaming platforms, entertainment portals, or interactive media
-metadata:
-  internal: true
 ---
 
 # Gaming & Entertainment Animation Principles

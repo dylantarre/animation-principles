@@ -1,8 +1,6 @@
 ---
 name: responsive-adaptive
 description: Use when building context-dependent animations - duration that changes based on device, distance, user preference, or interaction context
-metadata:
-  internal: true
 ---
 
 # Responsive & Adaptive Timing

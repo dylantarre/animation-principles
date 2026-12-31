@@ -1,8 +1,6 @@
 ---
 name: Animation Principles - Refresher
 description: Use when an experienced animator needs a quick reminder of the 12 principles without basic explanations
-metadata:
-  internal: true
 ---
 
 # Quick Principles Refresher

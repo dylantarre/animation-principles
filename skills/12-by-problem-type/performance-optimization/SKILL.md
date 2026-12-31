@@ -1,8 +1,6 @@
 ---
 name: performance-optimization
 description: Use when animation runs slow, janky, or causes frame drops
-metadata:
-  internal: true
 ---
 
 # Performance Optimization

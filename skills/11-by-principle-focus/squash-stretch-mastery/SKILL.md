@@ -1,8 +1,6 @@
 ---
 name: squash-stretch-mastery
 description: Use when implementing deformation effects, bounce animations, impact responses, or any motion requiring organic elasticity and weight expression.
-metadata:
-  internal: true
 ---
 
 # Squash & Stretch Mastery

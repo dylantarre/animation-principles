@@ -3,7 +3,7 @@ name: gaming-entertainment
 description: Use when designing animations for gaming apps, streaming platforms, entertainment portals, or interactive media
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../skills/01-by-domain/game-development/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`game-development`](../../v2/skills/game-development/SKILL.md).
 
 # Gaming & Entertainment Animation Principles
 

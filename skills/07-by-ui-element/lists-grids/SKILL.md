@@ -1,8 +1,6 @@
 ---
 name: lists-grids
 description: Use when animating lists, grids, tables, or collections of items to create smooth ordering, filtering, and loading states
-metadata:
-  internal: true
 ---
 
 # List & Grid Animation Principles

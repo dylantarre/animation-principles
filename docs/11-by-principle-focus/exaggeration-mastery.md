@@ -3,7 +3,7 @@ name: exaggeration-mastery
 description: Use when determining how far to push motion beyond realism, calibrating animation intensity for context, or making key moments register with audiences.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Exaggeration Mastery
 

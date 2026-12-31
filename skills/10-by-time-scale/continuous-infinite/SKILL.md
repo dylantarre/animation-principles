@@ -1,8 +1,6 @@
 ---
 name: continuous-infinite
 description: Use when building ongoing loop animations - loading states, ambient motion, background effects that run indefinitely without user fatigue
-metadata:
-  internal: true
 ---
 
 # Continuous Animations (Infinite)

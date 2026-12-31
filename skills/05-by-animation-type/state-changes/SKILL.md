@@ -1,8 +1,6 @@
 ---
 name: state-changes
 description: Use when elements transform in place - toggle switches, expanding accordions, checkbox animations, button states, or any transformation without entering/exiting.
-metadata:
-  internal: true
 ---
 
 # State Change Animations

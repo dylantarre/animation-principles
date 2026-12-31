@@ -3,7 +3,7 @@ name: Animation Principles - Quick Start
 description: Use when someone needs a rapid overview of all 12 animation principles in under 5 minutes
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # 12 Animation Principles in 5 Minutes
 

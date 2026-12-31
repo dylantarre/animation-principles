@@ -1,8 +1,6 @@
 ---
 name: joy-delight
 description: Use when creating animations that evoke happiness, surprise, or delightful moments in the user experience.
-metadata:
-  internal: true
 ---
 
 # Joy & Delight Animation

@@ -1,8 +1,6 @@
 ---
 name: cards-containers
 description: Use when animating cards, panels, tiles, or container elements to create depth and interactivity
-metadata:
-  internal: true
 ---
 
 # Card & Container Animation Principles

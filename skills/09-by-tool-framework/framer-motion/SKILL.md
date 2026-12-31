@@ -1,8 +1,6 @@
 ---
 name: framer-motion
 description: Use when implementing Disney's 12 animation principles with Framer Motion in React applications
-metadata:
-  internal: true
 ---
 
 # Framer Motion Animation Principles

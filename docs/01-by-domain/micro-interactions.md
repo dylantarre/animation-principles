@@ -3,7 +3,7 @@ name: micro-interactions
 description: Use when designing small UI feedback moments like button states, toggles, form validation, loading indicators, or notification badges.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../skills/01-by-domain/micro-interactions/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`micro-interactions`](../../v2/skills/micro-interactions/SKILL.md).
 
 # Micro-interaction Animation
 

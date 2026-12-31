@@ -3,7 +3,7 @@ name: accessibility-advocate
 description: Use when designing inclusive animations, addressing vestibular disorders and motion sensitivity, or ensuring animation accessibility compliance.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../skills/01-by-domain/accessible-motion/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`accessible-motion`](../../v2/skills/accessible-motion/SKILL.md).
 
 # Accessibility Advocate: Inclusive Animation Design
 

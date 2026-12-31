@@ -1,8 +1,6 @@
 ---
 name: lottie-bodymovin
 description: Use when implementing Disney's 12 animation principles with Lottie animations exported from After Effects
-metadata:
-  internal: true
 ---
 
 # Lottie Animation Principles

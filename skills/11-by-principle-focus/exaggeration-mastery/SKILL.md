@@ -1,8 +1,6 @@
 ---
 name: exaggeration-mastery
 description: Use when determining how far to push motion beyond realism, calibrating animation intensity for context, or making key moments register with audiences.
-metadata:
-  internal: true
 ---
 
 # Exaggeration Mastery

@@ -1,8 +1,6 @@
 ---
 name: exit-animations
 description: Use when elements need to leave the screen - closing modals, dismissing notifications, removing items, page transitions out, or any "leaving view" animation.
-metadata:
-  internal: true
 ---
 
 # Exit Animations

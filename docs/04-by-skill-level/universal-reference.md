@@ -3,7 +3,7 @@ name: Animation Principles - Universal Reference
 description: Use when discussing animation principles with users of unknown skill level, or when providing a balanced reference that works for any experience level
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Animation Principles - Universal Reference
 

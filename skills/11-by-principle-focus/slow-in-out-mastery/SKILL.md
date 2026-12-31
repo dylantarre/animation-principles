@@ -1,8 +1,6 @@
 ---
 name: slow-in-out-mastery
 description: Use when designing easing curves, controlling motion pacing, creating natural acceleration/deceleration, or making movements feel physically grounded.
-metadata:
-  internal: true
 ---
 
 # Slow In / Slow Out Mastery

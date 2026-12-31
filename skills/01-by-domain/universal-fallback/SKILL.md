@@ -1,8 +1,6 @@
 ---
 name: universal-fallback
 description: Use when the animation domain is unclear or spans multiple contexts—provides general-purpose Disney animation principle guidance.
-metadata:
-  internal: true
 ---
 
 # Universal Animation Principles

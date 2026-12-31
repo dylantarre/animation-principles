@@ -1,8 +1,6 @@
 ---
 name: navigation-menus
 description: Use when animating navigation bars, menus, sidebars, or wayfinding elements to create smooth, intuitive transitions
-metadata:
-  internal: true
 ---
 
 # Navigation & Menu Animation Principles

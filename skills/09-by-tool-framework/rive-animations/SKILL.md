@@ -1,8 +1,6 @@
 ---
 name: rive-animations
 description: Use when implementing Disney's 12 animation principles with Rive interactive animations
-metadata:
-  internal: true
 ---
 
 # Rive Animation Principles

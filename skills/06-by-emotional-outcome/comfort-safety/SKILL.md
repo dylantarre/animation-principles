@@ -1,8 +1,6 @@
 ---
 name: comfort-safety
 description: Use when creating animations that reassure users, reduce anxiety, or communicate protection and security.
-metadata:
-  internal: true
 ---
 
 # Comfort & Safety Animation

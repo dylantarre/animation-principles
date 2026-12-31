@@ -1,8 +1,6 @@
 ---
 name: entrance-animations
 description: Use when elements need to appear on screen - page loads, modals opening, items being added, content reveals, or any "coming into view" animation.
-metadata:
-  internal: true
 ---
 
 # Entrance Animations

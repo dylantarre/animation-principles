@@ -3,7 +3,7 @@ name: framer-motion
 description: Use when implementing Disney's 12 animation principles with Framer Motion in React applications
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`motion-react`](../../skills/motion-react/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`motion-react`](../../v2/skills/motion-react/SKILL.md).
 
 # Framer Motion Animation Principles
 

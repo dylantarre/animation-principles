@@ -1,8 +1,6 @@
 ---
 name: small-200-300ms
 description: Use when building small transitions between 200-300ms - modal appearances, card expansions, navigation transitions that users consciously perceive
-metadata:
-  internal: true
 ---
 
 # Small Transitions (200-300ms)

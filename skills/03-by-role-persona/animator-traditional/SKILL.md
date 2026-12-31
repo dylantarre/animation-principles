@@ -1,8 +1,6 @@
 ---
 name: animator-traditional
 description: Use when creating hand-drawn or classical animation, working with frame-by-frame techniques, or applying Disney principles in their original artistic context.
-metadata:
-  internal: true
 ---
 
 # Traditional Animator: Classical Animation Craft

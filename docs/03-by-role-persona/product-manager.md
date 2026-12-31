@@ -3,7 +3,7 @@ name: product-manager
 description: Use when prioritizing animation features, building motion roadmaps, or when a PM needs to understand the business value of animation principles.
 ---
 
-> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../skills/animation-principles/SKILL.md).
+> **From v1.** This page still works and so does the skill. The newer version is [`animation-principles`](../../v2/skills/animation-principles/SKILL.md).
 
 # Product Manager: Animation ROI & Strategy
 
