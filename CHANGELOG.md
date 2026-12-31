@@ -8,21 +8,22 @@ A complete architectural and technical overhaul for the 2026–2027 multi-agent 
 
 ### Compatibility
 
-**No breaking changes.** Every v1 skill name, file path, and docs page still works.
+**No breaking changes.** Every v1 skill name, path, install command, and docs page still works.
 
-- All 144 v1 skills stay at their original paths. 135 are unchanged apart from a `metadata.internal` flag, which keeps them out of the default install while leaving them installable with `--skill <name>`.
-- Nine skills keep their name and path and now carry v2 content: `3d-spatial`, `accessible-motion`, `game-development`, `gsap-greensock`, `micro-interactions`, `mobile-touch`, `scroll-animations`, `video-motion-graphics`, and `web-motion-design`. Each one keeps its v1 text in `references/v1-guide.md`, and still triggers on everything it did in v1.
-- `INSTALL_INTERNAL_SKILLS=1 npx skills add dylantarre/animation-principles --skill '*'` installs the full set.
-- `evals/validate.mjs` fails if any v1 skill or docs page is removed, moved, renamed, or edited.
+- The v1 collection stays in `skills/`. 135 of the 144 skills are byte-for-byte identical.
+- Nine skills carry on under the same name and path with v2 content: `3d-spatial`, `accessible-motion`, `game-development`, `gsap-greensock`, `micro-interactions`, `mobile-touch`, `scroll-animations`, `video-motion-graphics`, and `web-motion-design`. Each keeps its v1 text in `references/v1-guide.md` and still covers everything its v1 description did.
+- Checked against 11 releases of the `skills` installer, from 1.1.2 to 1.13.1.
+- `evals/validate.mjs` fails if a v1 skill or docs page is removed, moved, renamed, or edited.
 
 ### Changed
 
-- A plain install now gives you **12 current skills** instead of 144. Startup descriptions drop from 18,394 characters, which overflowed some agents' budgets, to about 3,100.
+- **12 current skills in `v2/`**, installed with `npx skills add dylantarre/animation-principles/v2`. Startup descriptions total about 3,100 characters, down from 18,394.
 - Three skills are new: `animation-principles`, `motion-react`, and `audit-motion`.
+- Two Claude Code plugins: `animation-principles` (the 12) and `animation-principles-classic` (the original 144).
 
 ### Added
 - **Cross-harness packaging:**
-  - `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` for native Claude Code `/plugin marketplace add`.
+  - `.claude-plugin/marketplace.json` and `v2/.claude-plugin/plugin.json` for native Claude Code `/plugin marketplace add`.
   - Root `AGENTS.md` for Codex, Antigravity, DeepSeek harnesses (OpenCode, Cline, Roo), and Claude Code fallback.
   - Strict vendor-neutral `agentskills.io` YAML frontmatter across all 12 skills.
 - **Automated Verification Scripts (`v2/skills/animation-principles/scripts/`):**

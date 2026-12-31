@@ -13,7 +13,7 @@
 *Same character, same jump. On the right: a crouch, a stretched leap, a squash that keeps its volume, and a scarf that trails behind.*
 
 ```bash
-npx skills add dylantarre/animation-principles
+npx skills add dylantarre/animation-principles/v2
 ```
 
 **[Try the live demo →](https://dylantarre.github.io/animation-principles/examples/pips-leap.html)** Click through all 12 principles, one frame at a time.
@@ -40,13 +40,13 @@ Works with Claude Code, OpenAI Codex, Google Antigravity, Cursor, OpenCode, Clin
 
 ```bash
 # All 12 skills
-npx skills add dylantarre/animation-principles
+npx skills add dylantarre/animation-principles/v2
 
 # Just one
-npx skills add dylantarre/animation-principles --skill video-motion-graphics
+npx skills add dylantarre/animation-principles/v2 --skill video-motion-graphics
 
 # For a specific agent
-npx skills add dylantarre/animation-principles --agent codex
+npx skills add dylantarre/animation-principles/v2 --agent codex
 ```
 
 **Claude Code plugin**
@@ -62,19 +62,18 @@ npx skills add dylantarre/animation-principles --agent codex
 
 ## Already Using v1?
 
-**Nothing you use has been removed.** All 144 original skills still install by name, from the same paths, and your installed copies are untouched.
+**Nothing changes for you.** All 144 original skills are still here, at the same paths, and the commands you already use still work:
 
 ```bash
-npx skills add dylantarre/animation-principles --skill framer-motion   # still works
+npx skills add dylantarre/animation-principles                          # the full collection
+npx skills add dylantarre/animation-principles --skill framer-motion    # one original skill
 ```
 
-A plain install now gives you the 12 current skills instead of all 144, because 144 descriptions were more than most agents load at startup. To get the full original set, run:
+v2 is a separate, smaller set in [`v2/`](./v2/skills), because 144 descriptions are more than most agents can load at startup. Nine skills carry on under the same name, so `npx skills update` brings them up to v2, with the original guide kept inside. The rest stay exactly as they were.
 
-```bash
-INSTALL_INTERNAL_SKILLS=1 npx skills add dylantarre/animation-principles --skill '*'
-```
+In Claude Code, the original set is also available as a plugin: `/plugin install animation-principles-classic@animation-principles`
 
-Nine skills kept their name and moved up to v2, each with its original guide inside. Browse everything in the [v1 index](./docs/index.md), or see what replaced what in the [changelog](./CHANGELOG.md#v1--v2-skill-map).
+Browse the originals in the [v1 index](./docs/index.md), or see the [full map](./CHANGELOG.md#v1--v2-skill-map).
 
 | If you used | The newer version is |
 |---|---|
@@ -125,10 +124,10 @@ node v2/skills/animation-principles/scripts/capture-frames.mjs ./assets/demos/de
 
 ## What's New in v2.0
 
-- **About 80% less to load at startup.** 12 broad skills by default instead of 144 narrow ones, with the originals still available by name.
+- **About 80% less to load at startup.** 12 broad skills instead of 144 narrow ones. The originals are still here.
 - **Current APIs.** `motion/react`, SwiftUI, Jetpack Compose, Reanimated, Remotion, AI video prompts, React Three Fiber, and modern CSS (`linear()`, `@starting-style`, View Transitions, scroll-driven animations).
 - **Checks its own work.** A static audit and a filmstrip capture let the agent look at real frames.
-- **Works across agents.** Tested packaging for Claude Code and Codex, plus an `AGENTS.md` for everything else.
+- **Works across agents.** Packaged for Claude Code and tested with Codex, plus an `AGENTS.md` for everything else.
 
 See the [changelog](./CHANGELOG.md) for the details.
 

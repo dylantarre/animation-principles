@@ -8,7 +8,7 @@ Universal instructions for AI coding and design agents (**Codex**, **Claude Code
 
 ## Skill Routing Table
 
-Use the 12 skills below. The other folders under `skills/NN-by-*/` are frozen v1 skills, kept so existing installs keep working. Don't edit, move, or delete them.
+Use the 12 skills below, in `v2/skills/`. The `skills/` folder is the v1 collection, kept so existing installs keep working. Don't add, edit, move, or delete anything there.
 
 Load only the skill matching the user's active task (do not load all 12 simultaneously):
 
@@ -44,8 +44,8 @@ node evals/validate.mjs
 
 ## Authoring Rules for Contributors
 
-- Keep every `skills/<name>/SKILL.md` under 500 lines and strictly within the universal `agentskills.io` frontmatter subset (`name`, `description`, `license`, `compatibility`, `metadata`). Do not add vendor-only frontmatter keys.
-- List every new skill in both `.claude-plugin/` manifests.
+- Keep every `v2/skills/<name>/SKILL.md` under 500 lines and strictly within the universal `agentskills.io` frontmatter subset (`name`, `description`, `license`, `compatibility`, `metadata`). Do not add vendor-only frontmatter keys.
+- Nine v2 skills are mirrored to their v1 paths. After editing `v2/skills/`, run `node scripts/sync-v1-paths.mjs`.
 - `name` must be lowercase kebab-case matching the directory name.
 - Offload long reference tables and migration guides into `references/*.md` (Level 3 progressive disclosure).
 - Keep prose model-agnostic (never address a single vendor by name inside `SKILL.md`).

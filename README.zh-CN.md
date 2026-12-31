@@ -13,7 +13,7 @@
 *同一个角色，同一次跳跃。右侧多了下蹲预备、拉伸起跳、体积守恒的落地挤压，以及延迟跟随的围巾。*
 
 ```bash
-npx skills add dylantarre/animation-principles
+npx skills add dylantarre/animation-principles/v2
 ```
 
 **[在线体验 →](https://dylantarre.github.io/animation-principles/examples/pips-leap.html)** 逐帧查看全部 12 项原则。
@@ -40,13 +40,13 @@ npx skills add dylantarre/animation-principles
 
 ```bash
 # 安装全部 12 个技能
-npx skills add dylantarre/animation-principles
+npx skills add dylantarre/animation-principles/v2
 
 # 只安装一个
-npx skills add dylantarre/animation-principles --skill video-motion-graphics
+npx skills add dylantarre/animation-principles/v2 --skill video-motion-graphics
 
 # 指定 Agent
-npx skills add dylantarre/animation-principles --agent codex
+npx skills add dylantarre/animation-principles/v2 --agent codex
 ```
 
 **Claude Code 插件**
@@ -62,12 +62,14 @@ npx skills add dylantarre/animation-principles --agent codex
 
 ## 正在使用 v1？
 
-**没有移除任何技能。** 原有 144 个技能仍可按名称、从原路径安装，已安装的副本不受影响。
+**一切照旧。** 原有 144 个技能都保留在原路径，你正在使用的命令依然有效：
 
 ```bash
-npx skills add dylantarre/animation-principles --skill framer-motion   # 依然可用
-INSTALL_INTERNAL_SKILLS=1 npx skills add dylantarre/animation-principles --skill '*'   # 安装完整的原版技能
+npx skills add dylantarre/animation-principles                          # 完整合集
+npx skills add dylantarre/animation-principles --skill framer-motion    # 单个原版技能
 ```
+
+v2 是位于 [`v2/`](./v2/skills) 的一套更精简的技能。其中 9 个沿用原名，运行 `npx skills update` 即可升级，并附带原版指南；其余技能保持不变。
 
 完整列表见 [v1 索引](./docs/index.md)，新旧对照见 [CHANGELOG.md](./CHANGELOG.md#v1--v2-skill-map)。
 
@@ -112,7 +114,7 @@ node evals/validate.mjs
 
 ## v2.0 核心升级
 
-- **启动上下文开销降低约 80%：** 默认安装 12 个核心技能，v1 的 144 个技能仍可按名称安装。
+- **启动上下文开销降低约 80%：** 12 个核心技能取代 144 个细分技能，原版技能依然保留。
 - **跨框架原生兼容：** 完整支持 Claude Code 插件清单、`AGENTS.md`（Codex / Antigravity / DeepSeek）与 `agentskills.io` 严格规范，修复 v1 中 12 个不合规技能名称。
 - **全面同步 2026–2027 技术栈：** 升级至 `motion/react`、SwiftUI/Compose/Reanimated、Remotion、AI 视频导演、现代基线 CSS 与 Three.js/R3F，并移除所有 `box-shadow`/`filter: blur()` 性能反模式。
 
