@@ -6,11 +6,19 @@ All notable changes to the **Animation Principles** skill repository are documen
 
 A complete architectural and technical overhaul for the 2026–2027 multi-agent ecosystem (**Claude Code**, **OpenAI Codex**, **Google Antigravity**, **DeepSeek** coding agents, and `skills.sh`).
 
-### Breaking / Structural Changes
-- **Collapsed 144 overlapping nested skills into 12 flat progressive-disclosure skills (`skills/<name>/SKILL.md`)** plus 14 on-demand `references/` modules and 2 zero-dependency verification scripts.
-  - Reduces Level 1 startup metadata from **18,394 chars** (which overflowed context budgets and caused silent truncation/routing collisions) down to **~3,400 chars**.
-  - Eliminated 144 verbatim duplicate markdown files in `docs/`.
-- **Fixed 12 spec-violating skill names** from v1 (`04-by-skill-level/*` previously used spaces and capitals, breaking `agentskills.io` validation and `skills.sh` slugs).
+### Compatibility
+
+**No breaking changes.** Every v1 skill name, file path, and docs page still works.
+
+- All 144 v1 skills stay at their original paths. 135 are unchanged apart from a `metadata.internal` flag, which keeps them out of the default install while leaving them installable with `--skill <name>`.
+- Nine skills keep their name and path and now carry v2 content: `3d-spatial`, `accessible-motion`, `game-development`, `gsap-greensock`, `micro-interactions`, `mobile-touch`, `scroll-animations`, `video-motion-graphics`, and `web-motion-design`. Each one keeps its v1 text in `references/v1-guide.md`, and still triggers on everything it did in v1.
+- `INSTALL_INTERNAL_SKILLS=1 npx skills add dylantarre/animation-principles --skill '*'` installs the full set.
+- `evals/validate.mjs` fails if any v1 skill or docs page is removed, moved, renamed, or edited.
+
+### Changed
+
+- A plain install now gives you **12 current skills** instead of 144. Startup descriptions drop from 18,394 characters, which overflowed some agents' budgets, to about 3,100.
+- Three skills are new: `animation-principles`, `motion-react`, and `audit-motion`.
 
 ### Added
 - **Cross-harness packaging:**
@@ -20,7 +28,7 @@ A complete architectural and technical overhaul for the 2026–2027 multi-agent 
 - **Automated Verification Scripts (`skills/animation-principles/scripts/`):**
   - `audit-motion.mjs`: Zero-dependency static auditor catching `transition: all`, layout/paint-thrashing properties, `linear` UI eases, excessive durations, deprecated APIs (`framer-motion`, `useAnimation`, `motion-path`), and missing `prefers-reduced-motion` guards.
   - `capture-frames.mjs`: Zero-dependency Chrome CDP headless keyframe filmstrip generator producing a 2-row contact sheet (default motion + `prefers-reduced-motion: reduce`).
-- **New `audit-motion` skill** for structured PR reviews, jank triage, and visual frame verification.
+- **`audit-motion` skill** for structured PR reviews, jank triage, and visual frame verification.
 - **Visual before/after demos** (`assets/demos/mascot-landing.gif`, `button-popover.gif`, `staggered-reveal.gif`, and interactive `demos.html`).
 - **Evaluation suite (`evals/`):** 12 benchmark prompts (`evals/prompts.json`), 5-axis rubric (`evals/rubric.md`), and automated repo validator (`evals/validate.mjs`).
 - **Localized Chinese README** (`README.zh-CN.md`).
@@ -35,22 +43,24 @@ A complete architectural and technical overhaul for the 2026–2027 multi-agent 
 - **`3d-spatial`:** Added React Three Fiber / Three.js / WebGPU with true 3D volume conservation (`sx = sz = 1/sqrt(sy)`) and zero-allocation `useFrame` damping.
 - **`accessible-motion`:** Rewritten from pedagogy into a production 4-strategy decision tree (Keep / Substitute / Dampen / Remove) with live `MediaQueryList` listeners and `0.01ms` lifecycle safety.
 
-### v1 → v2 Skill Migration Map
+### v1 → v2 Skill Map
+
+The v1 skills on the left still install by name. The right column is where newer guidance lives.
 
 | v1 Category / Skill | v2 Location |
 |---------------------|-------------|
-| `01-by-domain/video-motion-graphics`, `09/after-effects`, `03/filmmaker` | `skills/video-motion-graphics/` |
-| `01-by-domain/mobile-touch` | `skills/mobile-touch/` |
-| `01-by-domain/web-motion-design`, `page-transitions`, `data-visualization`, `09/css-native`, `rive-animations`, `lottie-bodymovin`, `anime-js` | `skills/web-motion-design/` + `references/` |
-| `01-by-domain/micro-interactions`, `05/hover-interactions`, `feedback-indicators`, `loading-states` | `skills/micro-interactions/` |
+| `01-by-domain/video-motion-graphics`, `09/after-effects`, `03/filmmaker` | `skills/01-by-domain/video-motion-graphics/` |
+| `01-by-domain/mobile-touch` | `skills/01-by-domain/mobile-touch/` |
+| `01-by-domain/web-motion-design`, `page-transitions`, `data-visualization`, `09/css-native`, `rive-animations`, `lottie-bodymovin`, `anime-js` | `skills/01-by-domain/web-motion-design/` + `references/` |
+| `01-by-domain/micro-interactions`, `05/hover-interactions`, `feedback-indicators`, `loading-states` | `skills/01-by-domain/micro-interactions/` |
 | `09/framer-motion`, `motion-one`, `popmotion`, `react-spring` | `skills/motion-react/` |
-| `09/gsap-greensock` | `skills/gsap-greensock/` |
-| `05/scroll-animations` | `skills/scroll-animations/` |
-| `01/game-development`, `03/game-designer` | `skills/game-development/` |
-| `01/3d-spatial` | `skills/3d-spatial/` |
-| `01/accessible-motion`, `12/accessibility-issues`, `motion-sickness` | `skills/accessible-motion/` |
+| `09/gsap-greensock` | `skills/09-by-tool-framework/gsap-greensock/` |
+| `05/scroll-animations` | `skills/05-by-animation-type/scroll-animations/` |
+| `01/game-development`, `03/game-designer` | `skills/01-by-domain/game-development/` |
+| `01/3d-spatial` | `skills/01-by-domain/3d-spatial/` |
+| `01/accessible-motion`, `12/accessibility-issues`, `motion-sickness` | `skills/01-by-domain/accessible-motion/` |
 | `12/implementation-debugging`, `performance-optimization`, `timing-calibration` | `skills/audit-motion/` |
-| `02-by-thinking-style`, `02-by-user-context`, `04-by-skill-level`, `06-by-emotional-outcome`, `07-by-ui-element`, `08-by-industry`, `10-by-time-scale`, `11-by-principle-focus`, `universal-*` | Distilled into `skills/animation-principles/references/` and `skills/web-motion-design/references/ui-element-recipes.md` |
+| `02-by-thinking-style`, `03-by-role-persona`, `04-by-skill-level`, `06-by-emotional-outcome`, `07-by-ui-element`, `08-by-industry`, `10-by-time-scale`, `11-by-principle-focus`, `universal-*` | Distilled into `skills/animation-principles/references/` and `skills/01-by-domain/web-motion-design/references/ui-element-recipes.md` |
 
 ---
 

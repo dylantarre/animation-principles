@@ -6,12 +6,14 @@
  *  2. Enforces startup Level 1 context budget (< 4,000 description chars total).
  *  3. Validates .claude-plugin/marketplace.json and plugin.json.
  *  4. Verifies all relative markdown links across README/AGENTS/CLAUDE/skills/evals.
- *  5. Runs smoke tests on scripts/audit-motion.mjs against good & bad fixtures.
+ *  5. Checks every v1 skill and docs page still exists, unchanged, at its original path.
+ *  6. Runs smoke tests on scripts/audit-motion.mjs against good & bad fixtures.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -27,13 +29,14 @@ function ok(msg) {
   console.log(`PASS: ${msg}`);
 }
 
-// 1. Validate SKILL.md files
+// 1. Validate the current skills (the list published in the plugin manifests)
 const skillsDir = path.join(ROOT, "skills");
-const skillDirs = fs
-  .readdirSync(skillsDir, { withFileTypes: true })
-  .filter((d) => d.isDirectory())
-  .map((d) => d.name)
-  .sort();
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+const published = readJson(".claude-plugin/plugin.json").skills;
+const skillDirs = published.map((p) => p.replace("./skills/", "")).sort();
+if (JSON.stringify(published) !== JSON.stringify(readJson(".claude-plugin/marketplace.json").plugins[0].skills)) {
+  fail("plugin.json and marketplace.json must list the same skills");
+}
 
 if (skillDirs.length === 0) fail("No skill directories found in skills/");
 
@@ -75,7 +78,7 @@ for (const dir of skillDirs) {
     if (!NAME_RE.test(name) || name.length > 64) {
       fail(`skills/${dir}/SKILL.md invalid name "${name}" (must be lowercase kebab-case <= 64 chars)`);
     }
-    if (name !== dir) {
+    if (name !== path.basename(dir)) {
       fail(`skills/${dir}/SKILL.md name "${name}" does not match directory "${dir}"`);
     }
   }
@@ -104,6 +107,43 @@ if (totalDescChars > 4000) {
 } else {
   ok(`${skillDirs.length} skills pass strict agentskills.io spec (Level 1 budget: ${totalDescChars} chars)`);
 }
+
+// v1 compatibility: installs, updates and links from v1 must keep resolving
+const compat = readJson("evals/v1-compat.json");
+const failuresBefore = failures;
+const sha = (text) => createHash("sha256").update(text).digest("hex");
+const FLAG = "\nmetadata:\n  internal: true\n---\n"; // hidden from the default install, still installable by name
+for (const entry of compat.skills) {
+  const { path: rel, name, status } = entry;
+  const full = path.join(ROOT, rel);
+  if (!fs.existsSync(full)) {
+    fail(`v1 skill removed or moved: ${rel}`);
+    continue;
+  }
+  const raw = fs.readFileSync(full, "utf8");
+  if (raw.match(/^name:\s*(.+)$/m)?.[1].trim() !== name) fail(`v1 skill renamed: ${rel}`);
+  if (status === "frozen") {
+    if (!raw.includes(FLAG)) fail(`${rel} must keep metadata.internal: true`);
+    if (sha(raw.replace(FLAG, "\n---\n")) !== entry.sha256) fail(`v1 skill content changed: ${rel}`);
+  } else {
+    if (raw.includes(FLAG)) fail(`${rel} is a current skill and must not be internal`);
+    const guide = path.join(path.dirname(full), "references/v1-guide.md");
+    if (!fs.existsSync(guide) || sha(fs.readFileSync(guide, "utf8")) !== entry.guideSha256) {
+      fail(`v1 text missing or changed: ${path.relative(ROOT, guide)}`);
+    }
+  }
+}
+for (const rel of compat.docs) {
+  if (!fs.existsSync(path.join(ROOT, rel))) fail(`v1 docs page removed or moved: ${rel}`);
+}
+// Every skill in the repo is either published or a hidden v1 skill
+const frozen = new Set(compat.skills.filter((e) => e.status === "frozen").map((e) => path.dirname(e.path)));
+for (const file of fs.readdirSync(skillsDir, { recursive: true })) {
+  if (path.basename(file) !== "SKILL.md") continue;
+  const dir = path.dirname(file);
+  if (!skillDirs.includes(dir) && !frozen.has(`skills/${dir}`)) fail(`skills/${dir} is not in the plugin manifests`);
+}
+if (failures === failuresBefore) ok(`v1 compatibility: all ${compat.skills.length} skill names and ${compat.docs.length} docs pages intact at their original paths`);
 
 // 2. Validate plugin manifests
 for (const rel of [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "evals/prompts.json"]) {

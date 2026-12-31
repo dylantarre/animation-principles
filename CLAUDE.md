@@ -5,7 +5,7 @@ See [AGENTS.md](./AGENTS.md) for the complete cross-harness skill routing table,
 ## Claude Code Quick Reference
 
 - **Plugin manifests:** [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json) and [.claude-plugin/plugin.json](./.claude-plugin/plugin.json)
-- **Skill directory:** Flat `skills/<name>/SKILL.md` (12 skills, ~3.4 KB total Level 1 metadata — fits comfortably inside startup context budget with zero truncation).
+- **Skill directory:** The 12 current skills are listed in both plugin manifests. Everything else under `skills/NN-by-*/` is a frozen v1 skill: don't edit, move, or delete it.
 - **Validate changes before committing:**
   ```bash
   node evals/validate.mjs

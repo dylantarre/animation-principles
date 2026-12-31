@@ -9,6 +9,7 @@ Contributions that improve physical motion calibration, modern platform recipes,
 3. **Model-agnostic phrasing:** Write direct imperative instructions that work identically on **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **DeepSeek**, and other coding agents.
 4. **Numbers over adjectives:** Prefer calibrated durations, spring configs, cubic-bezier curves, and explicit `Never Ship` rules over generic prose.
 5. **No anti-patterns in examples:** Every code snippet must animate compositor-safe properties (`transform`, `opacity`, `clip-path`) and respect `prefers-reduced-motion`.
+6. **Never break v1:** The `skills/NN-by-*/` folders and `docs/` hold v1 skills that people still install and update. Don't edit, move, rename, or delete them. The validator enforces this through `evals/v1-compat.json`.
 
 ## Validation Checklist
 

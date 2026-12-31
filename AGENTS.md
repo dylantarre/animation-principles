@@ -8,21 +8,23 @@ Universal instructions for AI coding and design agents (**Codex**, **Claude Code
 
 ## Skill Routing Table
 
+Use the 12 skills below. The other folders under `skills/NN-by-*/` are frozen v1 skills, kept so existing installs keep working. Don't edit, move, or delete them.
+
 Load only the skill matching the user's active task (do not load all 12 simultaneously):
 
 | Task | Skill Path |
 |------|------------|
 | Bodied/character motion, mascots, general Disney motion direction, industry/user restraint | `skills/animation-principles/SKILL.md` |
-| Remotion, Canvas/FFmpeg renders, After Effects expressions, AI video prompts (Veo/Sora/Kling) | `skills/video-motion-graphics/SKILL.md` |
-| iOS SwiftUI, Android Jetpack Compose, React Native Reanimated gestures & haptics | `skills/mobile-touch/SKILL.md` |
-| Modern CSS (`linear()`, `@starting-style`, `interpolate-size`, View Transitions), WAAPI, data viz, Rive/Lottie | `skills/web-motion-design/SKILL.md` |
-| Buttons, toggles, checkboxes, popovers, tooltips, badges, form validation (`<=300ms`) | `skills/micro-interactions/SKILL.md` |
+| Remotion, Canvas/FFmpeg renders, After Effects expressions, AI video prompts (Veo/Sora/Kling) | `skills/01-by-domain/video-motion-graphics/SKILL.md` |
+| iOS SwiftUI, Android Jetpack Compose, React Native Reanimated gestures & haptics | `skills/01-by-domain/mobile-touch/SKILL.md` |
+| Modern CSS (`linear()`, `@starting-style`, `interpolate-size`, View Transitions), WAAPI, data viz, Rive/Lottie | `skills/01-by-domain/web-motion-design/SKILL.md` |
+| Buttons, toggles, checkboxes, popovers, tooltips, badges, form validation (`<=300ms`) | `skills/01-by-domain/micro-interactions/SKILL.md` |
 | React / vanilla JS animations with `motion` (`motion/react` — successor to Framer Motion & Motion One) | `skills/motion-react/SKILL.md` |
-| GSAP timelines, `Flip`, `SplitText`, `MorphSVG`, `MotionPathPlugin`, `useGSAP()` | `skills/gsap-greensock/SKILL.md` |
-| Native CSS Scroll-Driven Animations (`scroll()` / `view()`), Motion `useScroll`, ScrollTrigger | `skills/scroll-animations/SKILL.md` |
-| Game feel: frame data, anticipation tells, hit-stop, landing squash (Unity, Unreal, Godot, Canvas) | `skills/game-development/SKILL.md` |
-| Three.js / React Three Fiber / WebGPU, Blender `bpy`, VisionOS & XR 90–120fps comfort | `skills/3d-spatial/SKILL.md` |
-| Vestibular safety, WCAG 2.2 compliance, 4-strategy `prefers-reduced-motion` decision tree | `skills/accessible-motion/SKILL.md` |
+| GSAP timelines, `Flip`, `SplitText`, `MorphSVG`, `MotionPathPlugin`, `useGSAP()` | `skills/09-by-tool-framework/gsap-greensock/SKILL.md` |
+| Native CSS Scroll-Driven Animations (`scroll()` / `view()`), Motion `useScroll`, ScrollTrigger | `skills/05-by-animation-type/scroll-animations/SKILL.md` |
+| Game feel: frame data, anticipation tells, hit-stop, landing squash (Unity, Unreal, Godot, Canvas) | `skills/01-by-domain/game-development/SKILL.md` |
+| Three.js / React Three Fiber / WebGPU, Blender `bpy`, VisionOS & XR 90–120fps comfort | `skills/01-by-domain/3d-spatial/SKILL.md` |
+| Vestibular safety, WCAG 2.2 compliance, 4-strategy `prefers-reduced-motion` decision tree | `skills/01-by-domain/accessible-motion/SKILL.md` |
 | Auditing, debugging, linting, or visually verifying animations via filmstrip capture | `skills/audit-motion/SKILL.md` |
 
 ## Non-Negotiable Motion Guardrails
@@ -43,6 +45,7 @@ node evals/validate.mjs
 ## Authoring Rules for Contributors
 
 - Keep every `skills/<name>/SKILL.md` under 500 lines and strictly within the universal `agentskills.io` frontmatter subset (`name`, `description`, `license`, `compatibility`, `metadata`). Do not add vendor-only frontmatter keys.
+- List every new skill in both `.claude-plugin/` manifests.
 - `name` must be lowercase kebab-case matching the directory name.
 - Offload long reference tables and migration guides into `references/*.md` (Level 3 progressive disclosure).
 - Keep prose model-agnostic (never address a single vendor by name inside `SKILL.md`).

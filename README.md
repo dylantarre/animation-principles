@@ -1,103 +1,108 @@
-# Animation Principles v2.0
+# Animation Principles
 
-**Disney's 12 Principles of Animation for AI coding and design agents.**
+**Disney's 12 principles of animation, as skills for AI coding agents.** Your agent knows the names of the principles, but it still ships stiff, linear motion. These skills give it the timing, physics, and restraint to do better.
 
-Works out of the box with **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek** coding agents, Cursor, and any harness supporting the open [`agentskills.io`](https://agentskills.io) + `AGENTS.md` standard.
-
-[![Skills](https://img.shields.io/badge/skills-12_progressive-blue)](#the-12-skills)
-[![Context Budget](https://img.shields.io/badge/L1_metadata-~3.4KB-brightgreen)](#whats-new-in-v20)
-[![Spec](https://img.shields.io/badge/spec-agentskills.io-purple)](https://agentskills.io)
-[![License](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/dylantarre/animation-principles?style=flat&logo=github&label=stars&color=e3b341)](https://github.com/dylantarre/animation-principles/stargazers)
+[![Skill installs on skills.sh](https://skills.sh/b/dylantarre/animation-principles)](https://skills.sh/dylantarre/animation-principles)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
+<a href="https://dylantarre.github.io/animation-principles/examples/pips-leap.html"><img src="./assets/demos/mascot-landing.gif" width="680" alt="Pip the puffin jumps in both panes. On the left he slides up and down stiffly. On the right he crouches, stretches, leaps, and squashes on landing."></a>
+
+*Same character, same jump. On the right: a crouch, a stretched leap, a squash that keeps its volume, and a scarf that trails behind.*
+
+```bash
+npx skills add dylantarre/animation-principles
+```
+
+**[Try the live demo →](https://dylantarre.github.io/animation-principles/examples/pips-leap.html)** Click through all 12 principles, one frame at a time.
+
+Works with Claude Code, OpenAI Codex, Google Antigravity, Cursor, OpenCode, Cline, and anything else that reads the open [Agent Skills](https://agentskills.io) format.
+
 ---
 
-## Before & After
+## More Before and After
 
-Frontier LLMs already know the textbook names of Disney's 12 principles, yet by default they still ship linear translates, `scale(0)` popovers from center, `transition: all`, and simultaneous flat fades. **Animation Principles v2.0** gives agents calibrated physics, volume-preserving squash/stretch, modern 2026–2027 APIs, anti-slop guardrails, and automated visual verification.
-
-### 1. Bodied / Mascot Motion (`animation-principles`)
-*Anticipation crouch → stretched parabolic arc → contact-anchored volume-preserving squash (`sx · sy = 1`) → overlapping ears & reactive ground shadow.*
-
-![Mascot jump before and after](./assets/demos/mascot-landing.gif)
-
-### 2. Tactile UI Controls & Popovers (`micro-interactions` + `web-motion-design`)
+### UI controls and popovers (`micro-interactions` + `web-motion-design`)
 *70ms press squash → trigger-anchored spring popover (`transform-origin: 50% 0%`) → capped `+35ms` row stagger → crisp 130ms ease-in exit.*
 
 ![Button and popover before and after](./assets/demos/button-popover.gif)
 
-### 3. Choreography & Staging (`animation-principles` + `motion-react`)
+### Staging and choreography (`animation-principles` + `motion-react`)
 *Hero leads first → supporting rows cascade with capped overlap → secondary badge pop after container settles.*
 
 ![Staggered reveal before and after](./assets/demos/staggered-reveal.gif)
-
-*(Interactive demos: [examples/pips-leap.html](./examples/pips-leap.html) · [assets/demos/demos.html](./assets/demos/demos.html))*
 
 ---
 
 ## Installation
 
-### Universal CLI (`skills.sh` — Claude Code, Codex, Antigravity, Cursor & more)
-
 ```bash
-# Install all 12 skills (recommended — only ~3.4KB total Level 1 metadata)
+# All 12 skills
 npx skills add dylantarre/animation-principles
 
-# Or install a single skill selectively
+# Just one
 npx skills add dylantarre/animation-principles --skill video-motion-graphics
+
+# For a specific agent
+npx skills add dylantarre/animation-principles --agent codex
 ```
 
-### Claude Code (Native Plugin Marketplace)
+**Claude Code plugin**
 
-```bash
+```
 /plugin marketplace add dylantarre/animation-principles
 /plugin install animation-principles@animation-principles
 ```
 
-### OpenAI Codex
+**Any other agent:** point it at [AGENTS.md](./AGENTS.md), which routes each task to the right skill.
+
+---
+
+## Already Using v1?
+
+**Nothing you use has been removed.** All 144 original skills still install by name, from the same paths, and your installed copies are untouched.
 
 ```bash
-npx skills add dylantarre/animation-principles --agent codex
-# Or copy skills/ into .agents/skills/ (or $CODEX_HOME/skills/)
+npx skills add dylantarre/animation-principles --skill framer-motion   # still works
 ```
 
-### Google Antigravity
+A plain install now gives you the 12 current skills instead of all 144, because 144 descriptions were more than most agents load at startup. To get the full original set, run:
 
 ```bash
-# Antigravity discovers .agents/skills/*/SKILL.md and root AGENTS.md automatically
-git clone https://github.com/dylantarre/animation-principles.git /tmp/ap \
-  && mkdir -p .agents/skills && cp -R /tmp/ap/skills/* .agents/skills/
+INSTALL_INTERNAL_SKILLS=1 npx skills add dylantarre/animation-principles --skill '*'
 ```
 
-### DeepSeek (OpenCode, Cline, Roo Code, Aider & API Agents)
+Nine skills kept their name and moved up to v2, each with its original guide inside. Browse everything in the [v1 index](./docs/index.md), or see what replaced what in the [changelog](./CHANGELOG.md#v1--v2-skill-map).
 
-All 12 skills use the **strict vendor-neutral `agentskills.io` frontmatter subset** plus a root [AGENTS.md](./AGENTS.md) with zero model-specific phrasing, crisp numeric calibration tables, and unambiguous DO/DON'T rules:
-
-```bash
-# Copy into .agents/skills/ for OpenCode / Roo / Cline, or attach AGENTS.md + target SKILL.md
-npx skills add dylantarre/animation-principles
-```
+| If you used | The newer version is |
+|---|---|
+| `motion-designer`, `character-appeal`, `timing-mastery` | [`animation-principles`](./skills/animation-principles/SKILL.md) |
+| `framer-motion`, `motion-one`, `popmotion`, `react-spring` | [`motion-react`](./skills/motion-react/SKILL.md) |
+| `after-effects`, `filmmaker` | [`video-motion-graphics`](./skills/01-by-domain/video-motion-graphics/SKILL.md) |
+| `game-designer` | [`game-development`](./skills/01-by-domain/game-development/SKILL.md) |
+| `css-native`, `page-transitions`, `lottie-bodymovin` | [`web-motion-design`](./skills/01-by-domain/web-motion-design/SKILL.md) |
 
 ---
 
 ## The 12 Skills
 
-v2.0 replaces v1's 144 overlapping files (18.4 KB of startup metadata that triggered context truncation and routing collisions) with **12 flat, progressive-disclosure skills**—backed by 14 on-demand `references/` guides and 2 zero-dependency verification scripts.
+Each one is a short file that loads only when it's needed, backed by deeper reference guides.
 
 | Skill | Focus | Modern 2026–2027 Coverage |
 |-------|-------|---------------------------|
 | [`animation-principles`](./skills/animation-principles/SKILL.md) | Core physical craft & router | Volume-preserving squash/stretch, arcs, anticipation, industry & user-context restraint matrices, anti-slop guardrails |
-| [`video-motion-graphics`](./skills/video-motion-graphics/SKILL.md) | Frame-based video & film | **Remotion** (`spring`, `interpolate`), Canvas/FFmpeg, **AI video prompting** (Veo/Sora/Kling/Seedance), After Effects expressions |
-| [`mobile-touch`](./skills/mobile-touch/SKILL.md) | Native mobile gestures | **SwiftUI** (`KeyframeAnimator`, `.spring`, `.sensoryFeedback`), **Jetpack Compose**, **React Native Reanimated** worklets, velocity projection |
-| [`web-motion-design`](./skills/web-motion-design/SKILL.md) | Native web & UI surfaces | CSS `linear()` springs, `@starting-style`, `interpolate-size`, **View Transitions API**, WAAPI, D3/Chart.js, Rive, dotLottie, Anime.js v4 |
-| [`micro-interactions`](./skills/micro-interactions/SKILL.md) | Everyday controls (`<=300ms`) | Tactile buttons (compositor-only shadows), toggles, overlapping checkboxes, tooltips, decaying error shakes |
+| [`video-motion-graphics`](./skills/01-by-domain/video-motion-graphics/SKILL.md) | Frame-based video & film | **Remotion** (`spring`, `interpolate`), Canvas/FFmpeg, **AI video prompting** (Veo/Sora/Kling/Seedance), After Effects expressions |
+| [`mobile-touch`](./skills/01-by-domain/mobile-touch/SKILL.md) | Native mobile gestures | **SwiftUI** (`KeyframeAnimator`, `.spring`, `.sensoryFeedback`), **Jetpack Compose**, **React Native Reanimated** worklets, velocity projection |
+| [`web-motion-design`](./skills/01-by-domain/web-motion-design/SKILL.md) | Native web & UI surfaces | CSS `linear()` springs, `@starting-style`, `interpolate-size`, **View Transitions API**, WAAPI, D3/Chart.js, Rive, dotLottie, Anime.js v4 |
+| [`micro-interactions`](./skills/01-by-domain/micro-interactions/SKILL.md) | Everyday controls (`<=300ms`) | Tactile buttons (compositor-only shadows), toggles, overlapping checkboxes, tooltips, decaying error shakes |
 | [`motion-react`](./skills/motion-react/SKILL.md) | React & vanilla JS Motion | Modern `motion/react` + vanilla `motion` (replaces legacy `framer-motion`, `motion-one`, `popmotion`), `layoutId`, `<MotionConfig>` |
-| [`gsap-greensock`](./skills/gsap-greensock/SKILL.md) | Complex timelines & SVG | All free GSAP plugins (`Flip`, `SplitText`, `MorphSVG`, `DrawSVG`, `MotionPathPlugin`), `useGSAP()`, `gsap.matchMedia()` |
-| [`scroll-animations`](./skills/scroll-animations/SKILL.md) | Scroll-linked motion | Native CSS **Scroll-Driven Animations** (`scroll()`, `view()`), Motion `useScroll`, GSAP ScrollTrigger (zero scroll-hijacking) |
-| [`game-development`](./skills/game-development/SKILL.md) | Game feel & juice | 60fps startup/active/recovery frame data, hit-stop, enemy tells vs. instant player input, Godot 4, Unity, Unreal, Canvas |
-| [`3d-spatial`](./skills/3d-spatial/SKILL.md) | 3D & spatial computing | Three.js / React Three Fiber / WebGPU (`sx = sz = 1/sqrt(sy)`, zero-alloc `useFrame`), Blender `bpy`, VisionOS/XR 90–120fps comfort |
-| [`accessible-motion`](./skills/accessible-motion/SKILL.md) | Vestibular & WCAG 2.2 safety | Production 4-strategy decision tree (Keep / Substitute / Dampen / Remove), live `matchMedia` listener, framework gating |
+| [`gsap-greensock`](./skills/09-by-tool-framework/gsap-greensock/SKILL.md) | Complex timelines & SVG | All free GSAP plugins (`Flip`, `SplitText`, `MorphSVG`, `DrawSVG`, `MotionPathPlugin`), `useGSAP()`, `gsap.matchMedia()` |
+| [`scroll-animations`](./skills/05-by-animation-type/scroll-animations/SKILL.md) | Scroll-linked motion | Native CSS **Scroll-Driven Animations** (`scroll()`, `view()`), Motion `useScroll`, GSAP ScrollTrigger (zero scroll-hijacking) |
+| [`game-development`](./skills/01-by-domain/game-development/SKILL.md) | Game feel & juice | 60fps startup/active/recovery frame data, hit-stop, enemy tells vs. instant player input, Godot 4, Unity, Unreal, Canvas |
+| [`3d-spatial`](./skills/01-by-domain/3d-spatial/SKILL.md) | 3D & spatial computing | Three.js / React Three Fiber / WebGPU (`sx = sz = 1/sqrt(sy)`, zero-alloc `useFrame`), Blender `bpy`, VisionOS/XR 90–120fps comfort |
+| [`accessible-motion`](./skills/01-by-domain/accessible-motion/SKILL.md) | Vestibular & WCAG 2.2 safety | Production 4-strategy decision tree (Keep / Substitute / Dampen / Remove), live `matchMedia` listener, framework gating |
 | [`audit-motion`](./skills/audit-motion/SKILL.md) | Debugging & visual verification | Automated static linting (`audit-motion.mjs`) + headless keyframe filmstrip & reduced-motion capture (`capture-frames.mjs`) |
 
 ---
@@ -120,12 +125,12 @@ node skills/animation-principles/scripts/capture-frames.mjs ./assets/demos/demos
 
 ## What's New in v2.0
 
-- **81% less startup context bloat:** Collapsed 144 templated files (18,394 chars of Level 1 descriptions) into 12 flat skills (~3,400 chars) + 14 on-demand `references/` modules.
-- **Strict cross-harness compatibility:** Validated against `agentskills.io`, Claude Code plugin manifests, `AGENTS.md` (Codex / Antigravity / DeepSeek), and fixed the 12 broken `04-by-skill-level` slugs from v1.
-- **2026–2027 API overhaul:** Replaced `framer-motion`/`motion-one`/`popmotion` with `motion/react`, replaced UIKit/XML views with SwiftUI/Compose/Reanimated, added Remotion + AI video direction, modern CSS (`linear()`, `@starting-style`, `interpolate-size`, View Transitions, `scroll()`/`view()`), Three.js/R3F, and removed `boxShadow`/`filter: blur()` anti-patterns.
-- **Benchmarks & validation:** Added [`evals/prompts.json`](./evals/prompts.json), [`evals/rubric.md`](./evals/rubric.md), and `node evals/validate.mjs`.
+- **About 80% less to load at startup.** 12 broad skills by default instead of 144 narrow ones, with the originals still available by name.
+- **Current APIs.** `motion/react`, SwiftUI, Jetpack Compose, Reanimated, Remotion, AI video prompts, React Three Fiber, and modern CSS (`linear()`, `@starting-style`, View Transitions, scroll-driven animations).
+- **Checks its own work.** A static audit and a filmstrip capture let the agent look at real frames.
+- **Works across agents.** Tested packaging for Claude Code and Codex, plus an `AGENTS.md` for everything else.
 
-See [CHANGELOG.md](./CHANGELOG.md) for the complete v1 → v2 skill migration map.
+See the [changelog](./CHANGELOG.md) for the details.
 
 ---
 

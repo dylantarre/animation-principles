@@ -9,7 +9,21 @@
     {
       "name": "animation-principles",
       "source": "./",
-      "description": "12 progressive-disclosure skills applying Disney's 12 Animation Principles across bodied/character motion, video & Remotion, SwiftUI/Compose/Reanimated, modern CSS, Motion, GSAP, scroll, games, 3D, accessibility, and automated motion auditing."
+      "description": "12 progressive-disclosure skills applying Disney's 12 Animation Principles across bodied/character motion, video & Remotion, SwiftUI/Compose/Reanimated, modern CSS, Motion, GSAP, scroll, games, 3D, accessibility, and automated motion auditing.",
+      "skills": [
+        "./skills/animation-principles",
+        "./skills/motion-react",
+        "./skills/audit-motion",
+        "./skills/01-by-domain/3d-spatial",
+        "./skills/01-by-domain/accessible-motion",
+        "./skills/01-by-domain/game-development",
+        "./skills/01-by-domain/micro-interactions",
+        "./skills/01-by-domain/mobile-touch",
+        "./skills/01-by-domain/video-motion-graphics",
+        "./skills/01-by-domain/web-motion-design",
+        "./skills/05-by-animation-type/scroll-animations",
+        "./skills/09-by-tool-framework/gsap-greensock"
+      ]
     }
   ]
 }
