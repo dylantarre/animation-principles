@@ -119,3 +119,14 @@ node evals/validate.mjs
 - **全面同步 2026–2027 技术栈：** 升级至 `motion/react`、SwiftUI/Compose/Reanimated、Remotion、AI 视频导演、现代基线 CSS 与 Three.js/R3F，并移除所有 `box-shadow`/`filter: blur()` 性能反模式。
 
 完整变更与 v1 → v2 迁移对照表请见 [CHANGELOG.md](./CHANGELOG.md)。基于 Ollie Johnston 与 Frank Thomas 著《生命的幻象》（*The Illusion of Life*），采用 [MIT 协议](./LICENSE) 开源。
+
+---
+
+## Star 趋势
+
+<a href="https://star-history.com/#dylantarre/animation-principles&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dylantarre/animation-principles&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=dylantarre/animation-principles&amp;type=Date&amp;theme=light" width="680" alt="dylantarre/animation-principles 的 GitHub star 数量随时间变化的折线图">
+  </picture>
+</a>

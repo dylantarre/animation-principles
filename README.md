@@ -133,6 +133,17 @@ See the [changelog](./CHANGELOG.md) for the details.
 
 ---
 
+## Star History
+
+<a href="https://star-history.com/#dylantarre/animation-principles&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dylantarre/animation-principles&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=dylantarre/animation-principles&amp;type=Date&amp;theme=light" width="680" alt="Line chart of GitHub stars over time for dylantarre/animation-principles">
+  </picture>
+</a>
+
+---
+
 ## Contributing & Credits
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). Validate any PR locally with:
