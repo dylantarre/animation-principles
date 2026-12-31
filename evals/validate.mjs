@@ -69,6 +69,12 @@ for (const dir of skillDirs) {
     }
   }
 
+  // An unquoted ": " or " #" is invalid or truncated YAML, and strict installers skip the skill
+  for (const line of fm.split("\n")) {
+    const value = line.match(/^[a-zA-Z0-9_-]+:\s+(.*)$/)?.[1] ?? "";
+    if (!/^["'|>]/.test(value) && /: | #|:$/.test(value)) fail(`skills/${dir}/SKILL.md has unquoted YAML punctuation: ${line.slice(0, 60)}`);
+  }
+
   const nameMatch = fm.match(/^name:\s*(.+)$/m);
   const descMatch = fm.match(/^description:\s*(.+)$/m);
   if (!nameMatch) {

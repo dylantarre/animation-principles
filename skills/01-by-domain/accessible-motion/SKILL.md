@@ -1,6 +1,6 @@
 ---
 name: accessible-motion
-description: Use when implementing reduced motion alternatives, prefers-reduced-motion, vestibular-safe animations, WCAG 2.2 compliance, or designing for users with motion sensitivity. Decision tree: Keep, Substitute, Dampen, Remove, with live matchMedia listeners.
+description: Use when implementing reduced motion alternatives, prefers-reduced-motion, vestibular-safe animations, WCAG 2.2 compliance, or designing for users with motion sensitivity. Gives a Keep, Substitute, Dampen, or Remove decision tree with live matchMedia listeners.
 license: MIT
 metadata:
   author: dylantarre
