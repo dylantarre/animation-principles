@@ -42,8 +42,8 @@ Reference guide for applying Ollie Johnston & Frank Thomas's 12 principles with 
 
 ## 7. Arc
 - **Why:** Hinged anatomy and gravity produce curves, never straight diagonals.
-- **Easy CSS/JS trick:** Apply `ease-out` to horizontal (`X`) motion and `ease-in` (gravity) or parabolic keyframes to vertical (`Y`) motion—combining orthogonal easings automatically traces an organic arc without complex SVG path math.
-- **Explicit paths:** Use CSS `offset-path: path("M ... Q ...")` or GSAP `MotionPathPlugin` for badges flying to carts, floating icons, and camera swoops.
+- **Ballistic physics rule:** Real jumps and throws combine **constant (`linear`) horizontal X velocity** with **parabolic gravity Y** (`y = v0*t - 0.5*g*t^2`, decelerating up to apex and accelerating down).
+- **UI glide trick:** For non-gravity UI transitions (cards, badges flying to cart), pair `offset-path: path("M ... Q ...")` or GSAP `MotionPathPlugin` with `ease-out`, or combine contrasting X/Y curves.
 
 ## 8. Secondary Action
 - **Rule:** Supports and enriches the primary action; must **never** pull focus away from it.

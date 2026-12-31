@@ -3,7 +3,7 @@
 Hard failure modes that immediately mark an animation as AI-generated boilerplate, janky engineering, or harmful UX. Check every item before shipping.
 
 ## 1. Easing & Physics Slop
-- [ ] **No `linear` spatial movement** on UI entrances, exits, bounces, or camera moves (allowed *only* on continuous rotation spinners, marquees, constant-speed progress bars, and native scroll-linked `animation-timeline: scroll()/view()`).
+- [ ] **No `linear` spatial movement** on UI entrances, exits, bounces, or camera moves (valid exceptions: continuous spinners, marquees, constant progress bars, native scroll-linked `scroll()/view()`, and the horizontal X axis of a parabolic gravity jump/throw).
 - [ ] **No symmetric `ease-in-out` on popovers/modals/tooltips entering** — entrances must decelerate fast (`ease-out` / spring); exits must accelerate out (`ease-in`) and run `20–30%` faster than entrances.
 - [ ] **No frame-rate-dependent lerp** (`x += (target - x) * 0.1` inside `requestAnimationFrame` / `useFrame`) — use `delta`-based exponential damping or real spring integration.
 - [ ] **No non-interruptible animations** on user-controlled UI (toggles, sheets, drawers, hover states, tabs must smoothly redirect mid-flight).

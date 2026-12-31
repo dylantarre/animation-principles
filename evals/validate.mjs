@@ -177,7 +177,7 @@ try {
   const badCss = path.join(tmpDir, "bad.css");
   fs.writeFileSync(
     badCss,
-    `.card { transition: all 1.2s linear; }\n@keyframes jank { from { height: 0; box-shadow: none; } to { height: 200px; box-shadow: 0 10px 20px #000; } }\n.arc { motion-path: path("M0 0 L10 10"); }\n`
+    `/* prefers-reduced-motion comment must NOT satisfy guard */\n.card {\n  transition:\n    all 1.2s linear,\n    width 2s ease,\n    box-shadow 200ms ease;\n}\n@keyframes jank { from { height: 0; box-shadow: none; } to { height: 200px; box-shadow: 0 10px 20px #000; } }\n.arc { motion-path: path("M0 0 L10 10"); }\n`
   );
   let badJson = null;
   try {
@@ -187,10 +187,35 @@ try {
     badJson = JSON.parse(e.stdout);
   }
   const rules = new Set((badJson?.findings || []).map((f) => f.rule));
-  for (const expected of ["no-transition-all", "no-layout-paint-keyframe", "no-linear-spatial-ease", "excessive-ui-duration", "deprecated-motion-path", "missing-reduced-motion"]) {
+  for (const expected of [
+    "no-transition-all",
+    "no-layout-paint-transition",
+    "no-layout-paint-keyframe",
+    "no-linear-spatial-ease",
+    "excessive-ui-duration",
+    "deprecated-motion-path",
+    "missing-reduced-motion",
+  ]) {
     if (!rules.has(expected)) {
       fail(`audit-motion.mjs missed expected rule "${expected}" on bad.css`);
     }
+  }
+
+  const badHtml = path.join(tmpDir, "bad.html");
+  fs.writeFileSync(
+    badHtml,
+    `<!doctype html><script>el.animate([{ width: "100px" }, { width: "240px" }], { duration: 400 });</script>`
+  );
+  let badHtmlJson = null;
+  try {
+    execFileSync(process.execPath, [auditScript, badHtml, "--json"], { encoding: "utf8" });
+    fail("audit-motion.mjs should exit non-zero on bad.html inline WAAPI layout animation");
+  } catch (e) {
+    badHtmlJson = JSON.parse(e.stdout);
+  }
+  const htmlRules = new Set((badHtmlJson?.findings || []).map((f) => f.rule));
+  if (!htmlRules.has("no-layout-paint-js")) {
+    fail('audit-motion.mjs missed "no-layout-paint-js" in inline HTML <script>');
   }
 
   const goodCss = path.join(tmpDir, "good.css");

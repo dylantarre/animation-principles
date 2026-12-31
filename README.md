@@ -32,7 +32,7 @@ Frontier LLMs already know the textbook names of Disney's 12 principles, yet by 
 
 ![Staggered reveal before and after](./assets/demos/staggered-reveal.gif)
 
-*(Interactive HTML source: [assets/demos/demos.html](./assets/demos/demos.html))*
+*(Interactive demos: [examples/pips-leap.html](./examples/pips-leap.html) · [assets/demos/demos.html](./assets/demos/demos.html))*
 
 ---
 

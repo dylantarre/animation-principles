@@ -32,6 +32,8 @@
 
 ![错峰入场前后对比](./assets/demos/staggered-reveal.gif)
 
+*（交互式完整示例：[examples/pips-leap.html](./examples/pips-leap.html) · [assets/demos/demos.html](./assets/demos/demos.html)）*
+
 ---
 
 ## 快速安装

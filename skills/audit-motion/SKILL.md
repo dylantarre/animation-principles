@@ -34,12 +34,21 @@ What the auditor flags automatically:
 When a local URL or standalone HTML page is available, capture a labeled keyframe contact sheet (default + `prefers-reduced-motion: reduce` pass):
 
 ```bash
+# Evenly spaced captures:
 node ../animation-principles/scripts/capture-frames.mjs <url-or-html-path> \
   --out /tmp/motion-filmstrip.png \
-  --duration 600 \
+  --duration 1200 \
   --frames 6 \
-  --trigger ".play-btn"
+  --trigger ".play-trigger"
+
+# Or target exact key beats (e.g. crouch, launch, apex, impact squash, settle):
+node ../animation-principles/scripts/capture-frames.mjs <url-or-html-path> \
+  --out /tmp/motion-filmstrip.png \
+  --at 0,240,480,960,1150 \
+  --trigger ".play-trigger"
 ```
+
+> Tip: `--trigger` clicks roughly `wait + 150ms` after navigation (default ~300ms) and errors if the selector matches nothing. If your page autoplays on load, either omit `--trigger` or delay autoplay past `500ms` so it doesn't collide with the trigger click.
 
 Open the generated filmstrip PNG and inspect **every frame** honestly against the 5-point visual rubric (do not rubber-stamp):
 

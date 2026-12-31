@@ -13,12 +13,12 @@ metadata:
 
 ## The 4 Reduced-Motion Strategies
 
-| Motion Role | Examples | Strategy under `prefers-reduced-motion: reduce` | Target Duration |
-|-------------|----------|-------------------------------------------------|-----------------|
-| **1. Functional / Essential Indicator** | Loading spinner (subtle pulse), progress bar fill, audio/recording waveform | **Keep** (remove aggressive bounce/spin; keep calm state cue) | Smooth slow pulse (`1.5–2 s`) or direct value update |
-| **2. Spatial State Transition** | Modal scale/slide, drawer slide-in, toast slide, tab indicator, error shake | **Substitute** spatial travel (`translate`, `scale`, `rotate`) with pure **`opacity` / color / border crossfade** | `100–160 ms` `ease-out` |
-| **3. Large-Area / Multi-Axis / Parallax** | Scroll parallax, full-page slide, 3D camera fly-in, zoom reveal, floating background | **Remove** completely (render final static state immediately) | `0 ms` (or `1 ms` for `transitionend` safety) |
-| **4. Decorative / Ambient / Auto-Loop** | Confetti, floating mascots, pulsing CTAs, marquee tickers, autoplay video bg | **Remove** or pause on an appealing static resting frame with explicit Play/Pause control | Static / user-toggled |
+| Strategy | Motion Role & Examples | Behavior under `prefers-reduced-motion: reduce` | Target Duration |
+|----------|------------------------|-------------------------------------------------|-----------------|
+| **1. Keep** | Essential status indicators (progress bar fill, subtle loading pulse, live meter) | Keep calm non-spatial indicator so state remains unmistakable | `1.5–2 s` gentle pulse or direct value update |
+| **2. Substitute** | Spatial UI transitions (modals, drawers, toasts, tabs, error shakes) & **narrative character actions** | Swap spatial sliding/scaling for **`opacity` / color crossfades**—for story-driven characters, crossfade **2–3 held key drawings** (with optional ghost arc outlines) so the story still reads with zero travel | `100–160 ms` `ease-out` |
+| **3. Dampen** | Subtle micro-feedback (hover elevation, press acknowledgment, focus emphasis, tiny `<5%` scale) | Cut distance/amplitude to near-zero or tint/border feedback only; remove all bounce and overshoot | `80–120 ms` |
+| **4. Remove** | High-risk vestibular / decorative motion (scroll parallax, full-page slides, 3D camera fly-ins, zoom reveals, confetti, autoplay loops) | Eliminate completely; render the final readable static frame immediately (or require explicit Play control) | `0 ms` (or `0.01 ms` for `transitionend` safety) |
 
 > **Why `0.01ms` instead of `none` in CSS resets?** Many JS libraries listen for `transitionend` / `animationend` events to unmount portals or modals. Setting `animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;` eliminates visible motion while still firing lifecycle completion events reliably.
 

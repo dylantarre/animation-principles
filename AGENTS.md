@@ -27,8 +27,8 @@ Load only the skill matching the user's active task (do not load all 12 simultan
 
 ## Non-Negotiable Motion Guardrails
 
-1. **Compositor-only properties:** Animate `transform`, `opacity`, and `clip-path`. Never ship `transition: all`, or animate `width`, `height`, `top`, `left`, `margin`, `padding`, `box-shadow`, or large `filter: blur()`.
-2. **Physical easing:** Never use `linear` for spatial UI entrances/exits (reserve `linear` for spinners, marquees, constant progress bars, and native scroll-linked timelines).
+1. **Compositor-only properties:** Animate `transform`, `opacity`, and `clip-path`. Never ship `transition: all`, or animate DOM layout/paint properties (`width`, `height`, `top`, `left`, `margin`, `padding`, `box-shadow`, or large `filter: blur()`). *(Drawn SVG/Canvas characters may update a lightweight vector path or canvas frame when transforms alone cannot bend a silhouette.)*
+2. **Physical easing:** Never use `linear` for spatial UI entrances/exits (valid exceptions: spinners, marquees, constant progress bars, native scroll-linked timelines, and the horizontal X axis of a parabolic gravity jump/throw).
 3. **Volume preservation:** When squashing/stretching bodied shapes, preserve area/volume (`scaleX * scaleY ≈ 1` in 2D; `scaleX = scaleZ = 1 / sqrt(scaleY)` in 3D) and anchor `transform-origin` at the contact edge.
 4. **Reduced-motion parity:** Always ship a `prefers-reduced-motion: reduce` strategy (substitute spatial motion with opacity crossfade rather than breaking state visibility).
 5. **Verify before declaring done:** Run `node skills/animation-principles/scripts/audit-motion.mjs <path>` and, when a page is renderable, `node skills/animation-principles/scripts/capture-frames.mjs <url-or-html>`.

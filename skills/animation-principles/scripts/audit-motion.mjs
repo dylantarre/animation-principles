@@ -1,10 +1,18 @@
 #!/usr/bin/env node
 /**
- * Static motion auditor for Disney's 12 Animation Principles (v2.0).
+ * Static motion auditor for Disney's 12 Animation Principles (v2.0.1).
  * Zero external dependencies (Node >= 18).
  *
+ * Scans CSS/SCSS/LESS, HTML (including <style> and inline <script>), and JS/TS/JSX/TSX/Vue/Svelte for:
+ *   - transition: all / Tailwind transition-all (single-line and multi-line)
+ *   - layout/paint-thrashing properties in CSS transitions, @keyframes, WAAPI el.animate(), GSAP, Motion
+ *   - linear easing on spatial UI transitions/animations
+ *   - excessive UI transition durations (> 800ms)
+ *   - deprecated APIs (framer-motion import, useAnimation, CSS motion-path)
+ *   - missing prefers-reduced-motion guards (ignoring comments!)
+ *
  * Usage:
- *   node audit-motion.mjs <file-or-dir> [--json] [--strict]
+ *   node audit-motion.mjs <file-or-dir> [...] [--json] [--strict]
  */
 
 import fs from "node:fs";
@@ -35,6 +43,28 @@ const LAYOUT_PROPS = [
   "box-shadow",
 ];
 
+const JS_LAYOUT_PROPS = [
+  "width",
+  "height",
+  "top",
+  "left",
+  "right",
+  "bottom",
+  "margin",
+  "marginTop",
+  "marginLeft",
+  "marginRight",
+  "marginBottom",
+  "padding",
+  "paddingTop",
+  "paddingLeft",
+  "paddingRight",
+  "paddingBottom",
+  "borderWidth",
+  "fontSize",
+  "boxShadow",
+];
+
 function collectFiles(target, out = []) {
   if (!fs.existsSync(target)) {
     throw new Error(`Path not found: ${target}`);
@@ -53,6 +83,14 @@ function collectFiles(target, out = []) {
   return out;
 }
 
+/** Replace comments with spaces while preserving line numbers (newlines). */
+function stripCommentsPreservingLines(src) {
+  return src
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
+    .replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, " "))
+    .replace(/(^|[^:\\"'])\/\/[^\n]*/g, (m, p1) => p1 + " ".repeat(m.length - p1.length));
+}
+
 function lineNumberAt(content, index) {
   let line = 1;
   for (let i = 0; i < index; i++) {
@@ -62,36 +100,122 @@ function lineNumberAt(content, index) {
 }
 
 function auditFile(filePath) {
-  const content = fs.readFileSync(filePath, "utf8");
+  const rawContent = fs.readFileSync(filePath, "utf8");
+  const content = stripCommentsPreservingLines(rawContent);
+  const rawLines = rawContent.split(/\r?\n/);
   const lines = content.split(/\r?\n/);
   const ext = path.extname(filePath).toLowerCase();
   const findings = [];
+  const seen = new Set();
 
   const add = (line, severity, rule, snippet, message) => {
-    findings.push({ file: filePath, line, severity, rule, snippet: snippet.trim().slice(0, 120), message });
+    const key = `${line}:${rule}:${message}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    findings.push({
+      file: filePath,
+      line,
+      severity,
+      rule,
+      snippet: (snippet || rawLines[line - 1] || "").trim().replace(/\s+/g, " ").slice(0, 120),
+      message,
+    });
   };
 
+  let hasMotionDeclarations = false;
+  const hasInterpolateSize = /interpolate-size\s*:\s*allow-keywords/i.test(content);
+  const hasReducedMotionGuard =
+    /@media[^{]*prefers-reduced-motion|matchMedia\s*\([^)]*prefers-reduced-motion|reducedMotion\s*=\s*["']user["']|useReducedMotion\s*\(|accessibilityReduceMotion|gsap\.matchMedia\s*\(/i.test(
+      content
+    );
+
+  // --- A. Multi-line CSS transition / transition-property declarations ---
+  const transRe = /\btransition(?:-property)?\s*:\s*([^;{}]+)/gi;
+  let tm;
+  while ((tm = transRe.exec(content)) !== null) {
+    hasMotionDeclarations = true;
+    const decl = tm[1];
+    const startLine = lineNumberAt(content, tm.index);
+    const snippet = tm[0];
+
+    if (/(^|[,\s])all(?=$|[,\s])/i.test(decl)) {
+      add(startLine, "error", "no-transition-all", snippet, "Avoid `transition: all`; list compositor properties explicitly (transform, opacity).");
+    }
+
+    for (const prop of LAYOUT_PROPS) {
+      const propRe = new RegExp(`(^|[,\\s])${prop}(?=$|[,\\s])`, "i");
+      if (propRe.test(decl)) {
+        if (prop === "height" && hasInterpolateSize) continue;
+        add(
+          startLine,
+          "error",
+          "no-layout-paint-transition",
+          snippet,
+          `Transitioning \`${prop}\` causes layout/paint thrashing; prefer \`transform\`, \`opacity\`, or a shadow pseudo-element.`
+        );
+      }
+    }
+
+    if (/(^|[,\s])filter(?=$|[,\s])/i.test(decl)) {
+      add(startLine, "warn", "avoid-filter-transition", snippet, "Animating `filter` (especially blur) triggers heavy GPU/paint work; prefer backdrop `opacity`.");
+    }
+
+    const durMatches = [...decl.matchAll(/(\d+(?:\.\d+)?)\s*(ms|s)\b/gi)];
+    for (const dm of durMatches) {
+      const val = parseFloat(dm[1]);
+      const ms = dm[2].toLowerCase() === "s" ? val * 1000 : val;
+      if (ms > 800) {
+        add(startLine, "warn", "excessive-ui-duration", snippet, `Transition duration ${dm[0]} exceeds 800ms; routine UI controls should stay <= 360ms.`);
+      }
+    }
+
+    if (/\blinear\b(?!\s*\()/i.test(decl) && !/spin|rotat|marquee|progress|ticker/i.test(snippet)) {
+      add(
+        startLine,
+        "warn",
+        "no-linear-spatial-ease",
+        snippet,
+        "Avoid `linear` easing for UI entrances/exits (feels robotic); use `cubic-bezier(0.22, 1, 0.36, 1)` or spring `linear(...)`."
+      );
+    }
+  }
+
+  // --- B. Multi-line CSS animation / animation-timing-function linear check ---
+  const animRe = /\banimation(?:-timing-function)?\s*:\s*([^;{}]+)/gi;
+  let am;
+  while ((am = animRe.exec(content)) !== null) {
+    hasMotionDeclarations = true;
+    const decl = am[1];
+    const startLine = lineNumberAt(content, am.index);
+    const tailWindow = content.slice(am.index, am.index + 240);
+    const isAllowedLinear =
+      /spin|rotat|marquee|progress|ticker|scroll|view\(\)|animation-timeline/i.test(decl) ||
+      /animation-timeline\s*:/i.test(tailWindow);
+    if (/\blinear\b(?!\s*\()/i.test(decl) && !isAllowedLinear) {
+      add(
+        startLine,
+        "warn",
+        "no-linear-spatial-ease",
+        am[0],
+        "Avoid `linear` easing for spatial animations (feels robotic); use ease-out/ease-in or spring `linear(...)`."
+      );
+    }
+  }
+
+  // --- C. Line-by-line checks (@keyframes depth, Tailwind, deprecated APIs) ---
   let inKeyframes = false;
   let braceDepth = 0;
   let keyframesStartDepth = 0;
-  let hasKeyframesOrTransition = false;
-  const hasReducedMotionGuard =
-    /prefers-reduced-motion|reducedMotion|useReducedMotion|accessibilityReduceMotion|gsap\.matchMedia/i.test(content);
-  const hasInterpolateSize = /interpolate-size\s*:\s*allow-keywords/i.test(content);
 
-  lines.forEach((rawLine, idx) => {
+  lines.forEach((line, idx) => {
     const lineNo = idx + 1;
-    const line = rawLine;
     const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*")) {
-      return;
-    }
+    if (!trimmed) return;
 
-    // Track @keyframes block depth in CSS/HTML/Vue/Svelte
     if (/@keyframes\s+[\w-]+/i.test(line)) {
       inKeyframes = true;
       keyframesStartDepth = braceDepth;
-      hasKeyframesOrTransition = true;
+      hasMotionDeclarations = true;
     }
     const lineInKeyframes = inKeyframes;
     const opens = (line.match(/\{/g) || []).length;
@@ -101,50 +225,11 @@ function auditFile(filePath) {
       inKeyframes = false;
     }
 
-    // 1. transition: all / Tailwind transition-all
-    if (/\btransition\s*:\s*all\b/i.test(line) || /\btransition-property\s*:\s*all\b/i.test(line)) {
-      hasKeyframesOrTransition = true;
-      add(lineNo, "error", "no-transition-all", line, "Avoid `transition: all`; list compositor properties explicitly (transform, opacity).");
-    }
     if (/\bclass(?:Name)?\s*=\s*["'`][^"'`]*\btransition-all\b/i.test(line)) {
-      hasKeyframesOrTransition = true;
-      add(lineNo, "error", "no-transition-all", line, "Avoid Tailwind `transition-all`; use `transition-transform`, `transition-opacity`, or `transition-colors`.");
+      hasMotionDeclarations = true;
+      add(lineNo, "error", "no-transition-all", rawLines[idx], "Avoid Tailwind `transition-all`; use `transition-transform`, `transition-opacity`, or `transition-colors`.");
     }
 
-    // 2. Layout / paint-thrashing properties inside CSS transition declarations
-    const transMatch = line.match(/\btransition(?:-property)?\s*:\s*([^;}{]+)/i);
-    if (transMatch) {
-      hasKeyframesOrTransition = true;
-      const decl = transMatch[1].toLowerCase();
-      for (const prop of LAYOUT_PROPS) {
-        const propRe = new RegExp(`(^|[,\\s])${prop}(?=$|[,\\s])`, "i");
-        if (propRe.test(decl)) {
-          if (prop === "height" && hasInterpolateSize) continue;
-          add(
-            lineNo,
-            "error",
-            "no-layout-paint-transition",
-            line,
-            `Transitioning \`${prop}\` causes layout/paint thrashing; prefer \`transform\`, \`opacity\`, or a shadow pseudo-element.`
-          );
-        }
-      }
-      if (/\bfilter\b/i.test(decl)) {
-        add(lineNo, "warn", "avoid-filter-transition", line, "Animating `filter` (especially blur) triggers heavy GPU/paint work; prefer backdrop `opacity`.");
-      }
-
-      // Check excessive UI transition duration (>800ms)
-      const durMatches = [...decl.matchAll(/(\d+(?:\.\d+)?)\s*(ms|s)\b/gi)];
-      for (const dm of durMatches) {
-        const val = parseFloat(dm[1]);
-        const ms = dm[2].toLowerCase() === "s" ? val * 1000 : val;
-        if (ms > 800) {
-          add(lineNo, "warn", "excessive-ui-duration", line, `Transition duration ${dm[0]} exceeds 800ms; routine UI controls should stay <= 360ms.`);
-        }
-      }
-    }
-
-    // 3. Layout/paint properties mutated inside @keyframes
     if (lineInKeyframes) {
       for (const prop of LAYOUT_PROPS) {
         const kfPropRe = new RegExp(`(^|[{;\\s])${prop}\\s*:`, "i");
@@ -153,71 +238,90 @@ function auditFile(filePath) {
             lineNo,
             "error",
             "no-layout-paint-keyframe",
-            line,
+            rawLines[idx],
             `Animating \`${prop}\` inside @keyframes causes layout/paint jank; use \`transform\` or \`opacity\`.`
           );
         }
       }
       if (/\bfilter\s*:\s*blur\(/i.test(line)) {
-        add(lineNo, "warn", "avoid-blur-keyframe", line, "Per-frame `filter: blur()` in @keyframes drops frames on mobile; use `opacity` staging instead.");
+        add(lineNo, "warn", "avoid-blur-keyframe", rawLines[idx], "Per-frame `filter: blur()` in @keyframes drops frames on mobile; use `opacity` staging instead.");
       }
     }
 
-    // 4. JS/React Motion or GSAP animating boxShadow / filter blur / top / left / width / height
-    if ([".js", ".jsx", ".ts", ".tsx"].includes(ext)) {
-      if (/(?:animate\s*=\s*\{\{|gsap\.(?:to|from|fromTo)\s*\()/i.test(line)) {
-        hasKeyframesOrTransition = true;
-      }
-      if (/\b(?:boxShadow|filter\s*:\s*["'`]blur\()/i.test(line) && /(animate|whileHover|whileTap|gsap\.|keyframes|variants)/i.test(content)) {
-        add(
-          lineNo,
-          "error",
-          "no-paint-thrash-js",
-          line,
-          "Animating `boxShadow` or `filter: blur()` in JS/React triggers repaints every frame; animate a pseudo-element's `opacity`."
-        );
-      }
-    }
-
-    // 5. `linear` easing on transitions/animations (skip spinners, marquees, progress, scroll-linked, CSS linear() function)
-    const isLinearKeyword =
-      /\b(?:transition(?:-timing-function)?|animation(?:-timing-function)?)\s*:[^;]*\blinear\b(?!\s*\()/i.test(line);
-    const isAllowedLinearContext =
-      /spin|rotat|marquee|progress|ticker|scroll|view\(\)|animation-timeline/i.test(line) ||
-      /animation-timeline\s*:/i.test(lines[idx + 1] || "") ||
-      /animation-timeline\s*:/i.test(lines[idx + 2] || "");
-    if (isLinearKeyword && !isAllowedLinearContext) {
-      add(
-        lineNo,
-        "warn",
-        "no-linear-spatial-ease",
-        line,
-        "Avoid `linear` easing for UI entrances/exits (feels robotic); use `cubic-bezier(0.22, 1, 0.36, 1)` or spring `linear(...)`."
-      );
-    }
-
-    // 6. Deprecated APIs
+    // Deprecated APIs
     if (/from\s+["']framer-motion["']/i.test(line)) {
-      add(lineNo, "warn", "deprecated-framer-motion", line, 'Migrate import from `"framer-motion"` to `"motion/react"` (`npm install motion`).');
+      add(lineNo, "warn", "deprecated-framer-motion", rawLines[idx], 'Migrate import from `"framer-motion"` to `"motion/react"` (`npm install motion`).');
     }
     if (/\buseAnimation\s*\(/i.test(line)) {
-      add(lineNo, "warn", "deprecated-useAnimation", line, "`useAnimation()` is deprecated in Motion; replace with `useAnimate()`.");
+      add(lineNo, "warn", "deprecated-useAnimation", rawLines[idx], "`useAnimation()` is deprecated in Motion; replace with `useAnimate()`.");
     }
     if (/\bmotion-path\s*:/i.test(line)) {
-      add(lineNo, "error", "deprecated-motion-path", line, "CSS `motion-path` is obsolete; use standard `offset-path`.");
+      add(lineNo, "error", "deprecated-motion-path", rawLines[idx], "CSS `motion-path` is obsolete; use standard `offset-path`.");
     }
   });
 
-  // 7. File-level missing prefers-reduced-motion check when significant motion is declared
-  const animationDecls = (content.match(/@keyframes\b|transition\s*:|gsap\.(?:to|from|timeline)\b|<motion\./g) || []).length;
-  if ((hasKeyframesOrTransition || animationDecls >= 2) && !hasReducedMotionGuard) {
-    const firstIdx = content.search(/@keyframes\b|transition\s*:|gsap\.(?:to|from|timeline)\b|<motion\./);
+  // --- D. JS / HTML inline <script> WAAPI, Motion, and GSAP layout/paint checks ---
+  const isScriptBearing = [".js", ".jsx", ".ts", ".tsx", ".html", ".htm", ".vue", ".svelte"].includes(ext);
+  if (isScriptBearing) {
+    // 1. WAAPI el.animate([...], ...)
+    const waapiRe = /\.animate\s*\(\s*(\[[\s\S]*?\]|\{[\s\S]*?\})/g;
+    let wm;
+    while ((wm = waapiRe.exec(content)) !== null) {
+      hasMotionDeclarations = true;
+      const block = wm[1];
+      const baseLine = lineNumberAt(content, wm.index);
+      for (const prop of JS_LAYOUT_PROPS) {
+        const keyRe = new RegExp(`(?:^|[{,\\s])${prop}\\s*:`, "m");
+        if (keyRe.test(block)) {
+          add(
+            baseLine,
+            "error",
+            "no-layout-paint-js",
+            wm[0],
+            `WAAPI \`.animate()\` mutates \`${prop}\`, causing layout/paint thrashing; prefer \`transform\`, \`opacity\`, or \`clipPath\`.`
+          );
+        }
+      }
+      if (/filter\s*:\s*["'`][^"'`]*blur\(/i.test(block)) {
+        add(baseLine, "warn", "avoid-blur-js", wm[0], "Animating `filter: blur()` via WAAPI triggers heavy repaints; use `opacity` staging instead.");
+      }
+    }
+
+    // 2. GSAP & React Motion animate={{ ... }} / gsap.to(..., { ... })
+    const libAnimRe = /(?:(?:animate|whileHover|whileTap)\s*=\s*\{\{([\s\S]*?)\}\}|gsap\.(?:to|from|fromTo)\s*\([^,]+,\s*\{([\s\S]*?)\})/g;
+    let lm;
+    while ((lm = libAnimRe.exec(content)) !== null) {
+      hasMotionDeclarations = true;
+      const block = lm[1] || lm[2] || "";
+      const baseLine = lineNumberAt(content, lm.index);
+      for (const prop of JS_LAYOUT_PROPS) {
+        const keyRe = new RegExp(`(?:^|[{,\\s])${prop}\\s*:`, "m");
+        if (keyRe.test(block)) {
+          add(
+            baseLine,
+            "error",
+            "no-layout-paint-js",
+            lm[0],
+            `Animating \`${prop}\` in JS/React triggers layout or paint thrashing; prefer \`x\`/\`y\`/\`scale\`/\`opacity\` or FLIP (\`layout\` / \`Flip\`).`
+          );
+        }
+      }
+      if (/filter\s*:\s*["'`][^"'`]*blur\(/i.test(block)) {
+        add(baseLine, "warn", "avoid-blur-js", lm[0], "Animating `filter: blur()` drops frames on mobile; use backdrop `opacity` instead.");
+      }
+    }
+  }
+
+  // --- E. Missing prefers-reduced-motion check (comment-stripped!) ---
+  const animationDecls = (content.match(/@keyframes\b|transition\s*:|gsap\.(?:to|from|timeline)\b|<motion\.|\.animate\s*\(/g) || []).length;
+  if ((hasMotionDeclarations || animationDecls >= 2) && !hasReducedMotionGuard) {
+    const firstIdx = content.search(/@keyframes\b|transition\s*:|gsap\.(?:to|from|timeline)\b|<motion\.|\.animate\s*\(/);
     add(
       firstIdx >= 0 ? lineNumberAt(content, firstIdx) : 1,
       "warn",
       "missing-reduced-motion",
       path.basename(filePath),
-      "No `prefers-reduced-motion` guard found in file with animations (add `@media (prefers-reduced-motion: reduce)`, `<MotionConfig reducedMotion=\"user\">`, or `gsap.matchMedia()`)."
+      "No active `prefers-reduced-motion` guard found in file with animations (add `@media (prefers-reduced-motion: reduce)`, `matchMedia`, `<MotionConfig reducedMotion=\"user\">`, or `gsap.matchMedia()`)."
     );
   }
 

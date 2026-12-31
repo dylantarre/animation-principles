@@ -35,7 +35,7 @@ Core physical motion craft for AI coding and design agents. Use this skill to ma
 | 4 | **Straight Ahead vs. Pose to Pose** | Use **pose-to-pose** (explicit keyframes/states) for choreography and UI transitions; **straight ahead** (physics springs/gestures/particles) for interruptible or organic motion. | Interruptible UI always uses spring/velocity retargeting, never locked keyframe loops. |
 | 5 | **Follow Through & Overlapping Action** | Secondary appendages (ears, shadow, badge, subtitle, child items) lag slightly and settle after the main body. | `25–60 ms` lag per tier; cap list stagger total at `≤250 ms` (e.g. `30–45 ms` × max 6 visible items). |
 | 6 | **Slow In & Slow Out** | Never use `linear` for spatial UI or character movement. Entrances decelerate (`ease-out`); exits accelerate (`ease-in`); continuous moves ease both ends. | Enter: `cubic-bezier(0.22, 1, 0.36, 1)`; Exit: `cubic-bezier(0.4, 0, 1, 1)`; Spring: `stiffness 260–420, damping 22–32`. |
-| 7 | **Arc** | Natural throws, jumps, and floating entrances travel on curved trajectories—combine different X and Y easings or use `offset-path`. | Parabolic Y (`ease-out` up, `ease-in` down) + linear/gentle-out X creates authentic gravity arcs. |
+| 7 | **Arc** | Natural throws, jumps, and floating entrances travel on curved trajectories—combine different X and Y easings or use `offset-path`. | Ballistic jumps/throws use **constant (`linear`) X velocity** + parabolic gravity Y; UI glides use `offset-path` or curved ease-out. |
 | 8 | **Secondary Action** | Pair one subordinate detail (ground shadow shrinking as height increases, icon tilt, subtle particle pop) that reinforces the primary beat without competing. | ≤30% visual weight of primary action; synced to contact or apex frame. |
 | 9 | **Timing** | Duration communicates mass. Lighter = faster; heavier = slower with deeper squash and longer settle. | Micro: `80–160 ms`; Standard UI: `180–320 ms`; Dramatic/hero: `400–700 ms`; Exits are `20–30%` faster than entrances. |
 | 10 | **Exaggeration** | Push the silhouette at key extremes (apex, impact, error shake) just enough to read cleanly at 1× speed. | Error shake: `±6–10 px` over `280 ms` (3 decays); Title pop-in: `1.04–1.08` overshoot peak. |
@@ -73,8 +73,8 @@ For any mascot, badge, or character jump/landing:
 
 ## Never Ship (Hard Anti-Slop Guardrails)
 
-- **Never** use `linear` easing on entrances, exits, or bounces (reserve `linear` strictly for constant-speed progress bars, marquees, or continuous spinner rotation).
-- **Never** animate layout/paint properties (`width`, `height`, `top`, `left`, `margin`, `padding`, `box-shadow`, or large `filter: blur()`) when `transform`, `opacity`, or `clip-path` can achieve the effect.
+- **Never** use `linear` easing on UI entrances, exits, or bounces (valid exceptions: constant-speed progress bars, continuous spinner rotation, marquees, native scroll-linked timelines, and the horizontal X axis of a parabolic gravity jump/throw).
+- **Never** animate DOM layout/paint properties (`width`, `height`, `top`, `left`, `margin`, `padding`, `box-shadow`, or large `filter: blur()`) when `transform`, `opacity`, or `clip-path` can achieve the effect. *(Exception: hand-drawn/deforming SVG or `<canvas>` characters may update a lightweight vector `d` path or canvas frame per tick when transforms alone cannot bend a silhouette—never trigger DOM layout reflows.)*
 - **Never** ship `transition: all` — list animated properties explicitly.
 - **Never** apply cartoonish squash/stretch or bouncy overshoot to destructive confirmations, fintech balances, clinical dashboards, or high-frequency keyboard shortcuts.
 - **Never** omit `prefers-reduced-motion: reduce` fallback (preserve state visibility via subtle opacity crossfade or instant snap).
